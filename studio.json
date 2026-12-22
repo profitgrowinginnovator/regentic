@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "state": {
+    "products": [
+      {
+        "id": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "name": "regentic",
+        "repository": "https://github.com/profitgrowinginnovator/regentic",
+        "createdAt": "2026-12-22T18:08:08.226Z"
+      }
+    ],
+    "ideas": []
+  }
+}
