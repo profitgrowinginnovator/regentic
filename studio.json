@@ -1552,6 +1552,460 @@
               "R3-F. An independent reviewer completes import, review, assessment, reporting and remediation drafting in the application and reruns all previously accepted tests successfully."
             ]
           }
+        },
+        "answers": [
+          "Use the exact independently accepted revisions of REG-01 and REG-02 from the existing Regentic repository, including their regression suites, approved interfaces and verification records.\n\nAutomatically locate these revisions through Forgegentic's existing backlog and project records.\n\nIf the repository still contains only README.md, mark REG-03 as blocked until both prerequisites have been completed and accepted.\n\nDo not rebuild functionality belonging to earlier milestones or create parallel Regentic implementations.",
+          "The fixtures/policy-v2.json file was included in the REG-01 and REG-02 specification packs.\n\nIt contains the revised synthetic retention requirement of 20 days instead of 30 days.\n\nRetrieve the original fixture from the authorised prerequisite documents, preserve its digest and obtain explicit approval of revision 2 for the acceptance test.\n\nIf the fixture is not accessible, request it as an additional attachment. Do not reconstruct an authoritative document from expected test results.",
+          "Use the same ZIP-based idea format that Forgegentic currently accepts for its development backlog.\n\nA remediation package should contain:\n- START.md — starter instructions.\n- IDEA.md — engineering requirements and regulatory rationale.\n- ACCEPTANCE.md — approved acceptance criteria.\n- idea.json — machine-readable idea definition.\n- attachment-manifest.json — file identities and digests.\n- Supporting evidence that is authorised and appropriately redacted.\nFor reports, initially support:\nFormat\tPurpose\nMarkdown\tHuman-readable review\nJSON\tMachine-readable evidence and independent replay\nOSCAL\tFuture standards-based interoperability\nOSCAL compatibility is desirable but full OSCAL export is not a blocking requirement for REG-03. Preserve a clear mapping in the data model for subsequent implementation."
+        ],
+        "additionalInstructions": "REG-03 should deliver the first usable end-to-end Regentic experience, with a functional web interface backed by real assessment results rather than mock data.\n\nPrioritise a clean dashboard that lets users navigate from a regulation or policy to individual controls, evidence, findings and proposed remediation.\n\nMake the remediation package format compatible with the existing Forgegentic attachment workflow. Do not introduce a proprietary integration protocol unnecessarily.\n\nI approve the proposed synthetic scenarios for independent verification.",
+        "inputAudit": [
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:source",
+            "name": "REG-03-Findings-Reports-and-Remediation.zip",
+            "size": 7075,
+            "sha256": "40cc3b7914d5a15c9eb19a17f30ab71ab4acd1c1302b1eced4aa99e66afa9a02",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-0",
+            "name": "README.md",
+            "size": 631,
+            "sha256": "4468be3684795f73101edb8d2c31b4b7715847d0bc8925146dc7ab2c9ec78771",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-1",
+            "name": "START.md",
+            "size": 734,
+            "sha256": "82d5ccb15e38eed0b1a3c89b8e2c524ad630ac9da8ee54a9196d23e391ccca29",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-2",
+            "name": "IDEA.md",
+            "size": 1847,
+            "sha256": "64249e2073b3facec3f1e9cd770a1e241ee9133b7fc4e28704cb2d73f5fc2a99",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1199,
+            "sha256": "f966627285d87da02aa24586015ad5f584a293555a5f6fe019ec118bf5d11701",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-5",
+            "name": "fixtures/policy.json",
+            "size": 665,
+            "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-6",
+            "name": "fixtures/records.json",
+            "size": 1447,
+            "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-7",
+            "name": "fixtures/expected-assessment.json",
+            "size": 597,
+            "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-8",
+            "name": "idea.json",
+            "size": 538,
+            "sha256": "b24895758d25173509b3ac2b4b7f3fea2cc57c0561aee7207e64cb5b43afff73",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-9",
+            "name": "attachment-manifest.json",
+            "size": 1537,
+            "sha256": "8551dc78fa98decef8fd6c49cc5e35308842400f34a567bc8ab28a0bb6fe6cf9",
+            "outcome": "available",
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:source",
+            "name": "REG-03-Findings-Reports-and-Remediation.zip",
+            "size": 7075,
+            "sha256": "40cc3b7914d5a15c9eb19a17f30ab71ab4acd1c1302b1eced4aa99e66afa9a02",
+            "outcome": "full",
+            "received": {
+              "size": 7075,
+              "sha256": "40cc3b7914d5a15c9eb19a17f30ab71ab4acd1c1302b1eced4aa99e66afa9a02"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-0",
+            "name": "README.md",
+            "size": 631,
+            "sha256": "4468be3684795f73101edb8d2c31b4b7715847d0bc8925146dc7ab2c9ec78771",
+            "outcome": "full",
+            "received": {
+              "size": 631,
+              "sha256": "4468be3684795f73101edb8d2c31b4b7715847d0bc8925146dc7ab2c9ec78771"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-1",
+            "name": "START.md",
+            "size": 734,
+            "sha256": "82d5ccb15e38eed0b1a3c89b8e2c524ad630ac9da8ee54a9196d23e391ccca29",
+            "outcome": "full",
+            "received": {
+              "size": 734,
+              "sha256": "82d5ccb15e38eed0b1a3c89b8e2c524ad630ac9da8ee54a9196d23e391ccca29"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-2",
+            "name": "IDEA.md",
+            "size": 1847,
+            "sha256": "64249e2073b3facec3f1e9cd770a1e241ee9133b7fc4e28704cb2d73f5fc2a99",
+            "outcome": "full",
+            "received": {
+              "size": 1847,
+              "sha256": "64249e2073b3facec3f1e9cd770a1e241ee9133b7fc4e28704cb2d73f5fc2a99"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "full",
+            "received": {
+              "size": 3537,
+              "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1199,
+            "sha256": "f966627285d87da02aa24586015ad5f584a293555a5f6fe019ec118bf5d11701",
+            "outcome": "full",
+            "received": {
+              "size": 1199,
+              "sha256": "f966627285d87da02aa24586015ad5f584a293555a5f6fe019ec118bf5d11701"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-5",
+            "name": "fixtures/policy.json",
+            "size": 665,
+            "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
+            "outcome": "full",
+            "received": {
+              "size": 665,
+              "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-6",
+            "name": "fixtures/records.json",
+            "size": 1447,
+            "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1",
+            "outcome": "full",
+            "received": {
+              "size": 1447,
+              "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1"
+            },
+            "at": "2026-12-23T10:12:03.849Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-7",
+            "name": "fixtures/expected-assessment.json",
+            "size": 597,
+            "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad",
+            "outcome": "full",
+            "received": {
+              "size": 597,
+              "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad"
+            },
+            "at": "2026-12-23T10:12:03.850Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-8",
+            "name": "idea.json",
+            "size": 538,
+            "sha256": "b24895758d25173509b3ac2b4b7f3fea2cc57c0561aee7207e64cb5b43afff73",
+            "outcome": "full",
+            "received": {
+              "size": 538,
+              "sha256": "b24895758d25173509b3ac2b4b7f3fea2cc57c0561aee7207e64cb5b43afff73"
+            },
+            "at": "2026-12-23T10:12:03.850Z"
+          },
+          {
+            "manifest": "c5974dedaf0c18358df3002c75563d42ab6c695fd8e2f144d442ab2749302a74",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "7c2baf3a-3823-4de9-815d-19c87058e5c2",
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "source": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "version": 1,
+            "key": "8435ce1e-6db2-4632-9498-c857eb1efdf2:0:0-9",
+            "name": "attachment-manifest.json",
+            "size": 1537,
+            "sha256": "8551dc78fa98decef8fd6c49cc5e35308842400f34a567bc8ab28a0bb6fe6cf9",
+            "outcome": "full",
+            "received": {
+              "size": 1537,
+              "sha256": "8551dc78fa98decef8fd6c49cc5e35308842400f34a567bc8ab28a0bb6fe6cf9"
+            },
+            "at": "2026-12-23T10:12:03.850Z"
+          }
+        ],
+        "prototype": {
+          "id": "c517b9a2-2f6d-444d-b83e-c24a58a1e26a",
+          "revision": 1,
+          "source": "1cbf4d3b-07c0-4f5c-b0cb-e643c96a9b36",
+          "title": "REG-003 Findings Reports and Remediation",
+          "brief": "see attached zip",
+          "sourcePin": "79a28e7164891f73d5f2dd26bb55f25a198cf144d5a24eee2e6c97d05f54cc4a",
+          "steps": [
+            "Show local assessment scope, project, source and control revisions, status counts and per-control findings in a web interface.",
+            "Link findings to clauses and supporting records, exposing missing evidence and uncertainty without claiming certification or inventing compliance scores.",
+            "Export human-readable and machine-readable reports for offline review and replay with IDs, versions, applicability, outcomes, limitations, reviewer and evidence provenance.",
+            "Use authorised inputs and redact sensitive evidence while retaining source rights and digests.",
+            "Draft remediation packages for confirmed gaps with clause, approved requirement, observations, engineering objective, unchanged acceptance scenarios and reviewer.",
+            "Require human approval before exporting a portable Forgegentic idea. Prevent self-approval, automated external writes and deployments.",
+            "Flag outdated assessments and preserve historical evidence and reports when reviewing new source versions or reassessing corrected copies against original controls."
+          ],
+          "acceptance": [
+            "R3-A. At the fixture evaluation time, revision 1 shows synthetic-only scope, 2 PASS, 1 FAIL and 4 INSUFFICIENT_EVIDENCE results, each traceable to its clause and record.",
+            "R3-B. An independent reviewer offline can replay the export and match all IDs, versions, outcomes and limitations to the reviewed assessment.",
+            "R3-C. The late-31 finding produces a clause 1 proposal retaining the 30-day criterion. Export is blocked until human approval and the approved file imports as a Forgegentic idea.",
+            "R3-D. Reassessing a corrected late-31 copy under revision 1 creates a separate result and leaves the original FAIL report and evidence unchanged.",
+            "R3-E. Changing policy or evidence marks the affected assessment stale without external writes. After revision 2 review, timely-25 changes from PASS to FAIL in a new assessment.",
+            "R3-F. An independent reviewer completes import, review, assessment, reporting and remediation drafting in the application and reruns all previously accepted tests successfully."
+          ],
+          "additionalInstructions": "REG-03 should deliver the first usable end-to-end Regentic experience, with a functional web interface backed by real assessment results rather than mock data.\n\nPrioritise a clean dashboard that lets users navigate from a regulation or policy to individual controls, evidence, findings and proposed remediation.\n\nMake the remediation package format compatible with the existing Forgegentic attachment workflow. Do not introduce a proprietary integration protocol unnecessarily.\n\nI approve the proposed synthetic scenarios for independent verification.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Which accepted REG-01 and REG-02 revisions and regression suites should be used? Only README.md is committed, blocking baseline verification.",
+              "answer": "Use the exact independently accepted revisions of REG-01 and REG-02 from the existing Regentic repository, including their regression suites, approved interfaces and verification records.\n\nAutomatically locate these revisions through Forgegentic's existing backlog and project records.\n\nIf the repository still contains only README.md, mark REG-03 as blocked until both prerequisites have been completed and accepted.\n\nDo not rebuild functionality belonging to earlier milestones or create parallel Regentic implementations."
+            },
+            {
+              "question": "Where is the approved revision 2 policy? fixtures/policy.json supplies only revision 1, blocking validation of the proposed changed result.",
+              "answer": "The fixtures/policy-v2.json file was included in the REG-01 and REG-02 specification packs.\n\nIt contains the revised synthetic retention requirement of 20 days instead of 30 days.\n\nRetrieve the original fixture from the authorised prerequisite documents, preserve its digest and obtain explicit approval of revision 2 for the acceptance test.\n\nIf the fixture is not accessible, request it as an additional attachment. Do not reconstruct an authoritative document from expected test results."
+            },
+            {
+              "question": "Which portable idea format does Forgegentic accept, and is an OSCAL mapping required for reports?",
+              "answer": "Use the same ZIP-based idea format that Forgegentic currently accepts for its development backlog.\n\nA remediation package should contain:\n- START.md — starter instructions.\n- IDEA.md — engineering requirements and regulatory rationale.\n- ACCEPTANCE.md — approved acceptance criteria.\n- idea.json — machine-readable idea definition.\n- attachment-manifest.json — file identities and digests.\n- Supporting evidence that is authorised and appropriately redacted.\nFor reports, initially support:\nFormat\tPurpose\nMarkdown\tHuman-readable review\nJSON\tMachine-readable evidence and independent replay\nOSCAL\tFuture standards-based interoperability\nOSCAL compatibility is desirable but full OSCAL export is not a blocking requirement for REG-03. Preserve a clear mapping in the data model for subsequent implementation."
+            }
+          ],
+          "createdAt": "2026-12-23T10:12:03.850Z",
+          "artifact": {
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "revision": 1,
+            "specSha256": "210aa055723814056237383dc4e320b39f4ee63d9a2c40438a529172d8343bb1",
+            "kind": "requirements",
+            "digest": "b531fd0d0076736a1a16c450770ac2bdfd63f3bf58b325318d0164883d03f37f"
+          },
+          "digest": "b531fd0d0076736a1a16c450770ac2bdfd63f3bf58b325318d0164883d03f37f"
         }
       }
     ]
