@@ -34,3 +34,4 @@ done
 echo "R2-E passed"
 . forgegentic.verify/web.sh
 . forgegentic.verify/regulation.sh
+. forgegentic.verify/repository.sh

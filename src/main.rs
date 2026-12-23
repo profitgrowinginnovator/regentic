@@ -1,5 +1,6 @@
 mod assessment;
 mod regulation;
+mod repository;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value as V, json};
 use sha2::{Digest, Sha256};
@@ -136,6 +137,7 @@ fn run() -> Result<()> {
         return Err("unsupported schema".into());
     }
     match (*cmd, rest) {
+        ("repo", args) => output = Some(repository::run(&mut db, args)?),
         ("init", [owner]) => {
             let key = token()?;
             db["owner"] = json!(owner);
@@ -145,6 +147,7 @@ fn run() -> Result<()> {
         ("export", []) => {
             let obj = db.as_object_mut().ok_or("invalid project")?;
             obj.remove("keys");
+            obj.remove("repository");
             obj.remove("owner_key");
             println!("{}", serde_json::to_string_pretty(&db)?);
             return Ok(());

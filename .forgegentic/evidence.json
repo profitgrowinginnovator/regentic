@@ -62,5 +62,21 @@
     "githubChecks": [
       "https://github.com/profitgrowinginnovator/regentic/actions/runs/51331044330"
     ]
+  },
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/5",
+    "merge": "0b68fcd62f9a804472672c61b4c584c1308d6ca0",
+    "verified": "8d650b4b6643e46dadd8bef78f24abadfa6edcc5",
+    "head": "8d650b4b6643e46dadd8bef78f24abadfa6edcc5",
+    "workflowOnly": false,
+    "checks": [
+      "code",
+      "functional",
+      "security",
+      "performance"
+    ],
+    "githubChecks": [
+      "https://github.com/profitgrowinginnovator/regentic/actions/runs/51384780473"
+    ]
   }
 ]

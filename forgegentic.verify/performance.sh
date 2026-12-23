@@ -49,3 +49,21 @@ run export | jq -e '(.sources|length)==50 and all(.sources[];.controls[0].state=
 elapsed=$(($(date +%s)-start))
 echo "50 pinned document imports and export in $elapsed seconds (limit 30)"
 test "$elapsed" -le 30
+project="$tmp/load6"
+setup
+repo_start=$(date +%s)
+run repo snapshot load records fixtures/policy.json
+run import fixtures/policy.json records team
+REG_TOKEN="$reviewer" run catalogue SYNTHETIC-POLICY 1 SYN-RET@1,SYN-APP@1 sam ok sufficient
+export REG_TOKEN="$owner"
+run repo profile retention SYNTHETIC-POLICY 1 SYN-RET@1 json 3600 retention
+i=0
+digest=$(sha256sum fixtures/policy.json | cut -d' ' -f1)
+while test "$i" -lt 50; do
+ run repo import retention fixtures/policy.json "$digest" "$repo_start" "$((repo_start+600))" >/dev/null
+ i=$((i+1))
+done
+run repo timeline | jq -e '[.[]|select(.action=="import")]|length==50'
+elapsed=$(($(date +%s)-repo_start))
+echo "50 repository imports with history in $elapsed seconds (limit 30)"
+test "$elapsed" -le 30
