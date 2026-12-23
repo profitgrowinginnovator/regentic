@@ -1,0 +1,6 @@
+{
+  "trigger": "on_merge",
+  "policy": "observe",
+  "workflow": "forgegentic-release.yml",
+  "artifact": "verified-source"
+}

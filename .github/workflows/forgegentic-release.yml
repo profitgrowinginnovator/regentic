@@ -1,0 +1,48 @@
+name: Forgegentic source release
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch
+    name: Release verified source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REVISION: ${{ github.sha }}
+    steps:
+      - name: Select repository object format
+        run: |
+          if [ "${#REVISION}" -eq 64 ]; then echo GIT_DEFAULT_HASH=sha256 >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the exact revision with the pinned Forgegentic CLI
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          archive="$RUNNER_TEMP/forgegentic.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/profitgrowinginnovator/forgegentic/releases/download/v0.3.13/forgegentic-v0.3.13-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$archive"
+          echo "f0117eb293e5bce949245037fb22fb98bc6b129a9e5b9bcdc06b0d82146bad27  $archive" | sha256sum --check -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" forgegentic
+          "$RUNNER_TEMP/forgegentic" verifier-suite-run
+      - name: Package verified revision
+        run: |
+          git archive --format=tar.gz --output="$RUNNER_TEMP/verified-source.tar.gz" "$GITHUB_SHA"
+          cd "$RUNNER_TEMP"
+          echo "$GITHUB_SHA" > revision.txt
+          sha256sum verified-source.tar.gz >> revision.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verified-source
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/verified-source.tar.gz
+            ${{ runner.temp }}/revision.txt
