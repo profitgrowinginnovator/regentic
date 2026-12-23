@@ -2133,7 +2133,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "REG-04 Sgined WASM assessments",
         "description": "see attached zip file",
-        "createdAt": "2026-12-23T11:36:31.962Z"
+        "createdAt": "2026-12-23T11:36:31.962Z",
+        "discovery": {
+          "status": "running",
+          "runId": "1a0c23f6-4b4f-4125-b89a-eaa7b80af3a7",
+          "deadline": 1798026144775
+        }
       }
     ]
   }
