@@ -48,3 +48,4 @@ done
 echo "R2-A/B/C/D/F passed"
 . forgegentic.verify/web.sh
 . forgegentic.verify/regulation.sh
+. forgegentic.verify/repository.sh

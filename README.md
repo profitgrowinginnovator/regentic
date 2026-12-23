@@ -313,3 +313,46 @@ Run `WORK="$PWD" sh forgegentic.verify/functional.sh` and repeat with security.s
 * R5-A/B exercise complete synthetic text and grouped OSCAL import, exact anchors, rejection, revision, applicability and manual verdicts in regulation.sh. The Rust byte-boundary test covers Unicode and ambiguous quotes.
 * R5-C checks denial before opening a missing file, credential failures and changed bytes. R5-D verifies mapping denial before review, stale original and dependent pins and preserved approval. Performance requires 50 document imports plus export within 30 seconds.
 * R5-E remains conditional on confirmed processing rights and independent professional review. Pin the complete official EUR-Lex file and unique Article 5(1)(e) passage, and the NIST OSCAL content v1.4.0 SP 800-53 Rev 5 catalogue version 5.2.0 with clause si-12. Independently compare file hashes, dates, anchors, conditions and exceptions against each original before deciding. Reject any universal 30-day inference from the storage limitation provision. Confirm evidence_status is UNAVAILABLE at drafting. The synthetic suite supplies no official review.
+
+## Offline repository review
+
+An owner can assess a fixed local archive, compare revisions and prepare follow-up work. A designated compliance specialist can inspect the evidence references and record a decision on each control. The CLI uses the existing project store, control approvals and REG_TOKEN. Keep each private workspace outside the repository. The local operator and workspace filesystem are trusted. Never open a project database supplied by an evidence provider.
+
+Start with an initialized workspace and approved controls. Run the following commands with the owner token. Save the designation token securely for the specialist. Use public identifiers for project, scope, policy, objective and slot because these appear in portable reports.
+
+```sh
+regentic "$project" designate lee compliance repository
+regentic "$project" repo snapshot serviceA synthetic-only approved.tar
+regentic "$project" repo profile records SYNTHETIC-POLICY 1 SYN-RET@1 json 3600 retention
+regentic "$project" repo import records config.json "$approved_sha256" "$collected" "$expires"
+regentic "$project" repo show
+```
+
+The immutable revision is SHA-256 of the supplied snapshot bytes. Use an approved Git archive or equivalent frozen file. No checkout, extraction, scanner, provider connection or repository script runs. GitHub access remains disabled. Any external archive provider needs separate owner approval for the exact read-only scope. Inputs must be regular files up to 64 MiB. Supply the expected evidence digest from an independent record and UTC Unix seconds. Validity ends at the earlier of explicit expiry and collection plus the profile lifetime.
+
+Use one slot per control and evidence objective. The final profile arguments select format, maximum age in seconds and objective. Adapters recognize json, yaml and toml objects, regentic evidence or assessment JSON, cyclonedx 1.6 components, slsa in-toto v1 provenance with a matching snapshot subject, junit XML test cases and sarif 2.1.0 runs. These are structural checks. The specialist must inspect the original records, verify origin, integrity, coverage and equivalence, and review security reports before relying on them. Only summaries and hashes enter the repository evidence store.
+
+With the specialist token, take the slot reference from inspect and record PASS, FAIL or UNSUPPORTED with rationale and limitations. Leave ambiguous evidence pending.
+
+```sh
+regentic "$project" repo inspect lee
+regentic "$project" repo review lee records "$reference" FAIL "Observed deletion after deadline" "Sampled records only"
+```
+
+For reuse the source owner runs `repo grant SLOT TARGET_WORKSPACE_ID TARGET_REVISION artifact` on a passing record. Use shared only for organizational JSON, YAML, TOML or Regentic evidence covering the recipient. The destination owner runs `repo reuse SLOT SOURCE_WORKSPACE GRANT_HASH` using the returned hash and a trusted local workspace. Type and objective must match. The destination specialist must check both profiles and scopes and approve the new mapping. Transfers are point-in-time copies with capped expiry. Later source changes require a new transfer. No background synchronization runs.
+
+Repeat snapshot, profile or import on approved changes. Inspect proposals in show and prepare engineering work manually. No ticket, merge or deployment occurs. The owner can use `repo timeline` for historical decisions and `repo retain N` to trim history to 1–10000 successful actions including reads (default 100). Current records and grants are separate. Use `repo export < signing-key.pem` with a private Ed25519 PKCS#8 key. Verify the compact JWS with an independently trusted public key and compare its payload with report. Clause text is hashed. Review notes, evidence contents and identities are omitted. References describe the assessed scope at issue time and carry no deployment authority.
+
+### Regression evidence
+
+Run from the frozen root with WORK set to a writable build directory on native hosts.
+
+| Suite | Acceptance checks |
+| --- | --- |
+| sh forgegentic.verify/code.sh | Frozen Rust tests including expiry equality and malformed inputs, plus JS syntax |
+| sh forgegentic.verify/functional.sh | R6-A through D compare two temporary Git archives, owner grants, format summaries, pinned support decisions, missing, expired, pending and failed results, independent replacements and history |
+| sh forgegentic.verify/security.sh | R6-E checks denied export with a valid signing key, wrong roles, mismatched digests, redaction, signature verification and unchanged archive hash |
+| sh forgegentic.verify/performance.sh | 50 evidence imports and a timeline count within 30 seconds including CLI startup |
+| Independent replay | R6-F requires a separate reviewer to rerun all four suites including prior milestones and record revision, environment, scope, expected and observed results, logs, identity, elapsed time, cost or unavailability, limitations and unresolved regressions. Local runs do not establish independent acceptance. |
+
+The historical pins and check links are in .forgegentic/evidence.json. The synthetic repository workflow is in forgegentic.verify/repository.sh.
