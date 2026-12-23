@@ -2005,7 +2005,11 @@
             "kind": "requirements",
             "digest": "b531fd0d0076736a1a16c450770ac2bdfd63f3bf58b325318d0164883d03f37f"
           },
-          "digest": "b531fd0d0076736a1a16c450770ac2bdfd63f3bf58b325318d0164883d03f37f"
+          "digest": "b531fd0d0076736a1a16c450770ac2bdfd63f3bf58b325318d0164883d03f37f",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-23T10:12:29.214Z"
+          }
         }
       }
     ]
