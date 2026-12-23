@@ -1361,6 +1361,165 @@
             "at": "2026-12-23T09:51:31.700Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+        "sourceHistory": [
+          {
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "name": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "index": 0,
+            "version": 1,
+            "size": 7075,
+            "sha256": "40cc3b7914d5a15c9eb19a17f30ab71ab4acd1c1302b1eced4aa99e66afa9a02",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 631,
+                "sha256": "4468be3684795f73101edb8d2c31b4b7715847d0bc8925146dc7ab2c9ec78771"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 734,
+                "sha256": "82d5ccb15e38eed0b1a3c89b8e2c524ad630ac9da8ee54a9196d23e391ccca29"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1847,
+                "sha256": "64249e2073b3facec3f1e9cd770a1e241ee9133b7fc4e28704cb2d73f5fc2a99"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1199,
+                "sha256": "f966627285d87da02aa24586015ad5f584a293555a5f6fe019ec118bf5d11701"
+              },
+              {
+                "name": "fixtures/policy.json",
+                "slot": "0-5",
+                "size": 665,
+                "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+              },
+              {
+                "name": "fixtures/records.json",
+                "slot": "0-6",
+                "size": 1447,
+                "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1"
+              },
+              {
+                "name": "fixtures/expected-assessment.json",
+                "slot": "0-7",
+                "size": 597,
+                "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-8",
+                "size": 538,
+                "sha256": "b24895758d25173509b3ac2b4b7f3fea2cc57c0561aee7207e64cb5b43afff73"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1537,
+                "sha256": "8551dc78fa98decef8fd6c49cc5e35308842400f34a567bc8ab28a0bb6fe6cf9"
+              }
+            ],
+            "approvedAt": "2026-12-23T10:05:14.452Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "12c16c3b-2d32-4f1b-8c7e-e7f5e57948bc",
+            "name": "REG-03-Findings-Reports-and-Remediation.zip",
+            "submission": "8435ce1e-6db2-4632-9498-c857eb1efdf2",
+            "index": 0,
+            "version": 1,
+            "size": 7075,
+            "sha256": "40cc3b7914d5a15c9eb19a17f30ab71ab4acd1c1302b1eced4aa99e66afa9a02",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 631,
+                "sha256": "4468be3684795f73101edb8d2c31b4b7715847d0bc8925146dc7ab2c9ec78771"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 734,
+                "sha256": "82d5ccb15e38eed0b1a3c89b8e2c524ad630ac9da8ee54a9196d23e391ccca29"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1847,
+                "sha256": "64249e2073b3facec3f1e9cd770a1e241ee9133b7fc4e28704cb2d73f5fc2a99"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1199,
+                "sha256": "f966627285d87da02aa24586015ad5f584a293555a5f6fe019ec118bf5d11701"
+              },
+              {
+                "name": "fixtures/policy.json",
+                "slot": "0-5",
+                "size": 665,
+                "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+              },
+              {
+                "name": "fixtures/records.json",
+                "slot": "0-6",
+                "size": 1447,
+                "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1"
+              },
+              {
+                "name": "fixtures/expected-assessment.json",
+                "slot": "0-7",
+                "size": 597,
+                "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-8",
+                "size": 538,
+                "sha256": "b24895758d25173509b3ac2b4b7f3fea2cc57c0561aee7207e64cb5b43afff73"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1537,
+                "sha256": "8551dc78fa98decef8fd6c49cc5e35308842400f34a567bc8ab28a0bb6fe6cf9"
+              }
+            ],
+            "approvedAt": "2026-12-23T10:05:14.452Z"
+          }
+        ],
+        "files": [
+          "REG-03-Findings-Reports-and-Remediation.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "REG-003 Findings Reports and Remediation",
+        "description": "see attached zip",
+        "createdAt": "2026-12-23T10:05:15.409Z"
       }
     ]
   }
