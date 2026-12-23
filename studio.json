@@ -3141,7 +3141,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "Repository Evidence and Continuous Compliance",
         "description": "see attached zip",
-        "createdAt": "2026-12-23T13:14:50.543Z"
+        "createdAt": "2026-12-23T13:14:50.543Z",
+        "discovery": {
+          "status": "running",
+          "runId": "7be6f5d9-d56b-42ee-8b54-25be1b0c97bb",
+          "deadline": 1798032146017
+        }
       }
     ]
   }
