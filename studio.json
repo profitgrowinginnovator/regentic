@@ -3175,6 +3175,353 @@
               "R6-F: Have an independent reviewer replay M1 and M2 and the previous regression suite on approved snapshots. Record pinned revisions, environment, scope, expected and observed results, evidence, reviewer, duration, cost or unavailability and limitations. Require no unresolved regressions."
             ]
           }
+        },
+        "answers": [
+          "Use the exact independently accepted revisions of:\n- REG-01, REG-02 and REG-03: Control catalogue, assessment engine, reporting and remediation.\n- REG-04: Signed assessment and offline WASM verification.\n- REG-05: Regulatory ingestion and reviewed control generation.\nRetrieve the accepted commits, interfaces, fixtures and regression suites through Forgegentic's existing project records.\n\nCreate two small authorised synthetic Git repository snapshots to demonstrate project isolation, evidence changes and reassessment.\n\nIf the prerequisites are unavailable, mark REG-06 as blocked. Do not recreate earlier Regentic functionality.",
+          "Support the following established formats for the first local workflow:\nEvidence\tFormat\nRegentic assessments and custom evidence\tExisting Regentic JSON\nSoftware bill of materials\tCycloneDX 1.6 JSON\nBuild provenance\tin-toto Statement v1 / SLSA provenance v1\nFunctional test results\tJUnit XML\nReviewed security findings\tSARIF 2.1.0 JSON\nRepository metadata and configuration\tJSON, YAML, TOML\nReuse existing libraries and parsers wherever possible.\n\nDesign evidence ingestion around extensible import adapters so that SPDX, OSCAL and additional vendor-specific formats can be supported later without changing the core assessment engine.\n\nInitially consume existing evidence and approved reports rather than implementing new security scanners.",
+          "Cross-project evidence reuse requires approval from the relevant project owners and an authorised compliance reviewer.\n\nReuse evidence only when:\n- The applicable control and evidence objective are equivalent.\n- The evidence covers the intended project, component or shared service.\n- Its provenance and integrity are verified.\n- The evidence remains current.\n- The proposed mapping has been reviewed and approved.\nArtifact-specific evidence must match the exact artifact digest. Shared organisational evidence can apply to multiple projects where its reviewed scope permits this.\n\nAt the evidence expiry timestamp, the evidence is no longer valid. Freshness requirements should be configurable per control and evidence type."
+        ],
+        "additionalInstructions": "REG-06 should establish the foundation for continuous compliance engineering across multiple software projects.\n\nPrioritise a simple workflow where an authorised user can:\n1. Select a project and repository snapshot.\n2. Select applicable reviewed regulations, standards and policies.\n3. Import available evidence.\n4. Identify verified controls, confirmed gaps and missing evidence.\n5. Review findings and prepare remediation ideas for Forgegentic.\n6. Reassess against future approved repository or policy revisions.\nReuse evidence across multiple compliance frameworks wherever a reviewed mapping permits it.\n\nDesign the integration with GitHub and other repository providers as optional adapters. Regentic must remain usable as a standalone, self-hosted platform with local repositories.\n\nPreserve independent verification, human approval, scope restrictions and historical assessments.\n\nI approve the proposed synthetic fixtures and acceptance scenarios. Proceed once the preceding Regentic milestones have been independently accepted.",
+        "inputAudit": [
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:source",
+            "name": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "size": 5713,
+            "sha256": "2d324940f4b8e4f535b03e83308e29cd8598385e047a37852054f11c018feacf",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-0",
+            "name": "README.md",
+            "size": 655,
+            "sha256": "d120918a5187ea9a7e1b49feaff3936f9b49c14ef7ae896831c3f738ae61084d",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-1",
+            "name": "START.md",
+            "size": 748,
+            "sha256": "a6de5871b5c0f010ae3a6620c229d0f065aef94cb6827b4aa5e7b69888d862ba",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-2",
+            "name": "IDEA.md",
+            "size": 2022,
+            "sha256": "063e02f50b9e80ab7f6934e98feadb083743512da6c31e6de9ea4768f68fda4e",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1242,
+            "sha256": "121e3b82015a7c96f4bbecbebf1238eacf2434d84ba12fcfcf2b2a342a775e2a",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-5",
+            "name": "idea.json",
+            "size": 555,
+            "sha256": "9ca06d4cd17d2fa4334071eeaf9032c6b47cb03f410056df28c932eb674ac0bb",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 1060,
+            "sha256": "7565e14cd7612e4162514c0025f738d90e79f6c353bad1521f7d224dc64c4c55",
+            "outcome": "available",
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:source",
+            "name": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "size": 5713,
+            "sha256": "2d324940f4b8e4f535b03e83308e29cd8598385e047a37852054f11c018feacf",
+            "outcome": "full",
+            "received": {
+              "size": 5713,
+              "sha256": "2d324940f4b8e4f535b03e83308e29cd8598385e047a37852054f11c018feacf"
+            },
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-0",
+            "name": "README.md",
+            "size": 655,
+            "sha256": "d120918a5187ea9a7e1b49feaff3936f9b49c14ef7ae896831c3f738ae61084d",
+            "outcome": "full",
+            "received": {
+              "size": 655,
+              "sha256": "d120918a5187ea9a7e1b49feaff3936f9b49c14ef7ae896831c3f738ae61084d"
+            },
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-1",
+            "name": "START.md",
+            "size": 748,
+            "sha256": "a6de5871b5c0f010ae3a6620c229d0f065aef94cb6827b4aa5e7b69888d862ba",
+            "outcome": "full",
+            "received": {
+              "size": 748,
+              "sha256": "a6de5871b5c0f010ae3a6620c229d0f065aef94cb6827b4aa5e7b69888d862ba"
+            },
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-2",
+            "name": "IDEA.md",
+            "size": 2022,
+            "sha256": "063e02f50b9e80ab7f6934e98feadb083743512da6c31e6de9ea4768f68fda4e",
+            "outcome": "full",
+            "received": {
+              "size": 2022,
+              "sha256": "063e02f50b9e80ab7f6934e98feadb083743512da6c31e6de9ea4768f68fda4e"
+            },
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "full",
+            "received": {
+              "size": 3537,
+              "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+            },
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1242,
+            "sha256": "121e3b82015a7c96f4bbecbebf1238eacf2434d84ba12fcfcf2b2a342a775e2a",
+            "outcome": "full",
+            "received": {
+              "size": 1242,
+              "sha256": "121e3b82015a7c96f4bbecbebf1238eacf2434d84ba12fcfcf2b2a342a775e2a"
+            },
+            "at": "2026-12-23T16:44:28.024Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-5",
+            "name": "idea.json",
+            "size": 555,
+            "sha256": "9ca06d4cd17d2fa4334071eeaf9032c6b47cb03f410056df28c932eb674ac0bb",
+            "outcome": "full",
+            "received": {
+              "size": 555,
+              "sha256": "9ca06d4cd17d2fa4334071eeaf9032c6b47cb03f410056df28c932eb674ac0bb"
+            },
+            "at": "2026-12-23T16:44:28.025Z"
+          },
+          {
+            "manifest": "cfb163d38852757bde85dd4dd1cf493389dab1636e51fecc59ad5825cdc4d255",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "08231418-fab5-4577-b9d7-70323bb887da",
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "source": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "version": 1,
+            "key": "f2bf36f3-8103-4aa9-938c-c18972c65b59:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 1060,
+            "sha256": "7565e14cd7612e4162514c0025f738d90e79f6c353bad1521f7d224dc64c4c55",
+            "outcome": "full",
+            "received": {
+              "size": 1060,
+              "sha256": "7565e14cd7612e4162514c0025f738d90e79f6c353bad1521f7d224dc64c4c55"
+            },
+            "at": "2026-12-23T16:44:28.025Z"
+          }
+        ],
+        "prototype": {
+          "id": "901c2300-715e-4cab-be21-ec3f57a84f32",
+          "revision": 1,
+          "source": "7be6f5d9-d56b-42ee-8b54-25be1b0c97bb",
+          "title": "Repository Evidence and Continuous Compliance",
+          "brief": "see attached zip",
+          "sourcePin": "91530faa4df5055dfe498062b0f5e6b772fce698bd6e76d709031a32d650fa86",
+          "steps": [
+            "Let authorised owners select a project and immutable local snapshot for read-only assessment. Require separate owner approval for scoped read-only GitHub access.",
+            "Import approved metadata, static configuration, functional test results, SBOMs, build provenance and reviewed security reports in existing formats.",
+            "Treat inputs as untrusted data. Never execute repository instructions, probe live targets, run vulnerability discovery or modify production.",
+            "Map evidence to reviewed control versions with rationale, type, source digest, clause, scope, freshness and limitations. Reuse validated records only through approved mappings.",
+            "Distinguish unavailable, stale and review-required evidence from confirmed failure. Require qualified review for proposed interpretations and manual decisions.",
+            "On approved snapshot, profile or evidence changes, flag affected results and propose reassessment or engineering work for review without automatic merges or deployment.",
+            "Provide a project and version timeline with redacted portable reports and signed assessment references. Limit conclusions to the assessed scope.",
+            "Support standalone local operation with isolated project workspaces, role-based access, scoped job state, audit records and retention policies."
+          ],
+          "acceptance": [
+            "R6-A: Assess two authorised local snapshots in separate projects. Verify exact project, scope and immutable revision on each result and reject cross-project reuse without an approved mapping.",
+            "R6-B: Import reviewed inventory, provenance and report fixtures. Compare supported and unsupported controls and their rationales against reviewer-pinned expectations.",
+            "R6-C: Supply missing, expired, pending-review and confirmed-failure cases. Verify distinct statuses and zero passes across those cases.",
+            "R6-D: Change the snapshot, control profile and evidence version in separate runs. Verify affected results lose current validity, reassessment is proposed, history persists and unrelated evidence remains usable.",
+            "R6-E: Run offline with a read-only snapshot. Verify an unauthorised role cannot export results, an authorised role can export a redacted report with signed assessment references, and no source writes or external calls occur.",
+            "R6-F: Have an independent reviewer replay M1 and M2 and the previous regression suite on approved snapshots. Record pinned revisions, environment, scope, expected and observed results, evidence, reviewer, duration, cost or unavailability and limitations. Require no unresolved regressions."
+          ],
+          "additionalInstructions": "REG-06 should establish the foundation for continuous compliance engineering across multiple software projects.\n\nPrioritise a simple workflow where an authorised user can:\n1. Select a project and repository snapshot.\n2. Select applicable reviewed regulations, standards and policies.\n3. Import available evidence.\n4. Identify verified controls, confirmed gaps and missing evidence.\n5. Review findings and prepare remediation ideas for Forgegentic.\n6. Reassess against future approved repository or policy revisions.\nReuse evidence across multiple compliance frameworks wherever a reviewed mapping permits it.\n\nDesign the integration with GitHub and other repository providers as optional adapters. Regentic must remain usable as a standalone, self-hosted platform with local repositories.\n\nPreserve independent verification, human approval, scope restrictions and historical assessments.\n\nI approve the proposed synthetic fixtures and acceptance scenarios. Proceed once the preceding Regentic milestones have been independently accepted.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Which accepted revisions and regression fixtures establish the M1 and M2 baseline for REG-06?",
+              "answer": "Use the exact independently accepted revisions of:\n- REG-01, REG-02 and REG-03: Control catalogue, assessment engine, reporting and remediation.\n- REG-04: Signed assessment and offline WASM verification.\n- REG-05: Regulatory ingestion and reviewed control generation.\nRetrieve the accepted commits, interfaces, fixtures and regression suites through Forgegentic's existing project records.\n\nCreate two small authorised synthetic Git repository snapshots to demonstrate project isolation, evidence changes and reassessment.\n\nIf the prerequisites are unavailable, mark REG-06 as blocked. Do not recreate earlier Regentic functionality."
+            },
+            {
+              "question": "Which evidence formats and versions must the first local workflow support?",
+              "answer": "Support the following established formats for the first local workflow:\nEvidence\tFormat\nRegentic assessments and custom evidence\tExisting Regentic JSON\nSoftware bill of materials\tCycloneDX 1.6 JSON\nBuild provenance\tin-toto Statement v1 / SLSA provenance v1\nFunctional test results\tJUnit XML\nReviewed security findings\tSARIF 2.1.0 JSON\nRepository metadata and configuration\tJSON, YAML, TOML\nReuse existing libraries and parsers wherever possible.\n\nDesign evidence ingestion around extensible import adapters so that SPDX, OSCAL and additional vendor-specific formats can be supported later without changing the core assessment engine.\n\nInitially consume existing evidence and approved reports rather than implementing new security scanners."
+            },
+            {
+              "question": "Who approves cross-project mappings, and which scope and freshness rules govern reuse?",
+              "answer": "Cross-project evidence reuse requires approval from the relevant project owners and an authorised compliance reviewer.\n\nReuse evidence only when:\n- The applicable control and evidence objective are equivalent.\n- The evidence covers the intended project, component or shared service.\n- Its provenance and integrity are verified.\n- The evidence remains current.\n- The proposed mapping has been reviewed and approved.\nArtifact-specific evidence must match the exact artifact digest. Shared organisational evidence can apply to multiple projects where its reviewed scope permits this.\n\nAt the evidence expiry timestamp, the evidence is no longer valid. Freshness requirements should be configurable per control and evidence type."
+            }
+          ],
+          "createdAt": "2026-12-23T16:44:28.025Z",
+          "artifact": {
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "revision": 1,
+            "specSha256": "2e84f7db89e37ec4a3bd33f82c9d6179efefb61cf8c0a4d46afe32c6c273702c",
+            "kind": "requirements",
+            "digest": "e431618b2a9dfda3b95516f01ff4c967cbbe2f481ac47e9d023ddfd79cb86c45"
+          },
+          "digest": "e431618b2a9dfda3b95516f01ff4c967cbbe2f481ac47e9d023ddfd79cb86c45"
         }
       }
     ]
