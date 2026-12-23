@@ -33,3 +33,4 @@ for change in '.sources[0].controls[0].state="DRAFT"' 'del(.sources[0].controls[
 done
 echo "R2-E passed"
 . forgegentic.verify/web.sh
+. forgegentic.verify/regulation.sh

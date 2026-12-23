@@ -1,0 +1,66 @@
+[
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/1",
+    "merge": "ff7990db446d83d319efa63c2f2b8a446eb090c6",
+    "verified": "de500c0c0c08accb5fdc077ff619c1c441a115e0",
+    "head": "e022cfbd776c7f131da1093b32ec26ab9d3310b0",
+    "workflowOnly": true,
+    "checks": [
+      "code",
+      "functional",
+      "security",
+      "performance"
+    ],
+    "githubChecks": [
+      "https://github.com/profitgrowinginnovator/regentic/actions/runs/51283549236"
+    ]
+  },
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/2",
+    "merge": "27e7f69d9fbdc2d2a20289aed1496ae036797be4",
+    "verified": "baf482a5c8d402a5b504e9f697d3e95467cef9c9",
+    "head": "baf482a5c8d402a5b504e9f697d3e95467cef9c9",
+    "workflowOnly": false,
+    "checks": [
+      "code",
+      "functional",
+      "security",
+      "performance"
+    ],
+    "githubChecks": [
+      "https://github.com/profitgrowinginnovator/regentic/actions/runs/51304204904"
+    ]
+  },
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/3",
+    "merge": "47f03662b5e7db23c6387584635fadd92019ab08",
+    "verified": "7ad0744265c5ce3c52b97ab50cd340a3285e509d",
+    "head": "7ad0744265c5ce3c52b97ab50cd340a3285e509d",
+    "workflowOnly": false,
+    "checks": [
+      "code",
+      "functional",
+      "security",
+      "performance"
+    ],
+    "githubChecks": [
+      "https://github.com/profitgrowinginnovator/regentic/actions/runs/51320468724"
+    ]
+  },
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/4",
+    "merge": "4f28e8db3da083afc2338e014d45fe7af51fd4a9",
+    "verified": "496e8a84a3db083606a2955c850186f3d63c7829",
+    "head": "496e8a84a3db083606a2955c850186f3d63c7829",
+    "workflowOnly": false,
+    "checks": [
+      "code",
+      "functional",
+      "security",
+      "performance"
+    ],
+    "githubChecks": [
+      "https://github.com/profitgrowinginnovator/regentic/actions/runs/51331044330"
+    ]
+  }
+]

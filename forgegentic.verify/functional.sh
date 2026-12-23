@@ -47,3 +47,4 @@ for pair in manual:MANUAL_REVIEW exclude:NOT_APPLICABLE; do
 done
 echo "R2-A/B/C/D/F passed"
 . forgegentic.verify/web.sh
+. forgegentic.verify/regulation.sh

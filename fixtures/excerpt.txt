@@ -1,0 +1,2 @@
+Example internal schedule
+§1 Keep records only while needed.
