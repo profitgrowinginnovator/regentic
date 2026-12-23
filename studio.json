@@ -832,9 +832,39 @@
         "description": "See the attached zip file",
         "createdAt": "2026-12-23T09:46:39.688Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "14d5ca0c-59ea-4a83-8d89-3c30a50635de",
-          "deadline": 1798019550257
+          "deadline": 1798019550257,
+          "result": {
+            "requirements": [
+              "Build on the independently accepted REG-01 revision and preserve its tests.",
+              "Bind each assessment to an approved policy and control revision, immutable snapshot, reviewed scope and fixed evaluation time.",
+              "Evaluate retention and named human release approvals deterministically from synthetic or authorised local records and reviewed evidence.",
+              "Limit claims to approved scope. Exclude live probing, production changes and undisclosed external calls.",
+              "Support PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and NOT_APPLICABLE with reviewed rationale for exclusions.",
+              "Propose evidence requests for human review when automated checks cannot resolve a control.",
+              "Export machine-readable results for REG-03 with source clause, control and evidence versions and digests, provenance, expected and observed values, decision basis, clock and limitations."
+            ],
+            "assumptions": [
+              "Implementation blocker — the committed checkout contains only README.md and lacks the accepted REG-01 baseline and tests.",
+              "The supplied policies illustrate synthetic outcomes and confer no regulatory or approval status.",
+              "The supplied expected outcomes remain provisional until independently reviewed and pinned."
+            ],
+            "questions": [
+              "Which accepted REG-01 commit and approval records should establish the baseline and authorised scope?",
+              "Should a matching human approval recorded at or after release yield FAIL or INSUFFICIENT_EVIDENCE?",
+              "Is evidence still valid at the exact evidence_valid_until timestamp?"
+            ],
+            "acceptance": [
+              "R2-A — With both revisions approved, timely-25 returns PASS under the 30-day rule and FAIL under the 20-day rule.",
+              "R2-B — Under both revisions, late-31 returns FAIL and missing-31 returns INSUFFICIENT_EVIDENCE.",
+              "R2-C — matching-prior returns PASS. Missing approval and different-release each return INSUFFICIENT_EVIDENCE. Approval at or after release cannot pass.",
+              "R2-D — At 2026-12-01T12:00:00Z, stale-25 returns INSUFFICIENT_EVIDENCE under both revisions.",
+              "R2-E — Independently substitute a draft control, unavailable control, unapproved target or corrupt required evidence. Each dependent evaluation returns BLOCKED.",
+              "R2-F — Repeat the assessment with identical pinned inputs and clock. Verdicts match and each result identifies the exact control and evidence versions and digests.",
+              "An independent reviewer can reproduce the fixture outcomes and confirm REG-01 tests pass against the recorded candidate revision."
+            ]
+          }
         }
       }
     ]
