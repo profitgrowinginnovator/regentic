@@ -13,3 +13,15 @@ jq -e '(.sources|length)==50 and ([.sources[].controls[]]|length)==100' "$tmp/st
 elapsed=$(($(date +%s)-start))
 echo "50 imports and export in $elapsed seconds (limit 30)"
 test "$elapsed" -le 30
+assessment_setup
+pin=$(bind_target 1 SYN-RET@1 retention retention-days)
+start=$(date +%s)
+i=0
+while [ "$i" -lt 50 ]; do
+  run assess "$pin" "$snapshot" >"$tmp/result"
+  jq -e '(.results|length)==5 and .results[0].verdict=="PASS"' "$tmp/result" >/dev/null
+  i=$((i+1))
+done
+elapsed=$(($(date +%s)-start))
+echo "250 evaluations including CLI and validation in $elapsed seconds (limit 30)"
+test "$elapsed" -le 30

@@ -17,3 +17,18 @@ reject approve SYNTHETIC-POLICY 1 SYN-RET@1 sam yes yes
 REG_TOKEN="$reviewer" reject catalogue SYNTHETIC-POLICY 1 SYN-RET@1 sam yes yes
 reject use SYNTHETIC-POLICY 1 SYN-RET@1
 echo "R1-D and authorisation checks passed"
+assessment_setup
+reject review-target "$policy" 1 SYN-RET@1 retention retention-days "$snapshot" v1 sam forged
+pin=$(bind_target 1 SYN-RET@1 retention retention-days)
+blocked() {
+  run assess "$@" >"$tmp/result"
+  jq -e '.verdict=="BLOCKED" and (has("results")|not)' "$tmp/result"
+}
+blocked unknown "$snapshot"
+blocked "$pin" fixtures/policy.json
+cp "$project/project.json" "$tmp/original"
+for change in '.sources[0].controls[0].state="DRAFT"' 'del(.sources[0].controls[0])' 'del(.targets)'; do
+  jq "$change" "$tmp/original" >"$project/project.json"
+  blocked "$pin" "$snapshot"
+done
+echo "R2-E passed"
