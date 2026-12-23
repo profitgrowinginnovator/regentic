@@ -3649,7 +3649,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "REG-07 Human friendly regentic studio",
         "description": "Look at the zip file. I want to see a prototype before you start the actual build",
-        "createdAt": "2026-12-23T16:58:42.382Z"
+        "createdAt": "2026-12-23T16:58:42.382Z",
+        "discovery": {
+          "status": "running",
+          "runId": "7feb87fb-ff86-4de0-8b78-1c49b5994887",
+          "deadline": 1798045481075
+        }
       }
     ]
   }
