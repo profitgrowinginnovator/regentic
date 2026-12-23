@@ -2641,7 +2641,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "REG-05 REgulation and Standard Import",
         "description": "See attached zip",
-        "createdAt": "2026-12-23T12:23:10.619Z"
+        "createdAt": "2026-12-23T12:23:10.619Z",
+        "discovery": {
+          "status": "running",
+          "runId": "c75ab9a7-ba6c-46eb-962a-576bbb186c66",
+          "deadline": 1798028945218
+        }
       }
     ]
   }
