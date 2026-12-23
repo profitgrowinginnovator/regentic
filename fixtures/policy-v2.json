@@ -1,0 +1,20 @@
+{
+  "policy_id": "SYNTHETIC-POLICY",
+  "revision": "2",
+  "rights": "Original synthetic fixture for unrestricted local benchmark use; not a legal or regulatory statement.",
+  "controls": [
+    {
+      "id": "SYN-RET",
+      "clause": "1",
+      "description": "Synthetic record must be deleted within 20 days of creation.",
+      "days": 20,
+      "evidence": "record creation and deletion dates or verified absence information"
+    },
+    {
+      "id": "SYN-APP",
+      "clause": "2",
+      "description": "A named human approves the specific release before release time.",
+      "evidence": "matching release identifier, human approval and timestamp"
+    }
+  ]
+}
