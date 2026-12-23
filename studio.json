@@ -169,9 +169,38 @@
         "description": "See attached zip file",
         "createdAt": "2026-12-23T07:32:28.172Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "702a10e4-da07-4759-a987-befeaaeee2e6",
-          "deadline": 1798011494771
+          "deadline": 1798011494771,
+          "result": {
+            "requirements": [
+              "Provide a standalone Rust CLI or API to create a local project, import authorised policies or structured catalogues, and review controls alongside their sources.",
+              "Preserve source identity, declared rights, original bytes, digest, revision and clause references. Keep changed files as separate reproducible revisions.",
+              "Draft controls with stable IDs, revisions, source anchors, applicability, evidence requirements, owner and verification method.",
+              "Explain ambiguous interpretations without inventing mappings. Label any simulated AI output explicitly.",
+              "Require qualified human approval of the exact selected revision before assessment use. Never treat manual or incomplete checks as automatic passes.",
+              "Persist and export machine-readable records. Document interfaces, versioning and migration strategy.",
+              "Support a bounded official OSCAL subset when an owner-approved sample and processing rights are available."
+            ],
+            "assumptions": [
+              "The committed README contains only the project name, so no existing application interfaces constrain this first milestone.",
+              "The synthetic JSON fixtures suffice for the initial local workflow. No official OSCAL sample was supplied.",
+              "The proposed scenarios and fixture expectations await independent reviewer approval and pinning."
+            ],
+            "questions": [
+              "Can a reviewer approve individual control revisions within a catalogue, or must approval cover the entire catalogue revision?",
+              "How should a local project establish who qualifies as an approver?",
+              "Which official OSCAL sample, version and processing rights can the owner provide?"
+            ],
+            "acceptance": [
+              "R1-A Import fixtures/policy.json and verify SYNTHETIC-POLICY revision 1, a digest matching the original bytes, and exactly SYN-RET and SYN-APP.",
+              "R1-B Verify both controls start as DRAFT, retain clauses 1 and 2 respectively, scope and evidence requirements, and cannot be used as approved controls.",
+              "R1-C Approve revision 1 and import fixtures/policy-v2.json. Verify the approved 30-day rule remains reproducible and the 20-day revision remains a draft.",
+              "R1-D Test missing rights and corrupt input separately. Each import must identify the affected input and reason, reject it and create no inferred mappings.",
+              "R1-E Restart the local application after importing both revisions and approving only revision 1. Parse the export and verify both revisions and their exact approval states.",
+              "R1-F Demonstrate import of an authorised OSCAL subset or identify the missing sample or rights separately while synthetic import still succeeds."
+            ]
+          }
         }
       }
     ]
