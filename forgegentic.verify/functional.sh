@@ -46,3 +46,4 @@ for pair in manual:MANUAL_REVIEW exclude:NOT_APPLICABLE; do
   jq -e --arg expected "${pair#*:}" '(.results|length)==6 and all(.results[];.verdict==$expected)' "$tmp/result"
 done
 echo "R2-A/B/C/D/F passed"
+. forgegentic.verify/web.sh
