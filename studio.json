@@ -830,7 +830,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "REG-02 Scoped Evidences Evaluation",
         "description": "See the attached zip file",
-        "createdAt": "2026-12-23T09:46:39.688Z"
+        "createdAt": "2026-12-23T09:46:39.688Z",
+        "discovery": {
+          "status": "running",
+          "runId": "14d5ca0c-59ea-4a83-8d89-3c30a50635de",
+          "deadline": 1798019550257
+        }
       }
     ]
   }
