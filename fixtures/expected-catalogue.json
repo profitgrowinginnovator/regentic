@@ -1,0 +1,19 @@
+{
+  "revision_1": {
+    "source_id": "SYNTHETIC-POLICY",
+    "control_ids": [
+      "SYN-RET",
+      "SYN-APP"
+    ],
+    "retention_days": 30
+  },
+  "revision_2": {
+    "source_id": "SYNTHETIC-POLICY",
+    "control_ids": [
+      "SYN-RET",
+      "SYN-APP"
+    ],
+    "retention_days": 20
+  },
+  "note": "All controls initially DRAFT; approval of revision one must not approve revision two."
+}
