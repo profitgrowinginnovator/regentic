@@ -2011,6 +2011,129 @@
             "at": "2026-12-23T10:12:29.214Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+        "sourceHistory": [
+          {
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "name": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "index": 0,
+            "version": 1,
+            "size": 5464,
+            "sha256": "66c790eec353d40a54cab8e55d055d0abf0d073a2994003bb0ce9baa6c96d1c1",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 611,
+                "sha256": "eb38a51b9d9495000cc4b84397e5c2681aab54d50ef6820a38b3f6888f3def55"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 742,
+                "sha256": "35ed0f5a092fa9023e480e4638b55b96522014b0c656a42d639f47be0e9a94e9"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1571,
+                "sha256": "e458798fb6fa8042646bdf6b1b27200d48b9410b34a1d402876ddc0104948dd6"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1124,
+                "sha256": "f35e90dc8e09dd8c19fdad237c9a78246940e49511707f58e6678c0645ad66d8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 509,
+                "sha256": "eb342a5a183c7606004323b7f4ef58012029a221843b26e623b968d163112942"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 1060,
+                "sha256": "8e3575756f91ae74b7b0a615e4e141d2b82ad96335cd74ceb4c69c842b8bcdef"
+              }
+            ],
+            "approvedAt": "2026-12-23T11:36:31.110Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "name": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "index": 0,
+            "version": 1,
+            "size": 5464,
+            "sha256": "66c790eec353d40a54cab8e55d055d0abf0d073a2994003bb0ce9baa6c96d1c1",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 611,
+                "sha256": "eb38a51b9d9495000cc4b84397e5c2681aab54d50ef6820a38b3f6888f3def55"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 742,
+                "sha256": "35ed0f5a092fa9023e480e4638b55b96522014b0c656a42d639f47be0e9a94e9"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1571,
+                "sha256": "e458798fb6fa8042646bdf6b1b27200d48b9410b34a1d402876ddc0104948dd6"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1124,
+                "sha256": "f35e90dc8e09dd8c19fdad237c9a78246940e49511707f58e6678c0645ad66d8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 509,
+                "sha256": "eb342a5a183c7606004323b7f4ef58012029a221843b26e623b968d163112942"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 1060,
+                "sha256": "8e3575756f91ae74b7b0a615e4e141d2b82ad96335cd74ceb4c69c842b8bcdef"
+              }
+            ],
+            "approvedAt": "2026-12-23T11:36:31.110Z"
+          }
+        ],
+        "files": [
+          "REG-04-Signed-WASM-Assessments.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "REG-04 Sgined WASM assessments",
+        "description": "see attached zip file",
+        "createdAt": "2026-12-23T11:36:31.962Z"
       }
     ]
   }
