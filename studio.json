@@ -3885,7 +3885,538 @@
             },
             "answers": []
           }
-        ]
+        ],
+        "answers": [
+          "Support the following platforms:\n- macOS — Apple Silicon and Intel.\n- Windows — x64.\n- Linux — Ubuntu x64 and ARM64.\nUse existing Rust release packaging and cargo binstall where supported.\n\nAim for a simple installation and launch experience such as:\ncargo binstall regentic\nregentic serve\n\n\nThese commands are illustrative until verified against the actual release mechanism.\n\nBundle the production frontend with Regentic wherever practical, so users do not need Node.js, npm or a separate frontend development server.\n\nVerify the supported platforms through isolated installations or CI. Explicitly document any unsupported combinations.",
+          "Reuse the approved synthetic policies, records and assessment fixtures from REG-01 through REG-06.\n\nThe demo should demonstrate the following expected results:\nOutcome\t30-day policy\t20-day policy\nPASS\t2\t1\nFAIL\t1\t2\nINSUFFICIENT_EVIDENCE\t4\t4\nUse the previously approved fixed evaluation timestamp and fixture versions.\n\nThe reviewer should independently confirm these expected outcomes before implementation.\n\nThe demo must generate results using the actual Regentic assessment engine, not hardcoded frontend values.",
+          "Reuse Regentic's existing authentication and authorisation mechanisms wherever possible.\n\nFor local operation:\n- The initial operator creates the workspace.\n- The operator can invite or create a separate reviewer account.\n- The reviewer receives independent credentials or a secure, single-use account invitation.\n- Reviewers see pending controls and assessments requiring their decisions.\nUse separate browser sessions to demonstrate the author and reviewer experiences.\n\nDo not require users to share credentials or modify database records. Preserve separation between authoring and approval.",
+          "Use the project-owned synthetic policies as the mandatory acceptance fixtures.\n\nAlso prepare support for:\n- GDPR Article 5(1)(e), from EUR-Lex.\n- A bounded NIST SP 800-53 OSCAL catalogue subset.\n- Customer-authored policies.\nThe official-source examples are proposed inputs, subject to confirmation of processing rights. Do not claim that their rights or qualified reviewer appointments have already been independently verified.\n\nRestricted standards, including ISO publications and applicable SOC 2 materials, require the appropriate permissions.\n\nFor synthetic testing, I can designate reviewers. Real regulatory interpretations require appropriately qualified compliance, privacy, security or legal reviewers."
+        ],
+        "additionalInstructions": "The primary objective of REG-07 is usability for humans, not simply satisfying technical requirements.\n\nI want a polished product that a compliance manager or business user can operate without knowing Rust, JSON, Git commands or internal Regentic data structures.\n\nPrioritise:\n1. Installation and startup within two commands.\n2. A working demonstration accessible immediately after launch.\n3. Simple upload, creation and version management of regulations, standards and policies.\n4. An intuitive assessment wizard.\n5. Clear visual findings, evidence and recommended next steps.\n6. Understandable, task-oriented documentation.\nPresent a connected, clickable prototype for approval before implementation. Clearly distinguish simulated prototype behavior from working functionality.\n\nReuse the existing Regentic backend. Remove hardcoded frontend mappings and replace them with real persisted application data.\n\nDo not consider REG-07 complete until an independent reviewer has successfully used the actual application from installation through assessment and reporting, without developer assistance.\n\nI approve the proposed requirements and acceptance criteria. Avoid further discovery unless a material unresolved issue prevents implementation.",
+        "inputAudit": [
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:source",
+            "name": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "size": 8749,
+            "sha256": "3449e63a8a4e43f8ff67c1db746dcc6db2735d476fa2f339240123fd32c22c89",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-0",
+            "name": "README.md",
+            "size": 700,
+            "sha256": "242c0eb573b67cfba8e76e6c5d4c40bfd0f38f735190674a3b92f226cd905617",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-1",
+            "name": "START.md",
+            "size": 863,
+            "sha256": "d14b7f32b422d674421acf91de4854c2bbdfc7d6e054d4781e9e212a5f1cd8bb",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-2",
+            "name": "IDEA.md",
+            "size": 8212,
+            "sha256": "1372223e44c113ff8afad39c6f54d255878494806351e17a920f1a6a54ef8b00",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-3",
+            "name": "USER-JOURNEYS.md",
+            "size": 2795,
+            "sha256": "ff5dd0fba8e8eabd2307fab8eb21205c85e9a5e9587f612130b919ed175ba4f5",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 2915,
+            "sha256": "68d9ce4c700b438f64e85e6edc8aaff4355df106a4844bc810b351bca8877e8f",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-5",
+            "name": "idea.json",
+            "size": 468,
+            "sha256": "37237730d8b2109eaeabd6ea3b110b0a9a925bbec7625939818ed17a8dde2520",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 909,
+            "sha256": "18304d1e9d37068a1bd15d6bf0bd6d4be65ce3d6767bd8dcbfb5330d082413d1",
+            "outcome": "available",
+            "at": "2026-12-23T18:01:54.807Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:source",
+            "name": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "size": 8749,
+            "sha256": "3449e63a8a4e43f8ff67c1db746dcc6db2735d476fa2f339240123fd32c22c89",
+            "outcome": "full",
+            "received": {
+              "size": 8749,
+              "sha256": "3449e63a8a4e43f8ff67c1db746dcc6db2735d476fa2f339240123fd32c22c89"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-0",
+            "name": "README.md",
+            "size": 700,
+            "sha256": "242c0eb573b67cfba8e76e6c5d4c40bfd0f38f735190674a3b92f226cd905617",
+            "outcome": "full",
+            "received": {
+              "size": 700,
+              "sha256": "242c0eb573b67cfba8e76e6c5d4c40bfd0f38f735190674a3b92f226cd905617"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-1",
+            "name": "START.md",
+            "size": 863,
+            "sha256": "d14b7f32b422d674421acf91de4854c2bbdfc7d6e054d4781e9e212a5f1cd8bb",
+            "outcome": "full",
+            "received": {
+              "size": 863,
+              "sha256": "d14b7f32b422d674421acf91de4854c2bbdfc7d6e054d4781e9e212a5f1cd8bb"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-2",
+            "name": "IDEA.md",
+            "size": 8212,
+            "sha256": "1372223e44c113ff8afad39c6f54d255878494806351e17a920f1a6a54ef8b00",
+            "outcome": "full",
+            "received": {
+              "size": 8212,
+              "sha256": "1372223e44c113ff8afad39c6f54d255878494806351e17a920f1a6a54ef8b00"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-3",
+            "name": "USER-JOURNEYS.md",
+            "size": 2795,
+            "sha256": "ff5dd0fba8e8eabd2307fab8eb21205c85e9a5e9587f612130b919ed175ba4f5",
+            "outcome": "full",
+            "received": {
+              "size": 2795,
+              "sha256": "ff5dd0fba8e8eabd2307fab8eb21205c85e9a5e9587f612130b919ed175ba4f5"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 2915,
+            "sha256": "68d9ce4c700b438f64e85e6edc8aaff4355df106a4844bc810b351bca8877e8f",
+            "outcome": "full",
+            "received": {
+              "size": 2915,
+              "sha256": "68d9ce4c700b438f64e85e6edc8aaff4355df106a4844bc810b351bca8877e8f"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-5",
+            "name": "idea.json",
+            "size": 468,
+            "sha256": "37237730d8b2109eaeabd6ea3b110b0a9a925bbec7625939818ed17a8dde2520",
+            "outcome": "full",
+            "received": {
+              "size": 468,
+              "sha256": "37237730d8b2109eaeabd6ea3b110b0a9a925bbec7625939818ed17a8dde2520"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          },
+          {
+            "manifest": "ebd6c8ff399616e87feaabeb07fc60cb8f553c3df562f61150b43d11c0105e40",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "acd578b4-f0c9-4178-810d-455b22e2b896",
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "source": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "version": 1,
+            "key": "0b6c1f6d-2e59-4b23-82e8-440945216a6f:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 909,
+            "sha256": "18304d1e9d37068a1bd15d6bf0bd6d4be65ce3d6767bd8dcbfb5330d082413d1",
+            "outcome": "full",
+            "received": {
+              "size": 909,
+              "sha256": "18304d1e9d37068a1bd15d6bf0bd6d4be65ce3d6767bd8dcbfb5330d082413d1"
+            },
+            "at": "2026-12-23T18:01:54.808Z"
+          }
+        ],
+        "prototype": {
+          "id": "ff9951ca-4042-4449-bbf1-0147361b77b1",
+          "revision": 1,
+          "source": "f21b9ba2-2dcf-416a-91b4-14de2f808909",
+          "title": "REG-07 Human friendly regentic studio",
+          "brief": "Look at the zip file. I want to see a prototype before you start the actual build",
+          "sourcePin": "ca57bf0d9f8b2f50e1a26d9ff643b04b50c797555fcb0141200799db81913a9b",
+          "steps": [
+            "Present the connected prototype for review before implementation. Treat independent usability validation as a release gate.",
+            "Inventory the accepted REG-01 through REG-06 baseline, pin fixtures, expected results and reviewer before development. Reuse working Rust services, schemas, parsers, CLI, UI, authentication, audit and persistence. Fix integration gaps and identify new capabilities separately.",
+            "Provide a self-hosted responsive browser workflow for compliance managers, engineers and reviewers. After launch require no terminal, raw JSON, internal IDs, API calls, database setup or developer assistance. Every action must use persisted state or explain its missing prerequisite.",
+            "Provide Projects, Regulations and policies, Assessments, Reports and Settings and help. Offer Create project and Try demo on first use. Show version, start and stop guidance and a clearly labelled local synthetic demo using approved fixtures and real evaluation.",
+            "Use existing release packaging. Aim for two commands to install and launch supported prebuilt releases. Open the browser or display the local address. Default to local binding and require explicit secured configuration for remote access.",
+            "Search and filter the library by title, framework, revision, review status and effective dates. Reveal provenance and digests on demand.",
+            "Support permitted file uploads, available authorised official sources and multiline policy authoring. Show supported formats and extraction limits, progress, validation, source preview, rights and revision. Enforce rights and approval before processing. Never fill missing text.",
+            "Compare source and control revisions, show affected assessments and preserve source history. Keep the approved version active until its replacement receives explicit approval.",
+            "Place anchored clauses beside proposed interpretations, applicability, evidence objectives, uncertainty and manual review needs. Allow authorised editing, rejection and exact revision approval with rationale. Prevent self-approval and preserve role and workspace isolation.",
+            "Offer a clearly non-authoritative draft preview for structure, applicability and evidence needs. Exclude drafts from approved runs.",
+            "Guide selection of project, approved policy or profile revision, authorised read-only local snapshot or synthetic project and approved functional, configuration, inventory, provenance and reviewed assessment evidence. Confirm scope before running reviewed checks.",
+            "Explain deterministic checks, supplied evidence and qualified manual decisions per control. Show run progress, supported cancellation and actionable errors. Never execute repository content, probe live systems, generate exploits or modify targets.",
+            "Count PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and NOT_APPLICABLE separately. Show scope, versions, evaluation time and limitations without scores or certification claims.",
+            "Filter by status, source and control. Trace each finding to its clause, reviewed interpretation, expected and observed evidence, version, freshness and rationale. Offer evidence upload or referral for review.",
+            "Compare runs across revisions, flag stale evidence and affected assessments, and support reassessment without overwriting history.",
+            "Use existing access-controlled, redacted readable and machine-readable exports. Show available signature verification and distinguish local or mock admission and test keys from production trust.",
+            "Prepare remediation proposals only for confirmed ordinary engineering gaps. Require separate approval before downloading a Forgegentic idea ZIP. Never automatically publish, merge or deploy.",
+            "Keep existing CLI commands compatible. Provide simple launch, demo, version, help and prerequisite checks with common examples, defaults, clear errors and exit codes.",
+            "Write a plain-language README covering audience, real capabilities, limitations, supported installation, launch and first assessment. Separate developer details. Provide tested task guides for policy updates, approval, assessments, evidence, export and recovery including rights, local paths and demo limits.",
+            "Use accessible labels, keyboard navigation, readable contrast and layouts that fit desktop and mobile. Exclude secrets and personal data from fixtures, screenshots and reports."
+          ],
+          "acceptance": [
+            "A clean isolated installation following only the README starts locally, opens or shows the browser address and supports documented stop, version, help and prerequisite checks. Record unsupported platforms and verify legacy commands.",
+            "A first-time user launches the installed app, chooses Try demo, inspects the synthetic scope, runs real checks, opens evidence and exports a report within five minutes. Record installation separately and allow no terminal or database intervention after launch.",
+            "Create a project in the browser and import both authorised human-readable text and an approved structured catalogue. Verify complete source previews, rights, permissions, revisions, exact anchors and resulting controls against the inputs.",
+            "Author a policy in plain text and preview it. Confirm the draft cannot run as approved and the author cannot self-approve. A separate reviewer can reject or approve an exact revision with visible rationale.",
+            "Restricted and unapproved sources are denied before processing. Unsupported files and missing prerequisites identify the blocker and corrective action without inventing content or recording success.",
+            "Run the wizard with pinned approved policy, snapshot and evidence. Compare each outcome and all six counts to fixture expectations. Verify scope, time, versions, uncertainty and unchanged snapshot bytes.",
+            "Filter a confirmed failure and a missing-evidence result independently. Each opens the correct clause, interpretation, evidence comparison, freshness, rationale and distinct next action.",
+            "Export both report formats and independently replay the separately approved remediation ZIP. Verify redaction, denial for unauthorised roles, no ZIP before approval and no external writes.",
+            "Change a synthetic limit from 30 to 20 days. Show differences and affected runs. Verify the prior approval stays active until review, then flag stale results, reassess against the pinned expectation and export both unchanged historical and new reports.",
+            "Restart and reopen projects, source revisions, approvals, evidence, audit records and results. Confirm role and scope restrictions persist.",
+            "Complete normal tasks using the keyboard at desktop and narrow widths. Verify labels, contrast and no horizontal overflow. Resolve a benign input or configuration error using Help alone.",
+            "An independent reviewer uses only the quickstart and approved inputs to complete demo, authoring, permitted import, update and recovery in a real browser. Record reviewer, version, fixture hashes, paths, elapsed times, expected and observed results, confusion, extra steps, interventions, failures and limitations. Fix blockers and replay journeys and prior regression suites with no unresolved regressions."
+          ],
+          "screens": [
+            {
+              "title": "Welcome to Regentic Studio",
+              "detail": "Check a policy against evidence from a specific software version. Try a local synthetic example or start a private project. Demo results do not certify compliance.",
+              "fields": [
+                "Project name"
+              ],
+              "actions": [
+                {
+                  "label": "Try demo",
+                  "next": 3
+                },
+                {
+                  "label": "Create project",
+                  "next": 1
+                }
+              ]
+            },
+            {
+              "title": "Projects and policies",
+              "detail": "Sample project Records. Add a permitted document or write a policy. Sample clause 2 requires deletion within 20 days. For an update, compare this draft with the approved 30-day rule.",
+              "fields": [
+                "Policy title",
+                "Authorised file",
+                "Policy text",
+                "Processing rights",
+                "Revision"
+              ],
+              "actions": [
+                {
+                  "label": "Preview policy",
+                  "next": 2
+                },
+                {
+                  "label": "Back to projects",
+                  "next": 0
+                }
+              ]
+            },
+            {
+              "title": "Review clause 2",
+              "detail": "Draft preview only. The proposed control compares recorded deletion time with the clause limit. A reviewer must check exceptions and evidence coverage. Any prior approval remains active. Only a separate authorised reviewer can approve this revision.",
+              "fields": [
+                "Interpretation",
+                "Applies to",
+                "Evidence needed",
+                "Review rationale"
+              ],
+              "actions": [
+                {
+                  "label": "Approve exact revision",
+                  "next": 3
+                },
+                {
+                  "label": "Return for edits",
+                  "next": 1
+                }
+              ]
+            },
+            {
+              "title": "Confirm assessment scope",
+              "detail": "Synthetic Records project, snapshot 12. The approved 20-day retention rule and release approval check apply. Configuration evidence is current. The approval record is missing. Only reviewed checks will run locally.",
+              "fields": [
+                "Project",
+                "Approved revision",
+                "Read-only snapshot",
+                "Evidence",
+                "Scope confirmation"
+              ],
+              "actions": [
+                {
+                  "label": "Run assessment",
+                  "next": 4
+                },
+                {
+                  "label": "Edit policy draft",
+                  "next": 1
+                }
+              ]
+            },
+            {
+              "title": "Assessment complete",
+              "detail": "Illustrative updated run for snapshot 12 at 10 AM UTC. One failure and one insufficient evidence result. Zero passed, manual review, blocked or not applicable. Only the two selected controls were checked.",
+              "fields": [
+                "Status",
+                "Source",
+                "Control"
+              ],
+              "actions": [
+                {
+                  "label": "Inspect retention failure",
+                  "next": 5
+                },
+                {
+                  "label": "Inspect missing approval",
+                  "next": 6
+                },
+                {
+                  "label": "Compare and export",
+                  "next": 7
+                }
+              ]
+            },
+            {
+              "title": "Deletion exceeds the limit",
+              "detail": "Clause 2, revision 2. The reviewed limit is 20 days. Current configuration evidence version 3 shows 25 days. The confirmed gap is five days. A proposed change needs separate approval before download.",
+              "fields": [
+                "Proposed change",
+                "Acceptance check"
+              ],
+              "actions": [
+                {
+                  "label": "Prepare proposal for review",
+                  "next": 7
+                },
+                {
+                  "label": "Back to findings",
+                  "next": 4
+                }
+              ]
+            },
+            {
+              "title": "Approval evidence needed",
+              "detail": "Clause 4 requires approval before release. Snapshot 12 has no dated approval record. The check remains unresolved. Attach an approved record matching this snapshot and confirm scope again.",
+              "fields": [
+                "Approved release record"
+              ],
+              "actions": [
+                {
+                  "label": "Attach and review scope",
+                  "next": 3
+                },
+                {
+                  "label": "Back to findings",
+                  "next": 4
+                }
+              ]
+            },
+            {
+              "title": "Compare reports and review remediation",
+              "detail": "Snapshot 12 passed the old 30-day rule. That run is stale for current use. The new 20-day rule fails. Both reports remain available. A prepared proposal awaits independent approval and cannot yet be downloaded.",
+              "fields": [
+                "Report revision",
+                "Readable or machine-readable format"
+              ],
+              "actions": [
+                {
+                  "label": "Save redacted report and return to results",
+                  "next": 4
+                },
+                {
+                  "label": "Start policy update",
+                  "next": 1
+                },
+                {
+                  "label": "Return home",
+                  "next": 0
+                }
+              ]
+            }
+          ],
+          "additionalInstructions": "The primary objective of REG-07 is usability for humans, not simply satisfying technical requirements.\n\nI want a polished product that a compliance manager or business user can operate without knowing Rust, JSON, Git commands or internal Regentic data structures.\n\nPrioritise:\n1. Installation and startup within two commands.\n2. A working demonstration accessible immediately after launch.\n3. Simple upload, creation and version management of regulations, standards and policies.\n4. An intuitive assessment wizard.\n5. Clear visual findings, evidence and recommended next steps.\n6. Understandable, task-oriented documentation.\nPresent a connected, clickable prototype for approval before implementation. Clearly distinguish simulated prototype behavior from working functionality.\n\nReuse the existing Regentic backend. Remove hardcoded frontend mappings and replace them with real persisted application data.\n\nDo not consider REG-07 complete until an independent reviewer has successfully used the actual application from installation through assessment and reporting, without developer assistance.\n\nI approve the proposed requirements and acceptance criteria. Avoid further discovery unless a material unresolved issue prevents implementation.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Which operating systems and prebuilt packages should the clean installation walkthrough cover?",
+              "answer": "Support the following platforms:\n- macOS — Apple Silicon and Intel.\n- Windows — x64.\n- Linux — Ubuntu x64 and ARM64.\nUse existing Rust release packaging and cargo binstall where supported.\n\nAim for a simple installation and launch experience such as:\ncargo binstall regentic\nregentic serve\n\n\nThese commands are illustrative until verified against the actual release mechanism.\n\nBundle the production frontend with Regentic wherever practical, so users do not need Node.js, npm or a separate frontend development server.\n\nVerify the supported platforms through isolated installations or CI. Explicitly document any unsupported combinations."
+            },
+            {
+              "question": "Which approved fixtures and expected outcomes should anchor the timed demo and revision comparison?",
+              "answer": "Reuse the approved synthetic policies, records and assessment fixtures from REG-01 through REG-06.\n\nThe demo should demonstrate the following expected results:\nOutcome\t30-day policy\t20-day policy\nPASS\t2\t1\nFAIL\t1\t2\nINSUFFICIENT_EVIDENCE\t4\t4\nUse the previously approved fixed evaluation timestamp and fixture versions.\n\nThe reviewer should independently confirm these expected outcomes before implementation.\n\nThe demo must generate results using the actual Regentic assessment engine, not hardcoded frontend values."
+            },
+            {
+              "question": "How should an independent reviewer sign in locally and receive a pending review without sharing operator credentials?",
+              "answer": "Reuse Regentic's existing authentication and authorisation mechanisms wherever possible.\n\nFor local operation:\n- The initial operator creates the workspace.\n- The operator can invite or create a separate reviewer account.\n- The reviewer receives independent credentials or a secure, single-use account invitation.\n- Reviewers see pending controls and assessments requiring their decisions.\nUse separate browser sessions to demonstrate the author and reviewer experiences.\n\nDo not require users to share credentials or modify database records. Preserve separation between authoring and approval."
+            },
+            {
+              "question": "Which official sources have confirmed processing rights and qualified reviewers for this release?",
+              "answer": "Use the project-owned synthetic policies as the mandatory acceptance fixtures.\n\nAlso prepare support for:\n- GDPR Article 5(1)(e), from EUR-Lex.\n- A bounded NIST SP 800-53 OSCAL catalogue subset.\n- Customer-authored policies.\nThe official-source examples are proposed inputs, subject to confirmation of processing rights. Do not claim that their rights or qualified reviewer appointments have already been independently verified.\n\nRestricted standards, including ISO publications and applicable SOC 2 materials, require the appropriate permissions.\n\nFor synthetic testing, I can designate reviewers. Real regulatory interpretations require appropriately qualified compliance, privacy, security or legal reviewers."
+            }
+          ],
+          "createdAt": "2026-12-23T18:01:54.808Z",
+          "artifact": {
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "revision": 1,
+            "specSha256": "c9fe2a7188808601ff2b57dedcfd58a166c64eb5e001df735dce6552b6b8555e",
+            "kind": "requirements",
+            "digest": "f381ceacf668b88290569f0bec18354b1a6ab9f974a87b11e2b2b22b32368411"
+          },
+          "digest": "f381ceacf668b88290569f0bec18354b1a6ab9f974a87b11e2b2b22b32368411"
+        }
       }
     ]
   }
