@@ -1,3 +1,4 @@
+mod assessment;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value as V, json};
 use sha2::{Digest, Sha256};
@@ -182,6 +183,17 @@ fn run() -> Result<()> {
             c["interpretation"] = json!(interpretation);
             c["required_evidence"] = json!(evidence);
             push(list, c)?
+        }
+        ("review-target", [id, rev, key, group, method, file, version, name, reason]) => {
+            authenticate(&db["keys"][*name])?;
+            let pin = assessment::review(
+                &mut db, id, rev, key, group, method, file, version, name, reason,
+            )?;
+            output = Some(pin);
+        }
+        ("assess", [pin, file]) => {
+            println!("{}", assessment::assess(&mut db, pin, file));
+            return Ok(());
         }
         ("use", [id, rev, key]) => {
             let s = controls(&mut db, id, rev)?;

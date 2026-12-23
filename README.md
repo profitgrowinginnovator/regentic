@@ -24,7 +24,7 @@ timestamp leaves the check unresolved.
 
 REG-01 provides the control catalogue and review workflow. The Rust CLI
 imports structured JSON and records human approvals against exact revisions.
-It does not yet run agents, assess releases or certify compliance with the
+It evaluates scoped local evidence. It does not run agents or certify compliance with the
 frameworks above. The example below shows why revision history matters.
 An approved 30-day deletion rule remains available for earlier reviews
 while a new 20-day rule awaits approval.
@@ -98,3 +98,59 @@ jq and sha256sum installed. Each command exits nonzero on failure.
 | security | R1-D reject named missing rights and broken JSON with empty export, exclude credentials and deny unauthorised or incomplete approvals |
 | performance | 50 sequential imports plus export of 100 controls within 30 seconds after build, a local batch latency budget |
 | R1-F | Official NIST SP 800-53 Rev 5 OSCAL sample unavailable. Processing rights separately unavailable. Record exact version, digest and rights before adding an adapter. Synthetic JSON only today. |
+
+## REG-02 scoped evidence evaluation
+
+As a designated reviewer I can approve an explicit association between an
+approved catalogue control, a local evidence group and an evaluator. As an
+assessor I can replay the resulting pin and share the JSON with REG-03.
+The accepted REG-01 snapshot was de500c0c0c08accb5fdc077ff619c1c441a115e0
+(all four Forgegentic checks passed). The implementation base
+1bf2b09531834caf6a3ba31a798b05d304c78269 preserves its application and tests.
+
+Use the existing project and reviewer commands with import scope
+`synthetic-only` and catalogue approval for both controls. With Sam's
+reviewer token in REG_TOKEN, the following reviews one group of an
+authorised local records.json and evaluates it.
+
+```sh
+pin=$(regentic project review-target SYNTHETIC-POLICY 1 SYN-RET@1 retention retention-days records.json v1 sam "Reviewed synthetic deletion dates")
+regentic project assess "$pin" records.json
+```
+
+The arguments after the control are group, evaluator, local file, evidence
+version, reviewer and rationale. For SYN-APP@1 use group `approvals` and
+evaluator `prior-human`. Review revision 2 separately. Review covers the
+entire selected group and attests to provenance, human identities and
+permission to process and export all its fields. Use only trusted local
+project storage. Keep the exact input bytes for replay. Changes anywhere
+in the file invalidate its pin. No live probes or external requests occur.
+
+The JSON object needs `fixture_scope` matching the control scope,
+`evaluation_at` in UTC YYYY-MM-DDTHH:MM:SSZ and a nonempty group array
+with unique string `case` values. Optional `evidence_valid_until` is
+exclusive. See assessment_setup in forgegentic.verify/common.sh for examples.
+Retention compares calendar days from created to deleted. Prior approval
+requires a matching release_id, named reviewer and approved_at before
+released_at. A reviewer must confirm that the name denotes a human.
+Use `exclude` with a reviewed reason for NOT_APPLICABLE. Unregistered
+methods require manual review. Add deterministic predicates to CHECKS
+in src/assessment.rs and register new semantics under distinct names.
+
+The regentic.assessment.v1 exchange includes a pin and either a top-level
+BLOCKED verdict with reason or results with observed records, verdicts,
+basis and proposed requests for unresolved evidence. Each binding identifies
+the source, clause, expected rule, control revision, review, scope, clock
+and versioned snapshot. Source and snapshot SHA-256 cover raw bytes.
+Control and individual evidence SHA-256 cover compact serde_json values.
+Consumers must inspect verdicts even when the command succeeds.
+
+| Command from source root | Evidence |
+|---|---|
+| sh forgegentic.verify/code.sh | Frozen build, REG-01 unit tests and calendar boundaries |
+| sh forgegentic.verify/functional.sh | R2-A/B/D day 25 passes only revision 1, late fails both, absent and expired proof insufficient. R2-C prior approval passes, equal and later fail, mismatched, missing and ambiguous proof insufficient. R2-F byte-identical replay and digest fields. Manual and exclusion decisions |
+| sh forgegentic.verify/security.sh | R2-E unauthorised review rejected, draft, missing control, unapproved target and substituted bytes blocked |
+| sh forgegentic.verify/performance.sh | 50 CLI assessments of five cases including JSON validation within 30 seconds, alongside REG-01 import limit |
+
+Studio uses writable /work and vendored dependencies. For native Unix
+checks export WORK to a writable directory and prepopulate Cargo's cache.
