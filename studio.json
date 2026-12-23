@@ -2135,9 +2135,38 @@
         "description": "see attached zip file",
         "createdAt": "2026-12-23T11:36:31.962Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "1a0c23f6-4b4f-4125-b89a-eaa7b80af3a7",
-          "deadline": 1798026144775
+          "deadline": 1798026144775,
+          "result": {
+            "requirements": [
+              "Use established signing and verification libraries to issue portable, scoped Regentic assessments for exact WASM bytes.",
+              "Sign the artifact digest, approved control profile and version, evidence manifest digest, outcome, scope, issuer, issuance and expiry times, and reviewed exceptions.",
+              "Document statement semantics, versioning, trust boundaries and a stable Fastgentic verification interface.",
+              "Demonstrate admission offline using harmless local WASM, a test issuer and a mock verifier without production runtime changes.",
+              "Require a trusted signature, matching artifact and current policy, explicit scoped approval and complete mandatory results.",
+              "Exclude test identities from production trust and keep signing secrets out of fixtures, source control, logs and exports.",
+              "Preserve historical assessments when a policy revision requires reassessment."
+            ],
+            "assumptions": [
+              "Implementation is blocked pending an accepted REG-03 revision and its assessment outputs and regression suite. The checkout contains only README.md.",
+              "R4-A through R4-E remain proposals pending independent review and pinning of tests and expected outcomes. Implementation requires owner approval."
+            ],
+            "questions": [
+              "Which accepted REG-03 commit and evidence fixtures should serve as the baseline?",
+              "Which policy defines mandatory results, permitted exceptions and trusted issuers for the offline demonstration?",
+              "Must the offline verifier check revocation, and what trusted revocation data would it use?"
+            ],
+            "acceptance": [
+              "R4-A verifies and admits a trusted, unexpired approved pass for the exact fixture bytes and current scoped policy.",
+              "R4-B denies each of a signed failure, a signed claim missing a mandatory result, an absent attestation and an invalid signature.",
+              "R4-C denies each of altered WASM bytes, a wrong policy revision, an untrusted issuer, expiry and malformed input.",
+              "R4-C records reproducible revocation results or explicitly identifies revocation as unsupported.",
+              "R4-D applies a policy requiring reassessment, denies the previous pass for unchanged bytes and retains the original record unchanged.",
+              "R4-E requires an independent reviewer to reproduce every admission result offline and run the prior Regentic suite without regressions.",
+              "The review record includes scope, baseline and candidate commits, environment, expected and observed outcomes, evidence, reviewer, elapsed time, cost or unavailable, and limitations."
+            ]
+          }
         }
       }
     ]
