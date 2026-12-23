@@ -1,4 +1,5 @@
 mod assessment;
+mod regulation;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value as V, json};
 use sha2::{Digest, Sha256};
@@ -161,6 +162,12 @@ fn run() -> Result<()> {
             )?;
             output = Some(key)
         }
+        ("ingest", [manifest, input]) => regulation::ingest(&mut db, manifest, input)?,
+        ("decide", args) => regulation::decide(&mut db, args)?,
+        ("map-evidence", [pin, id, rev, key, name, reason]) => {
+            authenticate(&db["keys"][*name])?;
+            assessment::map(&mut db, pin, id, rev, key, name, reason)?;
+        }
         ("import", [file, scope, owner]) => {
             authenticate(&db["owner_key"])?;
             import(&mut db, file, scope, owner).map_err(|e| format!("{file}: {e}"))?
@@ -175,6 +182,13 @@ fn run() -> Result<()> {
                 .filter(|x| x["rule"]["id"] == c["rule"]["id"])
                 .count()
                 + 1;
+            if !c["review_required"].is_null() {
+                if *method != "manual" {
+                    return Err("manual verification required".into());
+                }
+                c["applicability"] = json!("UNKNOWN");
+                c.as_object_mut().unwrap().remove("rejection");
+            }
             c["revision"] = json!(next);
             c["state"] = json!("DRAFT");
             c["scope"] = json!(scope);
@@ -212,6 +226,9 @@ fn run() -> Result<()> {
             authenticate(&db["keys"][*name])?;
             let s = controls(&mut db, id, rev)?;
             let list = array(&s["controls"])?;
+            if !s["manifest"].is_null() {
+                return Err("use decide for regulated sources".into());
+            }
             let mut ids = HashSet::new();
             let mut indices = vec![];
             for key in selection.split(',') {

@@ -36,3 +36,16 @@ done
 elapsed=$(($(date +%s)-start))
 echo "50 offline JWT admissions in $elapsed seconds (limit 30)"
 test "$elapsed" -le 30
+project="$tmp/schedule"
+setup
+start=$(date +%s)
+i=0
+while [ "$i" -lt 50 ]; do
+  jq --arg rev "$i" '.revision=$rev' fixtures/source.json >"$tmp/m"
+  run ingest "$tmp/m" fixtures/excerpt.txt
+  i=$((i+1))
+done
+run export | jq -e '(.sources|length)==50 and all(.sources[];.controls[0].state=="DRAFT")'
+elapsed=$(($(date +%s)-start))
+echo "50 pinned document imports and export in $elapsed seconds (limit 30)"
+test "$elapsed" -le 30

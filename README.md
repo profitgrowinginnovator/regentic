@@ -286,3 +286,30 @@ reviewer, environment, elapsed time and script outputs for all four runs
 before acceptance. Total review time and cost unavailable. Native macOS
 uses the in-process HTTP handler. Linux container execution remains unverified.
 Earlier limitations including R1-F still apply.
+
+## REG-05 · Source review in the CLI
+
+As owner, I can supply a complete UTF-8 document and a separately reviewed source manifest. As a designated specialist, I can trace an interpretation to the source, reject it or decide applicability. As an assessor, I can inspect amendment impacts without changing the approved profile.
+
+Use the existing project and REG_TOKEN roles. The owner prepares a trusted manifest using fixtures/source.json as the schema. Never accept approval flags from a document supplier. The owner attests to the origin, dates, SHA-256 of the full file, rights review, classification and reviewer qualifications. Restricted inputs including licensed standards need access set to restricted and licensed and processing_rights both true. Use a unique exact quote for text, or format oscal with the catalogue metadata version as revision and the control ID as clause. Each source series tracks one bounded provision. Keep policy_id and control stable across amendments. Use separate series for additional provisions.
+
+```sh
+# Owner
+regentic PROJECT ingest fixtures/source.json fixtures/excerpt.txt
+regentic PROJECT export
+# Switch to the token of a designated reviewer with retention expertise
+regentic PROJECT decide SCHEDULE 1 RET@1 sam APPROVED YES "Scope and purpose checked"
+regentic PROJECT use SCHEDULE 1 RET@1
+```
+
+Replace the input filename with --fetch for direct HTTPS retrieval from the owner-approved origin using curl. Use only trusted public URLs. Redirects are not followed. Export includes the full document and must be protected accordingly. Text anchors use zero-based byte ranges with an exclusive end. OSCAL anchors point to the complete statement including parameters and subparts. The importer builds a draft from deterministic extraction and owner-supplied proposal fields. No external model receives document data.
+
+Use REJECTED with YES, NO or UNKNOWN and a reason to decline. Use revise with manual verification for a fresh interpretation. Approval requires YES or NO. Bind YES to manual and NO to exclude using review-target. Manual review stays unresolved. A software result provides no legal or certification decision. For reuse of the same snapshot digest and group across source IDs, a reviewer runs `regentic PROJECT map-evidence FROM_PIN POLICY REV CONTROL@REV REVIEWER REASON` before binding the destination. This records permission for that specific mapping. Repackaged evidence cannot be identified by digest. Export shows impacts and stale_targets. Assessing a stale pin returns BLOCKED. Imports perform no deployment.
+
+### Verification
+
+Run `WORK="$PWD" sh forgegentic.verify/functional.sh` and repeat with security.sh, code.sh and performance.sh on a native development host with cached dependencies. Linux verification uses /work and vendored Cargo sources. The macOS web suite runs in process.
+
+* R5-A/B exercise complete synthetic text and grouped OSCAL import, exact anchors, rejection, revision, applicability and manual verdicts in regulation.sh. The Rust byte-boundary test covers Unicode and ambiguous quotes.
+* R5-C checks denial before opening a missing file, credential failures and changed bytes. R5-D verifies mapping denial before review, stale original and dependent pins and preserved approval. Performance requires 50 document imports plus export within 30 seconds.
+* R5-E remains conditional on confirmed processing rights and independent professional review. Pin the complete official EUR-Lex file and unique Article 5(1)(e) passage, and the NIST OSCAL content v1.4.0 SP 800-53 Rev 5 catalogue version 5.2.0 with clause si-12. Independently compare file hashes, dates, anchors, conditions and exceptions against each original before deciding. Reject any universal 30-day inference from the storage limitation provision. Confirm evidence_status is UNAVAILABLE at drafting. The synthetic suite supplies no official review.

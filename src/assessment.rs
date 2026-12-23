@@ -96,6 +96,36 @@ fn approved(db: &mut V, id: &str, rev: &str, key: &str) -> Result<(V, V)> {
     Ok((s["sha256"].clone(), c.clone()))
 }
 
+pub fn map(
+    db: &mut V,
+    pin: &str,
+    id: &str,
+    rev: &str,
+    key: &str,
+    name: &str,
+    reason: &str,
+) -> Result<()> {
+    let (_, c) = approved(db, id, rev, key)?;
+    let b = &db["targets"][pin];
+    if b.is_null()
+        || digest(b) != pin
+        || !db["stale"][pin].is_null()
+        || b["policy"] == id
+        || b["scope"] != c["scope"]
+        || db["owner"] == name
+        || (!c["review_required"].is_null()
+            && !array(&db["reviewers"])?
+                .iter()
+                .any(|r| r["identity"] == name && r["expertise"] == c["review_required"]))
+    {
+        return Err("invalid evidence mapping".into());
+    }
+    let m = json!({"from":pin,"policy":id,"revision":rev,"control":key,"reviewer":name,"rationale":reason,"snapshot":b["snapshot_sha256"],"group":b["group"]});
+    let mapping_id = digest(&m);
+    db["mappings"][mapping_id] = m;
+    Ok(())
+}
+
 pub fn review(
     db: &mut V,
     id: &str,
@@ -109,7 +139,38 @@ pub fn review(
     reason: &str,
 ) -> Result<String> {
     let (source, c) = approved(db, id, rev, key)?;
+    if !c["review_required"].is_null()
+        && !((c["applicability"] == "YES" && method == "manual")
+            || (c["applicability"] == "NO" && method == "exclude"))
+    {
+        return Err("method conflicts with applicability or manual review".into());
+    }
     let bytes = fs::read(file)?;
+    let snapshot = hash(&bytes);
+    let mut dependencies = vec![];
+    for (pin, b) in db["targets"].as_object().into_iter().flatten() {
+        if b["policy"] != id
+            && b["snapshot_sha256"] == snapshot
+            && b["group"] == group
+            && b["mapped_from"].is_null()
+        {
+            dependencies.push(pin.clone());
+            if !db["mappings"]
+                .as_object()
+                .into_iter()
+                .flatten()
+                .any(|(_, m)| {
+                    m["from"] == *pin
+                        && m["policy"] == id
+                        && m["revision"] == rev
+                        && m["control"] == key
+                        && db["stale"][pin].is_null()
+                })
+            {
+                return Err("reviewed evidence mapping required".into());
+            }
+        }
+    }
     let data: V = serde_json::from_slice(&bytes)?;
     let mut seen = HashSet::new();
     let cases = array(&data[group])?;
@@ -122,7 +183,7 @@ pub fn review(
     {
         return Err("invalid snapshot scope, clock or case identity".into());
     }
-    let binding = json!({
+    let mut binding = json!({
         "policy": id,
         "revision": rev,
         "source_sha256": source,
@@ -139,6 +200,9 @@ pub fn review(
         "rationale": reason,
         "evaluation_at": data["evaluation_at"]
     });
+    if !dependencies.is_empty() {
+        binding["mapped_from"] = json!(dependencies);
+    }
     let pin = digest(&binding);
     db["targets"][&pin] = binding;
     Ok(pin)
@@ -147,6 +211,9 @@ pub fn review(
 pub fn assess(db: &mut V, pin: &str, file: &str) -> V {
     let b = db["targets"][pin].clone();
     let blocked = |reason: &str| json!({"schema":"regentic.assessment.v1","pin":pin,"binding":b,"verdict":"BLOCKED","basis":reason});
+    if !db["stale"][pin].is_null() {
+        return blocked("STALE: source amended");
+    }
     if b.is_null() || digest(&b) != pin {
         return blocked("target unavailable or unapproved");
     }
