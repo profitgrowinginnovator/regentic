@@ -3143,9 +3143,38 @@
         "description": "see attached zip",
         "createdAt": "2026-12-23T13:14:50.543Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "7be6f5d9-d56b-42ee-8b54-25be1b0c97bb",
-          "deadline": 1798032146017
+          "deadline": 1798032146017,
+          "result": {
+            "requirements": [
+              "Let authorised owners select a project and immutable local snapshot for read-only assessment. Require separate owner approval for scoped read-only GitHub access.",
+              "Import approved metadata, static configuration, functional test results, SBOMs, build provenance and reviewed security reports in existing formats.",
+              "Treat inputs as untrusted data. Never execute repository instructions, probe live targets, run vulnerability discovery or modify production.",
+              "Map evidence to reviewed control versions with rationale, type, source digest, clause, scope, freshness and limitations. Reuse validated records only through approved mappings.",
+              "Distinguish unavailable, stale and review-required evidence from confirmed failure. Require qualified review for proposed interpretations and manual decisions.",
+              "On approved snapshot, profile or evidence changes, flag affected results and propose reassessment or engineering work for review without automatic merges or deployment.",
+              "Provide a project and version timeline with redacted portable reports and signed assessment references. Limit conclusions to the assessed scope.",
+              "Support standalone local operation with isolated project workspaces, role-based access, scoped job state, audit records and retention policies."
+            ],
+            "assumptions": [
+              "Implementation is blocked pending the accepted REG-03, REG-04 and REG-05 revisions and prior regression suite. The committed checkout contains only a README heading.",
+              "R6-A through R6-F remain proposed until an independent reviewer pins expected outcomes and the owner approves implementation scope."
+            ],
+            "questions": [
+              "Which accepted revisions and regression fixtures establish the M1 and M2 baseline for REG-06?",
+              "Which evidence formats and versions must the first local workflow support?",
+              "Who approves cross-project mappings, and which scope and freshness rules govern reuse?"
+            ],
+            "acceptance": [
+              "R6-A: Assess two authorised local snapshots in separate projects. Verify exact project, scope and immutable revision on each result and reject cross-project reuse without an approved mapping.",
+              "R6-B: Import reviewed inventory, provenance and report fixtures. Compare supported and unsupported controls and their rationales against reviewer-pinned expectations.",
+              "R6-C: Supply missing, expired, pending-review and confirmed-failure cases. Verify distinct statuses and zero passes across those cases.",
+              "R6-D: Change the snapshot, control profile and evidence version in separate runs. Verify affected results lose current validity, reassessment is proposed, history persists and unrelated evidence remains usable.",
+              "R6-E: Run offline with a read-only snapshot. Verify an unauthorised role cannot export results, an authorised role can export a redacted report with signed assessment references, and no source writes or external calls occur.",
+              "R6-F: Have an independent reviewer replay M1 and M2 and the previous regression suite on approved snapshots. Record pinned revisions, environment, scope, expected and observed results, evidence, reviewer, duration, cost or unavailability and limitations. Require no unresolved regressions."
+            ]
+          }
         }
       }
     ]
