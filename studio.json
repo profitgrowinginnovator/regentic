@@ -9,6 +9,166 @@
         "createdAt": "2026-12-22T18:08:08.226Z"
       }
     ],
-    "ideas": []
+    "ideas": [
+      {
+        "priority": "High",
+        "id": "4f07eae7-f850-4017-901b-35d43dac32d2",
+        "sourceHistory": [
+          {
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "name": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "index": 0,
+            "version": 1,
+            "size": 7190,
+            "sha256": "c3ddfd51bb89be3417e57b509aa586fc496ad4cf527d94f24b65cbadb0843ca3",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 692,
+                "sha256": "4f3b01e96fab0dd8880456d2ca02b80372617b9b29f64f6d846fb3df2401c324"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 755,
+                "sha256": "c85a492586be7c37652d42ceeab8126e0037c537f16b015b679187ac340575f7"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 2007,
+                "sha256": "44e308c1577ce65e1f34d4a668695563e6ad877dd98e83a057d5faecea74717e"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1251,
+                "sha256": "199f76aa0ff85a44ac6e018f8184146faad55572f2e2057220005ff6a59982a7"
+              },
+              {
+                "name": "fixtures/policy.json",
+                "slot": "0-5",
+                "size": 665,
+                "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+              },
+              {
+                "name": "fixtures/policy-v2.json",
+                "slot": "0-6",
+                "size": 665,
+                "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811"
+              },
+              {
+                "name": "fixtures/expected-catalogue.json",
+                "slot": "0-7",
+                "size": 394,
+                "sha256": "ea006a64d83a0ce4fbe1bf861ebe4b61f616a94f43ad32928dfb4b8466f8d191"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-8",
+                "size": 524,
+                "sha256": "fbbf435336c44b52ad3c0914b32ebe83452e63529f5efb59cec405b66bf8bd7c"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1537,
+                "sha256": "dcc0858348c871693fa1f73d135fb44dbafab4fdda0bb93a33d4071554ba9e7e"
+              }
+            ],
+            "approvedAt": "2026-12-23T07:32:27.642Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "name": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "index": 0,
+            "version": 1,
+            "size": 7190,
+            "sha256": "c3ddfd51bb89be3417e57b509aa586fc496ad4cf527d94f24b65cbadb0843ca3",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 692,
+                "sha256": "4f3b01e96fab0dd8880456d2ca02b80372617b9b29f64f6d846fb3df2401c324"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 755,
+                "sha256": "c85a492586be7c37652d42ceeab8126e0037c537f16b015b679187ac340575f7"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 2007,
+                "sha256": "44e308c1577ce65e1f34d4a668695563e6ad877dd98e83a057d5faecea74717e"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1251,
+                "sha256": "199f76aa0ff85a44ac6e018f8184146faad55572f2e2057220005ff6a59982a7"
+              },
+              {
+                "name": "fixtures/policy.json",
+                "slot": "0-5",
+                "size": 665,
+                "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+              },
+              {
+                "name": "fixtures/policy-v2.json",
+                "slot": "0-6",
+                "size": 665,
+                "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811"
+              },
+              {
+                "name": "fixtures/expected-catalogue.json",
+                "slot": "0-7",
+                "size": 394,
+                "sha256": "ea006a64d83a0ce4fbe1bf861ebe4b61f616a94f43ad32928dfb4b8466f8d191"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-8",
+                "size": 524,
+                "sha256": "fbbf435336c44b52ad3c0914b32ebe83452e63529f5efb59cec405b66bf8bd7c"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1537,
+                "sha256": "dcc0858348c871693fa1f73d135fb44dbafab4fdda0bb93a33d4071554ba9e7e"
+              }
+            ],
+            "approvedAt": "2026-12-23T07:32:27.642Z"
+          }
+        ],
+        "files": [
+          "REG-01-Control-Catalogue-and-Review.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "REG-01 Control Catalogue and Review",
+        "description": "See attached zip file",
+        "createdAt": "2026-12-23T07:32:28.172Z"
+      }
+    ]
   }
 }
