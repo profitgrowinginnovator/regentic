@@ -3651,9 +3651,10 @@
         "description": "Look at the zip file. I want to see a prototype before you start the actual build",
         "createdAt": "2026-12-23T16:58:42.382Z",
         "discovery": {
-          "status": "running",
+          "status": "failed",
           "runId": "7feb87fb-ff86-4de0-8b78-1c49b5994887",
-          "deadline": 1798045481075
+          "deadline": 1798045481075,
+          "error": "Discovery failed independent acceptance. See the run logs."
         }
       }
     ]
