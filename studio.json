@@ -2513,7 +2513,11 @@
             "kind": "requirements",
             "digest": "79178465b2ba2ba935805a21d42988725865e7ae455c29f1ea8b47ee46586203"
           },
-          "digest": "79178465b2ba2ba935805a21d42988725865e7ae455c29f1ea8b47ee46586203"
+          "digest": "79178465b2ba2ba935805a21d42988725865e7ae455c29f1ea8b47ee46586203",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-23T11:41:08.413Z"
+          }
         }
       }
     ]
