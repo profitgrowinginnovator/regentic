@@ -865,6 +865,497 @@
               "An independent reviewer can reproduce the fixture outcomes and confirm REG-01 tests pass against the recorded candidate revision."
             ]
           }
+        },
+        "answers": [
+          "Use the exact independently verified and accepted REG-01 commit in the standalone Regentic repository, together with its acceptance test results and approval records.\n\nAutomatically locate the accepted revision through Forgegentic's existing project and backlog records.\n\nIf the checkout contains only README.md, confirm whether REG-01 has been completed and published to the correct repository.\n\nDo not recreate REG-01 functionality or start a separate Regentic implementation. If REG-01 has not yet been accepted, mark REG-02 as blocked by its prerequisite.",
+          "Return FAIL when reliable evidence confirms that human approval occurred at or after the release timestamp.\n\nUse the following distinction:\nEvidence\tResult\nValid matching approval before release\tPASS\nMatching approval at or after release\tFAIL\nMissing approval evidence\tINSUFFICIENT_EVIDENCE\nApproval for a different release\tINSUFFICIENT_EVIDENCE\nAmbiguous or unreliable timestamps\tINSUFFICIENT_EVIDENCE\nA confirmed violation is different from an inability to establish compliance.",
+          "The evidence_valid_until timestamp is exclusive.\n\nEvidence is valid only when the evaluation timestamp is strictly earlier than its expiry timestamp.\n\nAt the exact expiry timestamp, consider the evidence expired and return INSUFFICIENT_EVIDENCE unless another valid evidence record establishes the outcome.\n\nUse UTC timestamps and a fixed evaluation clock to ensure reproducible assessments."
+        ],
+        "additionalInstructions": "Design the assessment engine as a generic, extensible Regentic capability. Do not hardcode retention and human approval rules into the core architecture.\n\nUse these two controls to demonstrate the evaluation framework, with additional reviewed controls supported later.\n\nPrefer deterministic Rust-based evaluation over LLM interpretation whenever the approved control defines an unambiguous rule.\n\nI approve the synthetic fixtures and clarified acceptance outcomes for independent review.\n\nPreserve all REG-01 functionality and tests.\n\nDo not commence REG-02 implementation until the accepted REG-01 baseline is available. If it is unavailable, report the dependency blocker and coordinate through the existing Forgegentic backlog.",
+        "inputAudit": [
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:source",
+            "name": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "size": 7665,
+            "sha256": "0d045d73fb43d1d8fcb7a703c898d34e9bb612cb1ddd6999c558d64ffbdee702",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-0",
+            "name": "README.md",
+            "size": 651,
+            "sha256": "2874b10e466ad721a9855826e25c4f9d9749e1e513dab54f6f0f7dd46111db31",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-1",
+            "name": "START.md",
+            "size": 772,
+            "sha256": "b744d36ec3365e102f93a11b0bd319286c3673b6c1eff2f60dbeceaaa9306163",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-2",
+            "name": "IDEA.md",
+            "size": 1856,
+            "sha256": "3a028107a6d7cd7b188c5ac53eda93bb6f3eb60ca70c3ab8fcb2d5c84811896b",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1161,
+            "sha256": "a5acd8a234d5ba93b9be9b0a71fb5f637f0eb688f81cbe02b9facc8e77e21184",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-5",
+            "name": "fixtures/policy.json",
+            "size": 665,
+            "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-6",
+            "name": "fixtures/policy-v2.json",
+            "size": 665,
+            "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-7",
+            "name": "fixtures/records.json",
+            "size": 1447,
+            "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-8",
+            "name": "fixtures/expected-assessment.json",
+            "size": 597,
+            "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-9",
+            "name": "idea.json",
+            "size": 558,
+            "sha256": "32e7175ebcb5f1aa0bfff5400151a7dbc688df9a9fc21b7ebcdd7cad001aeb75",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-10",
+            "name": "attachment-manifest.json",
+            "size": 1694,
+            "sha256": "5a5b61305ba4f0ec98cd8569480e080173695276c9aa68302f13850d856fa24d",
+            "outcome": "available",
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:source",
+            "name": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "size": 7665,
+            "sha256": "0d045d73fb43d1d8fcb7a703c898d34e9bb612cb1ddd6999c558d64ffbdee702",
+            "outcome": "full",
+            "received": {
+              "size": 7665,
+              "sha256": "0d045d73fb43d1d8fcb7a703c898d34e9bb612cb1ddd6999c558d64ffbdee702"
+            },
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-0",
+            "name": "README.md",
+            "size": 651,
+            "sha256": "2874b10e466ad721a9855826e25c4f9d9749e1e513dab54f6f0f7dd46111db31",
+            "outcome": "full",
+            "received": {
+              "size": 651,
+              "sha256": "2874b10e466ad721a9855826e25c4f9d9749e1e513dab54f6f0f7dd46111db31"
+            },
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-1",
+            "name": "START.md",
+            "size": 772,
+            "sha256": "b744d36ec3365e102f93a11b0bd319286c3673b6c1eff2f60dbeceaaa9306163",
+            "outcome": "full",
+            "received": {
+              "size": 772,
+              "sha256": "b744d36ec3365e102f93a11b0bd319286c3673b6c1eff2f60dbeceaaa9306163"
+            },
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-2",
+            "name": "IDEA.md",
+            "size": 1856,
+            "sha256": "3a028107a6d7cd7b188c5ac53eda93bb6f3eb60ca70c3ab8fcb2d5c84811896b",
+            "outcome": "full",
+            "received": {
+              "size": 1856,
+              "sha256": "3a028107a6d7cd7b188c5ac53eda93bb6f3eb60ca70c3ab8fcb2d5c84811896b"
+            },
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "full",
+            "received": {
+              "size": 3537,
+              "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+            },
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1161,
+            "sha256": "a5acd8a234d5ba93b9be9b0a71fb5f637f0eb688f81cbe02b9facc8e77e21184",
+            "outcome": "full",
+            "received": {
+              "size": 1161,
+              "sha256": "a5acd8a234d5ba93b9be9b0a71fb5f637f0eb688f81cbe02b9facc8e77e21184"
+            },
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-5",
+            "name": "fixtures/policy.json",
+            "size": 665,
+            "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
+            "outcome": "full",
+            "received": {
+              "size": 665,
+              "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+            },
+            "at": "2026-12-23T09:51:05.071Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-6",
+            "name": "fixtures/policy-v2.json",
+            "size": 665,
+            "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811",
+            "outcome": "full",
+            "received": {
+              "size": 665,
+              "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811"
+            },
+            "at": "2026-12-23T09:51:05.072Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-7",
+            "name": "fixtures/records.json",
+            "size": 1447,
+            "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1",
+            "outcome": "full",
+            "received": {
+              "size": 1447,
+              "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1"
+            },
+            "at": "2026-12-23T09:51:05.072Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-8",
+            "name": "fixtures/expected-assessment.json",
+            "size": 597,
+            "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad",
+            "outcome": "full",
+            "received": {
+              "size": 597,
+              "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad"
+            },
+            "at": "2026-12-23T09:51:05.072Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-9",
+            "name": "idea.json",
+            "size": 558,
+            "sha256": "32e7175ebcb5f1aa0bfff5400151a7dbc688df9a9fc21b7ebcdd7cad001aeb75",
+            "outcome": "full",
+            "received": {
+              "size": 558,
+              "sha256": "32e7175ebcb5f1aa0bfff5400151a7dbc688df9a9fc21b7ebcdd7cad001aeb75"
+            },
+            "at": "2026-12-23T09:51:05.072Z"
+          },
+          {
+            "manifest": "fb692d3b6909b45e6b55840cce9c9b51283519955fb520fa7c0a9d5a1344c00d",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "9c4b8de8-52af-4168-8b66-3ff0f359c1b0",
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "source": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "version": 1,
+            "key": "0805b90f-7d09-4a54-b0e6-2a84699126e1:0:0-10",
+            "name": "attachment-manifest.json",
+            "size": 1694,
+            "sha256": "5a5b61305ba4f0ec98cd8569480e080173695276c9aa68302f13850d856fa24d",
+            "outcome": "full",
+            "received": {
+              "size": 1694,
+              "sha256": "5a5b61305ba4f0ec98cd8569480e080173695276c9aa68302f13850d856fa24d"
+            },
+            "at": "2026-12-23T09:51:05.072Z"
+          }
+        ],
+        "prototype": {
+          "id": "0f777149-8bf6-43c4-8c29-31a6fc0b29f8",
+          "revision": 1,
+          "source": "14d5ca0c-59ea-4a83-8d89-3c30a50635de",
+          "title": "REG-02 Scoped Evidences Evaluation",
+          "brief": "See the attached zip file",
+          "sourcePin": "1caa48631346fd39bdf0cbefbf90e904ca372b5a554dd56af863a51e1dafa248",
+          "steps": [
+            "Build on the independently accepted REG-01 revision and preserve its tests.",
+            "Bind each assessment to an approved policy and control revision, immutable snapshot, reviewed scope and fixed evaluation time.",
+            "Evaluate retention and named human release approvals deterministically from synthetic or authorised local records and reviewed evidence.",
+            "Limit claims to approved scope. Exclude live probing, production changes and undisclosed external calls.",
+            "Support PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and NOT_APPLICABLE with reviewed rationale for exclusions.",
+            "Propose evidence requests for human review when automated checks cannot resolve a control.",
+            "Export machine-readable results for REG-03 with source clause, control and evidence versions and digests, provenance, expected and observed values, decision basis, clock and limitations."
+          ],
+          "acceptance": [
+            "R2-A — With both revisions approved, timely-25 returns PASS under the 30-day rule and FAIL under the 20-day rule.",
+            "R2-B — Under both revisions, late-31 returns FAIL and missing-31 returns INSUFFICIENT_EVIDENCE.",
+            "R2-C — matching-prior returns PASS. Missing approval and different-release each return INSUFFICIENT_EVIDENCE. Approval at or after release cannot pass.",
+            "R2-D — At 2026-12-01T12:00:00Z, stale-25 returns INSUFFICIENT_EVIDENCE under both revisions.",
+            "R2-E — Independently substitute a draft control, unavailable control, unapproved target or corrupt required evidence. Each dependent evaluation returns BLOCKED.",
+            "R2-F — Repeat the assessment with identical pinned inputs and clock. Verdicts match and each result identifies the exact control and evidence versions and digests.",
+            "An independent reviewer can reproduce the fixture outcomes and confirm REG-01 tests pass against the recorded candidate revision."
+          ],
+          "additionalInstructions": "Design the assessment engine as a generic, extensible Regentic capability. Do not hardcode retention and human approval rules into the core architecture.\n\nUse these two controls to demonstrate the evaluation framework, with additional reviewed controls supported later.\n\nPrefer deterministic Rust-based evaluation over LLM interpretation whenever the approved control defines an unambiguous rule.\n\nI approve the synthetic fixtures and clarified acceptance outcomes for independent review.\n\nPreserve all REG-01 functionality and tests.\n\nDo not commence REG-02 implementation until the accepted REG-01 baseline is available. If it is unavailable, report the dependency blocker and coordinate through the existing Forgegentic backlog.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Which accepted REG-01 commit and approval records should establish the baseline and authorised scope?",
+              "answer": "Use the exact independently verified and accepted REG-01 commit in the standalone Regentic repository, together with its acceptance test results and approval records.\n\nAutomatically locate the accepted revision through Forgegentic's existing project and backlog records.\n\nIf the checkout contains only README.md, confirm whether REG-01 has been completed and published to the correct repository.\n\nDo not recreate REG-01 functionality or start a separate Regentic implementation. If REG-01 has not yet been accepted, mark REG-02 as blocked by its prerequisite."
+            },
+            {
+              "question": "Should a matching human approval recorded at or after release yield FAIL or INSUFFICIENT_EVIDENCE?",
+              "answer": "Return FAIL when reliable evidence confirms that human approval occurred at or after the release timestamp.\n\nUse the following distinction:\nEvidence\tResult\nValid matching approval before release\tPASS\nMatching approval at or after release\tFAIL\nMissing approval evidence\tINSUFFICIENT_EVIDENCE\nApproval for a different release\tINSUFFICIENT_EVIDENCE\nAmbiguous or unreliable timestamps\tINSUFFICIENT_EVIDENCE\nA confirmed violation is different from an inability to establish compliance."
+            },
+            {
+              "question": "Is evidence still valid at the exact evidence_valid_until timestamp?",
+              "answer": "The evidence_valid_until timestamp is exclusive.\n\nEvidence is valid only when the evaluation timestamp is strictly earlier than its expiry timestamp.\n\nAt the exact expiry timestamp, consider the evidence expired and return INSUFFICIENT_EVIDENCE unless another valid evidence record establishes the outcome.\n\nUse UTC timestamps and a fixed evaluation clock to ensure reproducible assessments."
+            }
+          ],
+          "createdAt": "2026-12-23T09:51:05.072Z",
+          "artifact": {
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "revision": 1,
+            "specSha256": "410c750c27861f5b36dc06245046e48e1817f12426d4649e438f16bb88308b64",
+            "kind": "requirements",
+            "digest": "6bbeb29b566a6697b5d67e1acc6d604885dd238bc98d685ffe92bbdb1bb0ef42"
+          },
+          "digest": "6bbeb29b566a6697b5d67e1acc6d604885dd238bc98d685ffe92bbdb1bb0ef42"
         }
       }
     ]
