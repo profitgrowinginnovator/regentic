@@ -2,8 +2,11 @@
 name="regentic"
 version="0.1.0"
 edition="2024"
+default-run="regentic"
 
 [dependencies]
 serde={version="1",features=["derive"]}
 serde_json="1"
 sha2="0.10"
+
+jsonwebtoken="9.3.1"

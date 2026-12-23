@@ -25,3 +25,14 @@ done
 elapsed=$(($(date +%s)-start))
 echo "250 evaluations including CLI and validation in $elapsed seconds (limit 30)"
 test "$elapsed" -le 30
+. forgegentic.verify/web.sh
+start=$(date +%s)
+i=0
+while [ "$i" -lt 50 ]; do
+  "$CARGO_TARGET_DIR/debug/admission" verify "$tmp/module" "$tmp/current-policy" "$tmp/historical.jwt" >"$tmp/decision"
+  grep -qx ADMIT "$tmp/decision"
+  i=$((i+1))
+done
+elapsed=$(($(date +%s)-start))
+echo "50 offline JWT admissions in $elapsed seconds (limit 30)"
+test "$elapsed" -le 30

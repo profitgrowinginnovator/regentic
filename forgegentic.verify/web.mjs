@@ -68,3 +68,16 @@ const replay=()=>execFileSync(process.execPath,['replay.mjs',tmp+'/web',tmp+'/re
 console.log(replay().toString())
 fs.writeFileSync(tmp+'/report.json',JSON.stringify({...r,counts:{PASS:7}}))
 assert.throws(replay)
+
+// Use a fresh snapshot with one passing case per mandatory control.
+const data=JSON.parse(records)
+const proof=JSON.stringify({...data,retention:data.retention.slice(0,1),approvals:data.approvals.slice(0,1)})
+await call('assess',sam,{records:proof})
+const pass=(await view()).history.at(-1)
+delete pass.stale
+assert.deepEqual(pass.counts,{PASS:2})
+fs.writeFileSync(tmp+'/proof',proof)
+fs.writeFileSync(tmp+'/report.json',JSON.stringify(pass))
+execFileSync(process.execPath,['replay.mjs',tmp+'/web',tmp+'/report.json',tmp+'/proof'])
+const {exercise}=await import('./signed.mjs')
+exercise(tmp,pass,r)

@@ -207,3 +207,82 @@ Run `WORK="$PWD" sh forgegentic.verify/NAME.sh` for each suite.
   to 30 seconds. Linux runs HTTP over loopback. macOS invokes the same
   handler in process. R3-F still requires independent browser review with
   the original attachment and actual backlog import.
+
+## REG-04 offline WASM admission
+
+As a reviewer I can replay a REG-03 report and issue a separate signed
+statement for exact module bytes. As a deployment operator I can check it
+against my current trusted local policy without contacting Regentic. This
+synthetic mock never runs the module or changes Fastgentic.
+
+### Command contract v1
+
+Build with `cargo build --locked`. Run the following from the repository
+root with the reviewed inputs. The signer takes an Ed25519 PKCS#8 PEM on
+standard input from a private key provider. Never put the key in arguments,
+exports or the repository. The demonstration in forgegentic.verify/signed.mjs
+generates a disposable OpenSSL key in memory and pipes it to the signer.
+
+```sh
+node replay.mjs PROJECT report.json SNAPSHOT
+target/debug/admission issue module.wasm report.json approval.json EXPIRY < "$PRIVATE_KEY_FILE" > assessment.jwt
+target/debug/admission verify module.wasm policy.json assessment.jwt
+```
+
+Only exit 0 with ADMIT authorizes the bytes read. DENY exits 1. Treat
+every other error as denial. Use the same immutable bytes for deployment.
+The issuer is responsible for authenticating reviewers, replaying evidence
+and approving the artifact association before signing. The low-level signer
+can sign negative or incomplete reports. A signature alone grants no access.
+Approval JSON must equal
+`{"decision":"APPROVE","scope":"synthetic-only","reviewer":"sam"}`
+for the demo. The signed report contains synthetic findings and is readable.
+
+The EdDSA compact JWT uses schema regentic.admission.v1, issuer
+regentic.local.test and audience regentic.mock.v1. Never provision this
+issuer or its keys in production. The report ID doubles as jti so revocation
+covers reissues. The embedded regentic.report.v1 carries profile, revision,
+reviewer, scope, evidence and control bindings. The manifest digest covers
+compact UTF-8 JSON with keys report (report ID) then snapshot (snapshot
+digest). All hashes are lowercase SHA-256 hex. Times are Unix seconds,
+inclusive at issuance and exclusive at expiry. V1 requires exactly one
+reviewed PASS per mandatory control and an empty exceptions array. A future
+version must explicitly define reviewer, control, scope and expiry for each
+exception before allowing any.
+
+Use the policy object in forgegentic.verify/signed.mjs as the executable
+example. Provision it independently through a trusted administrator.
+Pin the artifact, report ID, report_sha256 (compact recursively key-sorted
+serde_json report), profile, revision, source digest, evidence_version
+(snapshot digest), scope and reviewer. public_key and revoked_keys use
+Ed25519 JWK x values. Both revocation arrays are required even when empty.
+The administrator controls trusted_issuers, reviewed_by, positive version,
+valid_from, valid_until and reassessment_after (earliest acceptable issuance).
+Install newer reviewed versions atomically and prevent rollback externally.
+Offline checks depend on a trusted clock and only reflect the latest installed
+revocations. A new revision rejects old results without rewriting history.
+
+### Reproduction and review record
+
+REG-03 Studio attempt 5 accepted 7ad0744265c5ce3c52b97ab50cd340a3285e509d.
+Baseline merge 47f03662b5e7db23c6387584635fadd92019ab08 has the same tree
+6d6ff68792b9eee026a98f1a40eb819719cb5223. Candidate is uncommitted.
+Implementation self-check on macOS arm64, Rust toolchain Cargo 1.96,
+Node 24.18 and OpenSSL 3.6 used a populated offline Cargo cache.
+Set WORK to a writable temporary directory outside Studio. Run each command
+from the frozen root with the prepared dependency image for Linux review.
+
+| Command | Expected and observed locally |
+| --- | --- |
+| sh forgegentic.verify/code.sh | Frozen build, three Rust tests and JS syntax checks passed |
+| sh forgegentic.verify/functional.sh | Prior workflow passed. R4-A exact eight-byte empty module admitted. R4-B signed failure, incomplete results, absent token, signature corruption and absent or wrong approval denied |
+| sh forgegentic.verify/security.sh | Prior defensive suite passed. R4-C changed bytes, malformed JWT, expiry, profile revision, evidence version, issuer, key and assessment revocations, missing lists and stale trust denied |
+| sh forgegentic.verify/performance.sh | Prior thresholds passed. 50 fresh CLI admissions in 1 second against a 30 second regression ceiling including process startup |
+
+Functional and security runs also assert R4-D denial under revision 2 and
+a newer issuance cutoff, then compare historical JWT bytes and report data.
+R4-E awaits an independent reviewer. Record the frozen candidate commit,
+reviewer, environment, elapsed time and script outputs for all four runs
+before acceptance. Total review time and cost unavailable. Native macOS
+uses the in-process HTTP handler. Linux container execution remains unverified.
+Earlier limitations including R1-F still apply.
