@@ -660,6 +660,177 @@
             "at": "2026-12-23T07:37:36.922Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+        "sourceHistory": [
+          {
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "name": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "index": 0,
+            "version": 1,
+            "size": 7665,
+            "sha256": "0d045d73fb43d1d8fcb7a703c898d34e9bb612cb1ddd6999c558d64ffbdee702",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 651,
+                "sha256": "2874b10e466ad721a9855826e25c4f9d9749e1e513dab54f6f0f7dd46111db31"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 772,
+                "sha256": "b744d36ec3365e102f93a11b0bd319286c3673b6c1eff2f60dbeceaaa9306163"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1856,
+                "sha256": "3a028107a6d7cd7b188c5ac53eda93bb6f3eb60ca70c3ab8fcb2d5c84811896b"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1161,
+                "sha256": "a5acd8a234d5ba93b9be9b0a71fb5f637f0eb688f81cbe02b9facc8e77e21184"
+              },
+              {
+                "name": "fixtures/policy.json",
+                "slot": "0-5",
+                "size": 665,
+                "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+              },
+              {
+                "name": "fixtures/policy-v2.json",
+                "slot": "0-6",
+                "size": 665,
+                "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811"
+              },
+              {
+                "name": "fixtures/records.json",
+                "slot": "0-7",
+                "size": 1447,
+                "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1"
+              },
+              {
+                "name": "fixtures/expected-assessment.json",
+                "slot": "0-8",
+                "size": 597,
+                "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-9",
+                "size": 558,
+                "sha256": "32e7175ebcb5f1aa0bfff5400151a7dbc688df9a9fc21b7ebcdd7cad001aeb75"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-10",
+                "size": 1694,
+                "sha256": "5a5b61305ba4f0ec98cd8569480e080173695276c9aa68302f13850d856fa24d"
+              }
+            ],
+            "approvedAt": "2026-12-23T09:46:39.024Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "0f5e98cd-d420-43d5-bcd9-eee4ba4ebc71",
+            "name": "REG-02-Scoped-Evidence-Evaluation.zip",
+            "submission": "0805b90f-7d09-4a54-b0e6-2a84699126e1",
+            "index": 0,
+            "version": 1,
+            "size": 7665,
+            "sha256": "0d045d73fb43d1d8fcb7a703c898d34e9bb612cb1ddd6999c558d64ffbdee702",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 651,
+                "sha256": "2874b10e466ad721a9855826e25c4f9d9749e1e513dab54f6f0f7dd46111db31"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 772,
+                "sha256": "b744d36ec3365e102f93a11b0bd319286c3673b6c1eff2f60dbeceaaa9306163"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1856,
+                "sha256": "3a028107a6d7cd7b188c5ac53eda93bb6f3eb60ca70c3ab8fcb2d5c84811896b"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1161,
+                "sha256": "a5acd8a234d5ba93b9be9b0a71fb5f637f0eb688f81cbe02b9facc8e77e21184"
+              },
+              {
+                "name": "fixtures/policy.json",
+                "slot": "0-5",
+                "size": 665,
+                "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+              },
+              {
+                "name": "fixtures/policy-v2.json",
+                "slot": "0-6",
+                "size": 665,
+                "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811"
+              },
+              {
+                "name": "fixtures/records.json",
+                "slot": "0-7",
+                "size": 1447,
+                "sha256": "6f5cd987aee1d72a632d421a2181b89dec0783c87276abf3d0387de906a0faa1"
+              },
+              {
+                "name": "fixtures/expected-assessment.json",
+                "slot": "0-8",
+                "size": 597,
+                "sha256": "5dc2c4fa65e1f75b4379442ed93132d832a6a7cf61fc96e62d2db61268da30ad"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-9",
+                "size": 558,
+                "sha256": "32e7175ebcb5f1aa0bfff5400151a7dbc688df9a9fc21b7ebcdd7cad001aeb75"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-10",
+                "size": 1694,
+                "sha256": "5a5b61305ba4f0ec98cd8569480e080173695276c9aa68302f13850d856fa24d"
+              }
+            ],
+            "approvedAt": "2026-12-23T09:46:39.024Z"
+          }
+        ],
+        "files": [
+          "REG-02-Scoped-Evidence-Evaluation.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "REG-02 Scoped Evidences Evaluation",
+        "description": "See the attached zip file",
+        "createdAt": "2026-12-23T09:46:39.688Z"
       }
     ]
   }
