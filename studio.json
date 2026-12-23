@@ -3521,7 +3521,11 @@
             "kind": "requirements",
             "digest": "e431618b2a9dfda3b95516f01ff4c967cbbe2f481ac47e9d023ddfd79cb86c45"
           },
-          "digest": "e431618b2a9dfda3b95516f01ff4c967cbbe2f481ac47e9d023ddfd79cb86c45"
+          "digest": "e431618b2a9dfda3b95516f01ff4c967cbbe2f481ac47e9d023ddfd79cb86c45",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-23T16:44:49.406Z"
+          }
         }
       }
     ]
