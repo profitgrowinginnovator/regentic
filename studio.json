@@ -2519,6 +2519,129 @@
             "at": "2026-12-23T11:41:08.413Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+        "sourceHistory": [
+          {
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "name": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "index": 0,
+            "version": 1,
+            "size": 5526,
+            "sha256": "25aeef610d187517a49fc45c06a773549f075e37d79d83ec2f10eb56e12412bf",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 666,
+                "sha256": "203cca503a2228c90e9f615ca0046f5fbfe62d4e1d51964ccc66bf3f45b6dc92"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 746,
+                "sha256": "2b978ff98cf6757e6ec397cfdd7ceff887f2457c75986d06e7c3c27d196d45d5"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1600,
+                "sha256": "3e78426c4ac5342e435d5f8949419dc1bb31bc2fa05bbbaecfb95126f86a478d"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1121,
+                "sha256": "0e9c9c5834d1709add8a3b4fd0db8d35fd9b7ce5d81c20c8fead41395e8f873a"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 563,
+                "sha256": "ea82c1f8b3a2f2ebc62221edfad58cecad38432c2abdb18bc790841e770db38e"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 1060,
+                "sha256": "4480f87b8a4cb38a5ac82679612446329329c05b3821238bcd6a34abd4ea8679"
+              }
+            ],
+            "approvedAt": "2026-12-23T12:23:09.588Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "name": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "index": 0,
+            "version": 1,
+            "size": 5526,
+            "sha256": "25aeef610d187517a49fc45c06a773549f075e37d79d83ec2f10eb56e12412bf",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 666,
+                "sha256": "203cca503a2228c90e9f615ca0046f5fbfe62d4e1d51964ccc66bf3f45b6dc92"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 746,
+                "sha256": "2b978ff98cf6757e6ec397cfdd7ceff887f2457c75986d06e7c3c27d196d45d5"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 1600,
+                "sha256": "3e78426c4ac5342e435d5f8949419dc1bb31bc2fa05bbbaecfb95126f86a478d"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1121,
+                "sha256": "0e9c9c5834d1709add8a3b4fd0db8d35fd9b7ce5d81c20c8fead41395e8f873a"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 563,
+                "sha256": "ea82c1f8b3a2f2ebc62221edfad58cecad38432c2abdb18bc790841e770db38e"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 1060,
+                "sha256": "4480f87b8a4cb38a5ac82679612446329329c05b3821238bcd6a34abd4ea8679"
+              }
+            ],
+            "approvedAt": "2026-12-23T12:23:09.588Z"
+          }
+        ],
+        "files": [
+          "REG-05-Regulation-and-Standard-Import.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "REG-05 REgulation and Standard Import",
+        "description": "See attached zip",
+        "createdAt": "2026-12-23T12:23:10.619Z"
       }
     ]
   }
