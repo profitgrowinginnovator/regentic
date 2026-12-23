@@ -4686,7 +4686,6 @@
           "unchanged": []
         },
         "reason": "What Forgegentic has produced is essentially a series of forms rather than a product interface. It may satisfy individual functional requirements, but it does not deliver the experience of a professional compliance management platform.\n\nI would reject the current prototype on usability grounds and provide Forgegentic with an explicit visual design rather than another text-only specification.\nProposed Regentic Studio\nThe interface should revolve around five everyday activities:\n- Discover: Find r",
-        "lifecycle": "rework",
         "prototypeHistory": [
           {
             "id": "ff9951ca-4042-4449-bbf1-0147361b77b1",
@@ -4922,7 +4921,12 @@
             },
             "digest": "f381ceacf668b88290569f0bec18354b1a6ab9f974a87b11e2b2b22b32368411"
           }
-        ]
+        ],
+        "discovery": {
+          "status": "running",
+          "runId": "cd1c92e9-fbac-4edf-bf6f-9b3a46f10d39",
+          "deadline": 1798057579544
+        }
       }
     ]
   }
