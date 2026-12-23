@@ -3651,10 +3651,9 @@
         "description": "Look at the zip file. I want to see a prototype before you start the actual build",
         "createdAt": "2026-12-23T16:58:42.382Z",
         "discovery": {
-          "status": "failed",
-          "runId": "d1c27a8d-64b2-4064-bc15-4aed37483e05",
-          "deadline": 1798045674034,
-          "error": "Discovery failed independent acceptance. See the run logs."
+          "status": "running",
+          "runId": "f21b9ba2-2dcf-416a-91b4-14de2f808909",
+          "deadline": 1798049374833
         },
         "history": [
           {
@@ -3662,6 +3661,15 @@
               "status": "failed",
               "runId": "7feb87fb-ff86-4de0-8b78-1c49b5994887",
               "deadline": 1798045481075,
+              "error": "Discovery failed independent acceptance. See the run logs."
+            },
+            "answers": []
+          },
+          {
+            "discovery": {
+              "status": "failed",
+              "runId": "d1c27a8d-64b2-4064-bc15-4aed37483e05",
+              "deadline": 1798045674034,
               "error": "Discovery failed independent acceptance. See the run logs."
             },
             "answers": []
