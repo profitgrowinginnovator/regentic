@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><title>Regentic • Review</title>
+<style>
+body{margin:4% auto;width:min(94%,1000px);background:#eff4f5;color:#172e40;font:16px/1.55 system-ui}
+section,article{background:white;border-radius:16px;padding:24px;margin:18px 0}
+button,input,select,textarea{padding:10px;border-radius:7px;border:1px solid #acc;margin:4px}
+button{background:#00675f;color:white;cursor:pointer}summary{cursor:pointer;padding:10px}
+pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;width:95%}
+b{color:#985123}details{border-top:1px solid #dde6ea}h1{letter-spacing:-1px}
+</style>
+<script defer src="/dashboard.js"></script>
+<h1 id="title"></h1>Local review · Synthetic only · No certification
+<section>
+<input id="key" type=password placeholder="Active role token"><input id="person" placeholder="Reviewer identity">
+<select id="revision"><option value="1">Policy 1</option><option value="2">Policy 2</option></select>
+<button id="load">Import as owner</button>
+<details><summary>Review clauses and evaluator mappings</summary><pre id="rules"></pre></details>
+<p>Load authorised synthetic records or edit a corrected copy.</p>
+<input type=file id="upload"><textarea rows=6 id="records" placeholder="Snapshot JSON"></textarea>
+<button id="evaluate">Approve selected catalogue, mappings and evidence as reviewer & assess</button>
+<p><input id="repo" placeholder="Target repository"> for owner drafts</p>
+</section>
+<h2>Assessment history</h2><div id="history"></div>
+<h2>Remediation review</h2><div id="ideas"></div>

@@ -154,3 +154,56 @@ Consumers must inspect verdicts even when the command succeeds.
 
 Studio uses writable /work and vendored dependencies. For native Unix
 checks export WORK to a writable directory and prepopulate Cargo's cache.
+
+## REG-003 local synthetic review
+
+As an owner, I can inspect a reviewed gap and draft a repair. As a separate
+reviewer, I can replay historical findings and approve a specific proposal.
+Use a trusted single-user machine, Node 18+, Info-ZIP and the Rust build above.
+Start with an unused project and deliver the two tokens privately to their
+respective holders.
+
+```sh
+cargo build --locked
+owner=$(target/debug/regentic local-review init owner)
+reviewer=$(REG_TOKEN="$owner" target/debug/regentic local-review designate sam auditor "synthetic clauses")
+node studio.mjs local-review
+```
+
+Open the printed loopback URL. All local users able to reach the port can
+read dashboard data. Use one server per project. Import revision 1 with
+the owner token. Inspect both clauses and mappings, load the authorised
+synthetic records JSON and approve with sam and the reviewer token.
+Only use synthetic case labels, dates and reviewer identities safe to
+disclose. Reports omit arbitrary record fields, release identifiers and
+approval identities. The complete snapshot stays inside the private project.
+Bindings identify OSCAL candidates for reviewed controls, observations and
+findings. No OSCAL equivalence or certification is asserted.
+
+Expand late-31, supply the intended repository and draft with the owner
+token. Inspect the retained requirement before reviewer approval. Download
+with the owner token and transfer manually. ZIP compatibility follows the
+attached example and still needs an actual backlog import test.
+Reassess edited copies by repeating approval. Import revision 2 separately
+and review before assessing. Staleness compares imported revisions and
+the latest assessed snapshot, without watching external files.
+
+For offline replay on the trusted workstation run
+`node replay.mjs local-review REPORT.json ORIGINAL-SNAPSHOT.json`.
+Use the exact uploaded UTF-8 text. Replay requires the original project
+and authorised evidence. Never distribute project credentials with reports.
+
+### Acceptance evidence
+
+Run `WORK="$PWD" sh forgegentic.verify/NAME.sh` for each suite.
+
+* code builds offline, runs Rust unit tests and checks dashboard syntax.
+* functional covers R3-A through E using seven generated regression cases.
+  It checks 2/1/4 counts, replay and tamper rejection, clause 1 and 30 days,
+  preserved evidence, corrected PASS and revision 2 FAIL.
+* security repeats workflow boundary assertions including foreign origin,
+  owner approval, preapproval export and PASS draft rejection.
+* performance limits each batch of 50 imports and 250 case evaluations
+  to 30 seconds. Linux runs HTTP over loopback. macOS invokes the same
+  handler in process. R3-F still requires independent browser review with
+  the original attachment and actual backlog import.

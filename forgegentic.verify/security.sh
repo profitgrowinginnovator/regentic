@@ -32,3 +32,4 @@ for change in '.sources[0].controls[0].state="DRAFT"' 'del(.sources[0].controls[
   blocked "$pin" "$snapshot"
 done
 echo "R2-E passed"
+. forgegentic.verify/web.sh
