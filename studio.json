@@ -3527,6 +3527,129 @@
             "at": "2026-12-23T16:44:49.406Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+        "sourceHistory": [
+          {
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "name": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "index": 0,
+            "version": 1,
+            "size": 8749,
+            "sha256": "3449e63a8a4e43f8ff67c1db746dcc6db2735d476fa2f339240123fd32c22c89",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 700,
+                "sha256": "242c0eb573b67cfba8e76e6c5d4c40bfd0f38f735190674a3b92f226cd905617"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 863,
+                "sha256": "d14b7f32b422d674421acf91de4854c2bbdfc7d6e054d4781e9e212a5f1cd8bb"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 8212,
+                "sha256": "1372223e44c113ff8afad39c6f54d255878494806351e17a920f1a6a54ef8b00"
+              },
+              {
+                "name": "USER-JOURNEYS.md",
+                "slot": "0-3",
+                "size": 2795,
+                "sha256": "ff5dd0fba8e8eabd2307fab8eb21205c85e9a5e9587f612130b919ed175ba4f5"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 2915,
+                "sha256": "68d9ce4c700b438f64e85e6edc8aaff4355df106a4844bc810b351bca8877e8f"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 468,
+                "sha256": "37237730d8b2109eaeabd6ea3b110b0a9a925bbec7625939818ed17a8dde2520"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 909,
+                "sha256": "18304d1e9d37068a1bd15d6bf0bd6d4be65ce3d6767bd8dcbfb5330d082413d1"
+              }
+            ],
+            "approvedAt": "2026-12-23T16:58:41.655Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+            "name": "REG-07-Human-Friendly-Regentic-Studio.zip",
+            "submission": "0b6c1f6d-2e59-4b23-82e8-440945216a6f",
+            "index": 0,
+            "version": 1,
+            "size": 8749,
+            "sha256": "3449e63a8a4e43f8ff67c1db746dcc6db2735d476fa2f339240123fd32c22c89",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 700,
+                "sha256": "242c0eb573b67cfba8e76e6c5d4c40bfd0f38f735190674a3b92f226cd905617"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 863,
+                "sha256": "d14b7f32b422d674421acf91de4854c2bbdfc7d6e054d4781e9e212a5f1cd8bb"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 8212,
+                "sha256": "1372223e44c113ff8afad39c6f54d255878494806351e17a920f1a6a54ef8b00"
+              },
+              {
+                "name": "USER-JOURNEYS.md",
+                "slot": "0-3",
+                "size": 2795,
+                "sha256": "ff5dd0fba8e8eabd2307fab8eb21205c85e9a5e9587f612130b919ed175ba4f5"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 2915,
+                "sha256": "68d9ce4c700b438f64e85e6edc8aaff4355df106a4844bc810b351bca8877e8f"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 468,
+                "sha256": "37237730d8b2109eaeabd6ea3b110b0a9a925bbec7625939818ed17a8dde2520"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 909,
+                "sha256": "18304d1e9d37068a1bd15d6bf0bd6d4be65ce3d6767bd8dcbfb5330d082413d1"
+              }
+            ],
+            "approvedAt": "2026-12-23T16:58:41.655Z"
+          }
+        ],
+        "files": [
+          "REG-07-Human-Friendly-Regentic-Studio.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "REG-07 Human friendly regentic studio",
+        "description": "Look at the zip file. I want to see a prototype before you start the actual build",
+        "createdAt": "2026-12-23T16:58:42.382Z"
       }
     ]
   }
