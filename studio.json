@@ -2167,6 +2167,353 @@
               "The review record includes scope, baseline and candidate commits, environment, expected and observed outcomes, evidence, reviewer, elapsed time, cost or unavailable, and limitations."
             ]
           }
+        },
+        "answers": [
+          "Use the exact independently accepted REG-03 revision, including the assessment schema, evidence exports, approval records and regression suite.\n\nAutomatically locate this revision through Forgegentic's backlog and project records.\n\nUse the existing synthetic Regentic fixtures and a harmless local WASM component for the signed assessment demonstration.\n\nDo not create an alternative assessment format or duplicate functionality from previous milestones.\n\nIf REG-03 has not yet been accepted, mark REG-04 as blocked until its prerequisite becomes available.",
+          "Create a synthetic deployment policy with the following rules:\n- Both retention and human approval controls are mandatory.\n- Both must have a reviewed PASS result.\n- The WASM digest must match the exact artifact being admitted.\n- The control profile and evidence versions must match the deployment policy.\n- The assessment must be unexpired.\n- The issuer must belong to the approved trust list.\n- No exceptions are permitted for the initial demonstration.\nDesign the policy model to support explicitly reviewed, scoped and time-limited exceptions in future versions.\n\nUse a dedicated local test issuer that cannot be trusted by production Fastgentic installations.",
+          "Yes, demonstrate basic offline revocation using locally available, trusted policy data.\n\nFor the MVP, support a reviewed, versioned trust configuration containing:\n- Trusted issuers.\n- Revoked issuer keys.\n- Revoked assessment IDs.\n- Trust configuration version.\n- Validity period.\nThe verifier should reject revoked assessments and issuers. If required revocation information is missing or stale, admission should fail safely.\n\nDo not introduce an online certificate authority or complex revocation infrastructure for this milestone. Document that offline verification can only reflect the latest trusted revocation information available to the verifier."
+        ],
+        "additionalInstructions": "Use established signing, verification and key-management libraries. Do not invent a cryptographic protocol.\n\nKeep Regentic standalone and provide a lightweight Rust verification library or stable interface that Fastgentic can reuse later.\n\nFastgentic must be able to verify the signed assessment and deployment policy locally without requiring a connection to Regentic during every deployment.\n\nDo not embed attestations inside the WASM binary if doing so changes the digest being certified. Use separately distributed, digest-bound attestations.\n\nThe initial milestone should prove the complete offline signing and admission workflow, including successful and rejected outcomes.\n\nProduction Fastgentic integration will be a separate idea after this interface has been independently verified.\n\nI approve the proposed synthetic fixtures and acceptance scenarios, subject to the existing independent review process.\n\nWait for the accepted REG-03 baseline before implementation.",
+        "inputAudit": [
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:source",
+            "name": "REG-04-Signed-WASM-Assessments.zip",
+            "size": 5464,
+            "sha256": "66c790eec353d40a54cab8e55d055d0abf0d073a2994003bb0ce9baa6c96d1c1",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-0",
+            "name": "README.md",
+            "size": 611,
+            "sha256": "eb38a51b9d9495000cc4b84397e5c2681aab54d50ef6820a38b3f6888f3def55",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-1",
+            "name": "START.md",
+            "size": 742,
+            "sha256": "35ed0f5a092fa9023e480e4638b55b96522014b0c656a42d639f47be0e9a94e9",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-2",
+            "name": "IDEA.md",
+            "size": 1571,
+            "sha256": "e458798fb6fa8042646bdf6b1b27200d48b9410b34a1d402876ddc0104948dd6",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1124,
+            "sha256": "f35e90dc8e09dd8c19fdad237c9a78246940e49511707f58e6678c0645ad66d8",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-5",
+            "name": "idea.json",
+            "size": 509,
+            "sha256": "eb342a5a183c7606004323b7f4ef58012029a221843b26e623b968d163112942",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 1060,
+            "sha256": "8e3575756f91ae74b7b0a615e4e141d2b82ad96335cd74ceb4c69c842b8bcdef",
+            "outcome": "available",
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:source",
+            "name": "REG-04-Signed-WASM-Assessments.zip",
+            "size": 5464,
+            "sha256": "66c790eec353d40a54cab8e55d055d0abf0d073a2994003bb0ce9baa6c96d1c1",
+            "outcome": "full",
+            "received": {
+              "size": 5464,
+              "sha256": "66c790eec353d40a54cab8e55d055d0abf0d073a2994003bb0ce9baa6c96d1c1"
+            },
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-0",
+            "name": "README.md",
+            "size": 611,
+            "sha256": "eb38a51b9d9495000cc4b84397e5c2681aab54d50ef6820a38b3f6888f3def55",
+            "outcome": "full",
+            "received": {
+              "size": 611,
+              "sha256": "eb38a51b9d9495000cc4b84397e5c2681aab54d50ef6820a38b3f6888f3def55"
+            },
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-1",
+            "name": "START.md",
+            "size": 742,
+            "sha256": "35ed0f5a092fa9023e480e4638b55b96522014b0c656a42d639f47be0e9a94e9",
+            "outcome": "full",
+            "received": {
+              "size": 742,
+              "sha256": "35ed0f5a092fa9023e480e4638b55b96522014b0c656a42d639f47be0e9a94e9"
+            },
+            "at": "2026-12-23T11:40:54.037Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-2",
+            "name": "IDEA.md",
+            "size": 1571,
+            "sha256": "e458798fb6fa8042646bdf6b1b27200d48b9410b34a1d402876ddc0104948dd6",
+            "outcome": "full",
+            "received": {
+              "size": 1571,
+              "sha256": "e458798fb6fa8042646bdf6b1b27200d48b9410b34a1d402876ddc0104948dd6"
+            },
+            "at": "2026-12-23T11:40:54.038Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "full",
+            "received": {
+              "size": 3537,
+              "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+            },
+            "at": "2026-12-23T11:40:54.038Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1124,
+            "sha256": "f35e90dc8e09dd8c19fdad237c9a78246940e49511707f58e6678c0645ad66d8",
+            "outcome": "full",
+            "received": {
+              "size": 1124,
+              "sha256": "f35e90dc8e09dd8c19fdad237c9a78246940e49511707f58e6678c0645ad66d8"
+            },
+            "at": "2026-12-23T11:40:54.038Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-5",
+            "name": "idea.json",
+            "size": 509,
+            "sha256": "eb342a5a183c7606004323b7f4ef58012029a221843b26e623b968d163112942",
+            "outcome": "full",
+            "received": {
+              "size": 509,
+              "sha256": "eb342a5a183c7606004323b7f4ef58012029a221843b26e623b968d163112942"
+            },
+            "at": "2026-12-23T11:40:54.038Z"
+          },
+          {
+            "manifest": "d607b6c8e811028b05dea0ca9bfa48721af2b5ebcab23495ffbd74c6b89722a0",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "103bc307-b3fd-402a-851b-3c2906b5002d",
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "source": "REG-04-Signed-WASM-Assessments.zip",
+            "submission": "1444822c-342c-452d-92b5-908fd944ef47",
+            "version": 1,
+            "key": "1444822c-342c-452d-92b5-908fd944ef47:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 1060,
+            "sha256": "8e3575756f91ae74b7b0a615e4e141d2b82ad96335cd74ceb4c69c842b8bcdef",
+            "outcome": "full",
+            "received": {
+              "size": 1060,
+              "sha256": "8e3575756f91ae74b7b0a615e4e141d2b82ad96335cd74ceb4c69c842b8bcdef"
+            },
+            "at": "2026-12-23T11:40:54.038Z"
+          }
+        ],
+        "prototype": {
+          "id": "4680f257-07b1-4a93-989c-2ca141d7678e",
+          "revision": 1,
+          "source": "1a0c23f6-4b4f-4125-b89a-eaa7b80af3a7",
+          "title": "REG-04 Sgined WASM assessments",
+          "brief": "see attached zip file",
+          "sourcePin": "dd199ca409501cd4e9b08fce2afd0ff0471ba26aedbea1b95647b73e190e8d97",
+          "steps": [
+            "Use established signing and verification libraries to issue portable, scoped Regentic assessments for exact WASM bytes.",
+            "Sign the artifact digest, approved control profile and version, evidence manifest digest, outcome, scope, issuer, issuance and expiry times, and reviewed exceptions.",
+            "Document statement semantics, versioning, trust boundaries and a stable Fastgentic verification interface.",
+            "Demonstrate admission offline using harmless local WASM, a test issuer and a mock verifier without production runtime changes.",
+            "Require a trusted signature, matching artifact and current policy, explicit scoped approval and complete mandatory results.",
+            "Exclude test identities from production trust and keep signing secrets out of fixtures, source control, logs and exports.",
+            "Preserve historical assessments when a policy revision requires reassessment."
+          ],
+          "acceptance": [
+            "R4-A verifies and admits a trusted, unexpired approved pass for the exact fixture bytes and current scoped policy.",
+            "R4-B denies each of a signed failure, a signed claim missing a mandatory result, an absent attestation and an invalid signature.",
+            "R4-C denies each of altered WASM bytes, a wrong policy revision, an untrusted issuer, expiry and malformed input.",
+            "R4-C records reproducible revocation results or explicitly identifies revocation as unsupported.",
+            "R4-D applies a policy requiring reassessment, denies the previous pass for unchanged bytes and retains the original record unchanged.",
+            "R4-E requires an independent reviewer to reproduce every admission result offline and run the prior Regentic suite without regressions.",
+            "The review record includes scope, baseline and candidate commits, environment, expected and observed outcomes, evidence, reviewer, elapsed time, cost or unavailable, and limitations."
+          ],
+          "additionalInstructions": "Use established signing, verification and key-management libraries. Do not invent a cryptographic protocol.\n\nKeep Regentic standalone and provide a lightweight Rust verification library or stable interface that Fastgentic can reuse later.\n\nFastgentic must be able to verify the signed assessment and deployment policy locally without requiring a connection to Regentic during every deployment.\n\nDo not embed attestations inside the WASM binary if doing so changes the digest being certified. Use separately distributed, digest-bound attestations.\n\nThe initial milestone should prove the complete offline signing and admission workflow, including successful and rejected outcomes.\n\nProduction Fastgentic integration will be a separate idea after this interface has been independently verified.\n\nI approve the proposed synthetic fixtures and acceptance scenarios, subject to the existing independent review process.\n\nWait for the accepted REG-03 baseline before implementation.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Which accepted REG-03 commit and evidence fixtures should serve as the baseline?",
+              "answer": "Use the exact independently accepted REG-03 revision, including the assessment schema, evidence exports, approval records and regression suite.\n\nAutomatically locate this revision through Forgegentic's backlog and project records.\n\nUse the existing synthetic Regentic fixtures and a harmless local WASM component for the signed assessment demonstration.\n\nDo not create an alternative assessment format or duplicate functionality from previous milestones.\n\nIf REG-03 has not yet been accepted, mark REG-04 as blocked until its prerequisite becomes available."
+            },
+            {
+              "question": "Which policy defines mandatory results, permitted exceptions and trusted issuers for the offline demonstration?",
+              "answer": "Create a synthetic deployment policy with the following rules:\n- Both retention and human approval controls are mandatory.\n- Both must have a reviewed PASS result.\n- The WASM digest must match the exact artifact being admitted.\n- The control profile and evidence versions must match the deployment policy.\n- The assessment must be unexpired.\n- The issuer must belong to the approved trust list.\n- No exceptions are permitted for the initial demonstration.\nDesign the policy model to support explicitly reviewed, scoped and time-limited exceptions in future versions.\n\nUse a dedicated local test issuer that cannot be trusted by production Fastgentic installations."
+            },
+            {
+              "question": "Must the offline verifier check revocation, and what trusted revocation data would it use?",
+              "answer": "Yes, demonstrate basic offline revocation using locally available, trusted policy data.\n\nFor the MVP, support a reviewed, versioned trust configuration containing:\n- Trusted issuers.\n- Revoked issuer keys.\n- Revoked assessment IDs.\n- Trust configuration version.\n- Validity period.\nThe verifier should reject revoked assessments and issuers. If required revocation information is missing or stale, admission should fail safely.\n\nDo not introduce an online certificate authority or complex revocation infrastructure for this milestone. Document that offline verification can only reflect the latest trusted revocation information available to the verifier."
+            }
+          ],
+          "createdAt": "2026-12-23T11:40:54.038Z",
+          "artifact": {
+            "ideaId": "e5e7fc7e-4177-4aae-bbca-1102663fef44",
+            "revision": 1,
+            "specSha256": "b6d4d20bc98b1530fc811fc791f81a170325f01dc410f2c0e975ade8ffee9142",
+            "kind": "requirements",
+            "digest": "79178465b2ba2ba935805a21d42988725865e7ae455c29f1ea8b47ee46586203"
+          },
+          "digest": "79178465b2ba2ba935805a21d42988725865e7ae455c29f1ea8b47ee46586203"
         }
       }
     ]
