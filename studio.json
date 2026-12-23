@@ -1521,9 +1521,37 @@
         "description": "see attached zip",
         "createdAt": "2026-12-23T10:05:15.409Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "1cbf4d3b-07c0-4f5c-b0cb-e643c96a9b36",
-          "deadline": 1798020819369
+          "deadline": 1798020819369,
+          "result": {
+            "requirements": [
+              "Show local assessment scope, project, source and control revisions, status counts and per-control findings in a web interface.",
+              "Link findings to clauses and supporting records, exposing missing evidence and uncertainty without claiming certification or inventing compliance scores.",
+              "Export human-readable and machine-readable reports for offline review and replay with IDs, versions, applicability, outcomes, limitations, reviewer and evidence provenance.",
+              "Use authorised inputs and redact sensitive evidence while retaining source rights and digests.",
+              "Draft remediation packages for confirmed gaps with clause, approved requirement, observations, engineering objective, unchanged acceptance scenarios and reviewer.",
+              "Require human approval before exporting a portable Forgegentic idea. Prevent self-approval, automated external writes and deployments.",
+              "Flag outdated assessments and preserve historical evidence and reports when reviewing new source versions or reassessing corrected copies against original controls."
+            ],
+            "assumptions": [
+              "REG-003 refers to the attached REG-03 milestone for Regentic.",
+              "Fixture outcomes and acceptance scenarios remain provisional pending independent review and pinning."
+            ],
+            "questions": [
+              "Which accepted REG-01 and REG-02 revisions and regression suites should be used? Only README.md is committed, blocking baseline verification.",
+              "Where is the approved revision 2 policy? fixtures/policy.json supplies only revision 1, blocking validation of the proposed changed result.",
+              "Which portable idea format does Forgegentic accept, and is an OSCAL mapping required for reports?"
+            ],
+            "acceptance": [
+              "R3-A. At the fixture evaluation time, revision 1 shows synthetic-only scope, 2 PASS, 1 FAIL and 4 INSUFFICIENT_EVIDENCE results, each traceable to its clause and record.",
+              "R3-B. An independent reviewer offline can replay the export and match all IDs, versions, outcomes and limitations to the reviewed assessment.",
+              "R3-C. The late-31 finding produces a clause 1 proposal retaining the 30-day criterion. Export is blocked until human approval and the approved file imports as a Forgegentic idea.",
+              "R3-D. Reassessing a corrected late-31 copy under revision 1 creates a separate result and leaves the original FAIL report and evidence unchanged.",
+              "R3-E. Changing policy or evidence marks the affected assessment stale without external writes. After revision 2 review, timely-25 changes from PASS to FAIL in a new assessment.",
+              "R3-F. An independent reviewer completes import, review, assessment, reporting and remediation drafting in the application and reruns all previously accepted tests successfully."
+            ]
+          }
         }
       }
     ]
