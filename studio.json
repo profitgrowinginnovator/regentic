@@ -3019,6 +3019,129 @@
             "at": "2026-12-23T13:13:49.849Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+        "sourceHistory": [
+          {
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "name": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "index": 0,
+            "version": 1,
+            "size": 5713,
+            "sha256": "2d324940f4b8e4f535b03e83308e29cd8598385e047a37852054f11c018feacf",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 655,
+                "sha256": "d120918a5187ea9a7e1b49feaff3936f9b49c14ef7ae896831c3f738ae61084d"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 748,
+                "sha256": "a6de5871b5c0f010ae3a6620c229d0f065aef94cb6827b4aa5e7b69888d862ba"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 2022,
+                "sha256": "063e02f50b9e80ab7f6934e98feadb083743512da6c31e6de9ea4768f68fda4e"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1242,
+                "sha256": "121e3b82015a7c96f4bbecbebf1238eacf2434d84ba12fcfcf2b2a342a775e2a"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 555,
+                "sha256": "9ca06d4cd17d2fa4334071eeaf9032c6b47cb03f410056df28c932eb674ac0bb"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 1060,
+                "sha256": "7565e14cd7612e4162514c0025f738d90e79f6c353bad1521f7d224dc64c4c55"
+              }
+            ],
+            "approvedAt": "2026-12-23T13:14:49.643Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "e3533ea3-95b0-446a-896d-0b2881e35bbf",
+            "name": "REG-06-Repository-Evidence-and-Continuous-Compliance.zip",
+            "submission": "f2bf36f3-8103-4aa9-938c-c18972c65b59",
+            "index": 0,
+            "version": 1,
+            "size": 5713,
+            "sha256": "2d324940f4b8e4f535b03e83308e29cd8598385e047a37852054f11c018feacf",
+            "documents": [
+              {
+                "name": "README.md",
+                "slot": "0-0",
+                "size": 655,
+                "sha256": "d120918a5187ea9a7e1b49feaff3936f9b49c14ef7ae896831c3f738ae61084d"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-1",
+                "size": 748,
+                "sha256": "a6de5871b5c0f010ae3a6620c229d0f065aef94cb6827b4aa5e7b69888d862ba"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-2",
+                "size": 2022,
+                "sha256": "063e02f50b9e80ab7f6934e98feadb083743512da6c31e6de9ea4768f68fda4e"
+              },
+              {
+                "name": "CHARTER.md",
+                "slot": "0-3",
+                "size": 3537,
+                "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+              },
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-4",
+                "size": 1242,
+                "sha256": "121e3b82015a7c96f4bbecbebf1238eacf2434d84ba12fcfcf2b2a342a775e2a"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-5",
+                "size": 555,
+                "sha256": "9ca06d4cd17d2fa4334071eeaf9032c6b47cb03f410056df28c932eb674ac0bb"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-6",
+                "size": 1060,
+                "sha256": "7565e14cd7612e4162514c0025f738d90e79f6c353bad1521f7d224dc64c4c55"
+              }
+            ],
+            "approvedAt": "2026-12-23T13:14:49.643Z"
+          }
+        ],
+        "files": [
+          "REG-06-Repository-Evidence-and-Continuous-Compliance.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "Repository Evidence and Continuous Compliance",
+        "description": "see attached zip",
+        "createdAt": "2026-12-23T13:14:50.543Z"
       }
     ]
   }
