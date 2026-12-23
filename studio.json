@@ -2643,9 +2643,36 @@
         "description": "See attached zip",
         "createdAt": "2026-12-23T12:23:10.619Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "c75ab9a7-ba6c-46eb-962a-576bbb186c66",
-          "deadline": 1798028945218
+          "deadline": 1798028945218,
+          "result": {
+            "requirements": [
+              "Let owners select an approved source or supply an authorised document. Import complete bytes and retain origin, digest, dates, version, clause references and rights review.",
+              "Support approved official legal texts and structured NIST controls. Require licensed inputs and processing rights for restricted standards such as ISO and SOC 2.",
+              "Draft controls and applicability questions with exact source anchors, obligations, conditions, exceptions, evidence objectives and verification methods.",
+              "Require qualified human review of each interpretation and its applicability before use. Keep review decisions separate from software test results.",
+              "Keep unknown applicability and manual checks explicit. Never infer legal compliance or certification from passing software tests.",
+              "Require reviewed mappings before reusing controls or evidence across frameworks.",
+              "Show amendment impacts on controls and assessments without automatically adopting policy changes or deploying them."
+            ],
+            "assumptions": [
+              "The committed checkout contains only a README. Accepted REG-01 and REG-03 revisions remain unverified prerequisites.",
+              "The proposed acceptance scenarios await independent review and pinning. No authorised official-source fixture was included."
+            ],
+            "questions": [
+              "Which accepted revisions of REG-01 and REG-03 should REG-05 build on?",
+              "Which official excerpt and NIST catalogue version are approved for processing, and who can confirm the rights and review interpretations?"
+            ],
+            "acceptance": [
+              "R5-A. Import an authorised excerpt and a synthetic source of known revision. Verify each digest against the complete input and match origin, revision, dates, references and rights to the fixture.",
+              "R5-B. Follow a draft control to its exact clause. Verify a reviewer can reject or approve the specific revision and applicability, and that passing tests cannot approve it.",
+              "R5-C. Submit an unapproved source and a restricted document without processing rights. Each is blocked before content processing with a clear reason and no inferred controls.",
+              "R5-D. Amend a clause linked to an assessed control. Verify a revised draft appears, the affected assessment is marked stale, the active profile stays unchanged and no deployment occurs.",
+              "R5-E. Once rights and a bounded official fixture are approved, an independent reviewer checks the proposal against the cited text and verifies unavailable evidence is explicitly labelled.",
+              "Verify an unresolved manual check cannot pass and cross-framework evidence reuse is blocked until its mapping is reviewed."
+            ]
+          }
         }
       }
     ]
