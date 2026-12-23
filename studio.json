@@ -3013,7 +3013,11 @@
             "kind": "requirements",
             "digest": "5ad686cea9d0765911f7dc9855bdf3d21095eaeed1007394d628d36d573c08ba"
           },
-          "digest": "5ad686cea9d0765911f7dc9855bdf3d21095eaeed1007394d628d36d573c08ba"
+          "digest": "5ad686cea9d0765911f7dc9855bdf3d21095eaeed1007394d628d36d573c08ba",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-23T13:13:49.849Z"
+          }
         }
       }
     ]
