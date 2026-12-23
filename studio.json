@@ -201,6 +201,460 @@
               "R1-F Demonstrate import of an authorised OSCAL subset or identify the missing sample or rights separately while synthetic import still succeeds."
             ]
           }
+        },
+        "answers": [
+          "Allow reviewers to approve individual control revisions within a catalogue. Also provide an option to approve an entire catalogue of reviewed controls in one operation.\n\nEach approval must reference the exact control revision and source revision.\n\nChanging an individual control creates a new draft without invalidating unrelated approved controls. Existing assessments remain traceable to their original approved versions.\n\nAn approved catalogue or assessment profile should identify the exact set of approved control revisions it contains.",
+          "For the initial local MVP, allow the project owner to designate one or more authorised reviewers.\n\nRecord:\n- Reviewer identity and role.\n- Declared area of expertise.\n- Approved control revision.\n- Approval timestamp.\n- Comments and decision rationale.\nFor synthetic testing, the project owner can act as the designated reviewer.\n\nRegentic should establish that an approval comes from an authorised human, without claiming independently to certify their professional qualifications.\n\nDesign the model so that enterprise authentication, role-based authorisation and external reviewers can be supported later.",
+          "Use the supplied synthetic JSON fixtures to deliver and verify the initial implementation.\n\nAs the next interoperability test, use an authorised subset of the official NIST SP 800-53 Revision 5 OSCAL catalogue.\n\nRecord the exact source version, digest and applicable usage rights before importing it. Do not block the initial MVP if the official sample is unavailable.\n\nAvoid hardcoding NIST-specific behaviour into the core control model. Regentic must ultimately support multiple regulations, standards and customer policies."
+        ],
+        "additionalInstructions": "Prioritise delivering working software rather than producing additional theoretical designs.\n\nUse Rust and established libraries wherever possible. Start with the simplest persistent architecture that satisfies the acceptance criteria, while preserving a clear path towards PostgreSQL, Rig-based AI-assisted control generation and a React web interface.\n\nKeep Regentic standalone and separate from Forgegentic. All subsequent REG ideas must extend this same product repository.\n\nUse deterministic structured-data processing for the supplied fixtures. Do not introduce an LLM dependency merely to import structured controls.\n\nI approve the proposed synthetic fixtures and acceptance scenarios for independent review and local implementation.\n\nProceed to development without further discovery unless a material unresolved issue genuinely prevents implementation.",
+        "inputAudit": [
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:source",
+            "name": "REG-01-Control-Catalogue-and-Review.zip",
+            "size": 7190,
+            "sha256": "c3ddfd51bb89be3417e57b509aa586fc496ad4cf527d94f24b65cbadb0843ca3",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-0",
+            "name": "README.md",
+            "size": 692,
+            "sha256": "4f3b01e96fab0dd8880456d2ca02b80372617b9b29f64f6d846fb3df2401c324",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-1",
+            "name": "START.md",
+            "size": 755,
+            "sha256": "c85a492586be7c37652d42ceeab8126e0037c537f16b015b679187ac340575f7",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-2",
+            "name": "IDEA.md",
+            "size": 2007,
+            "sha256": "44e308c1577ce65e1f34d4a668695563e6ad877dd98e83a057d5faecea74717e",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1251,
+            "sha256": "199f76aa0ff85a44ac6e018f8184146faad55572f2e2057220005ff6a59982a7",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-5",
+            "name": "fixtures/policy.json",
+            "size": 665,
+            "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-6",
+            "name": "fixtures/policy-v2.json",
+            "size": 665,
+            "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-7",
+            "name": "fixtures/expected-catalogue.json",
+            "size": 394,
+            "sha256": "ea006a64d83a0ce4fbe1bf861ebe4b61f616a94f43ad32928dfb4b8466f8d191",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-8",
+            "name": "idea.json",
+            "size": 524,
+            "sha256": "fbbf435336c44b52ad3c0914b32ebe83452e63529f5efb59cec405b66bf8bd7c",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.311Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-9",
+            "name": "attachment-manifest.json",
+            "size": 1537,
+            "sha256": "dcc0858348c871693fa1f73d135fb44dbafab4fdda0bb93a33d4071554ba9e7e",
+            "outcome": "available",
+            "at": "2026-12-23T07:36:16.312Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:source",
+            "name": "REG-01-Control-Catalogue-and-Review.zip",
+            "size": 7190,
+            "sha256": "c3ddfd51bb89be3417e57b509aa586fc496ad4cf527d94f24b65cbadb0843ca3",
+            "outcome": "full",
+            "received": {
+              "size": 7190,
+              "sha256": "c3ddfd51bb89be3417e57b509aa586fc496ad4cf527d94f24b65cbadb0843ca3"
+            },
+            "at": "2026-12-23T07:36:16.312Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-0",
+            "name": "README.md",
+            "size": 692,
+            "sha256": "4f3b01e96fab0dd8880456d2ca02b80372617b9b29f64f6d846fb3df2401c324",
+            "outcome": "full",
+            "received": {
+              "size": 692,
+              "sha256": "4f3b01e96fab0dd8880456d2ca02b80372617b9b29f64f6d846fb3df2401c324"
+            },
+            "at": "2026-12-23T07:36:16.312Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-1",
+            "name": "START.md",
+            "size": 755,
+            "sha256": "c85a492586be7c37652d42ceeab8126e0037c537f16b015b679187ac340575f7",
+            "outcome": "full",
+            "received": {
+              "size": 755,
+              "sha256": "c85a492586be7c37652d42ceeab8126e0037c537f16b015b679187ac340575f7"
+            },
+            "at": "2026-12-23T07:36:16.312Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-2",
+            "name": "IDEA.md",
+            "size": 2007,
+            "sha256": "44e308c1577ce65e1f34d4a668695563e6ad877dd98e83a057d5faecea74717e",
+            "outcome": "full",
+            "received": {
+              "size": 2007,
+              "sha256": "44e308c1577ce65e1f34d4a668695563e6ad877dd98e83a057d5faecea74717e"
+            },
+            "at": "2026-12-23T07:36:16.312Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "full",
+            "received": {
+              "size": 3537,
+              "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+            },
+            "at": "2026-12-23T07:36:16.313Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1251,
+            "sha256": "199f76aa0ff85a44ac6e018f8184146faad55572f2e2057220005ff6a59982a7",
+            "outcome": "full",
+            "received": {
+              "size": 1251,
+              "sha256": "199f76aa0ff85a44ac6e018f8184146faad55572f2e2057220005ff6a59982a7"
+            },
+            "at": "2026-12-23T07:36:16.313Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-5",
+            "name": "fixtures/policy.json",
+            "size": 665,
+            "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
+            "outcome": "full",
+            "received": {
+              "size": 665,
+              "sha256": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856"
+            },
+            "at": "2026-12-23T07:36:16.313Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-6",
+            "name": "fixtures/policy-v2.json",
+            "size": 665,
+            "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811",
+            "outcome": "full",
+            "received": {
+              "size": 665,
+              "sha256": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811"
+            },
+            "at": "2026-12-23T07:36:16.313Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-7",
+            "name": "fixtures/expected-catalogue.json",
+            "size": 394,
+            "sha256": "ea006a64d83a0ce4fbe1bf861ebe4b61f616a94f43ad32928dfb4b8466f8d191",
+            "outcome": "full",
+            "received": {
+              "size": 394,
+              "sha256": "ea006a64d83a0ce4fbe1bf861ebe4b61f616a94f43ad32928dfb4b8466f8d191"
+            },
+            "at": "2026-12-23T07:36:16.313Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-8",
+            "name": "idea.json",
+            "size": 524,
+            "sha256": "fbbf435336c44b52ad3c0914b32ebe83452e63529f5efb59cec405b66bf8bd7c",
+            "outcome": "full",
+            "received": {
+              "size": 524,
+              "sha256": "fbbf435336c44b52ad3c0914b32ebe83452e63529f5efb59cec405b66bf8bd7c"
+            },
+            "at": "2026-12-23T07:36:16.314Z"
+          },
+          {
+            "manifest": "b9da467980bdaafebbe8eb097c5f1b0ee457b80d51383e996b153be8729b05b9",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "5b6bec84-e822-4a3d-901f-94bcfb885c16",
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "source": "REG-01-Control-Catalogue-and-Review.zip",
+            "submission": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f",
+            "version": 1,
+            "key": "a493cd2b-6beb-44f8-abd7-e05b851f0d7f:0:0-9",
+            "name": "attachment-manifest.json",
+            "size": 1537,
+            "sha256": "dcc0858348c871693fa1f73d135fb44dbafab4fdda0bb93a33d4071554ba9e7e",
+            "outcome": "full",
+            "received": {
+              "size": 1537,
+              "sha256": "dcc0858348c871693fa1f73d135fb44dbafab4fdda0bb93a33d4071554ba9e7e"
+            },
+            "at": "2026-12-23T07:36:16.314Z"
+          }
+        ],
+        "prototype": {
+          "id": "68a4a2a0-9358-4475-8de2-0ec7560816d5",
+          "revision": 1,
+          "source": "702a10e4-da07-4759-a987-befeaaeee2e6",
+          "title": "REG-01 Control Catalogue and Review",
+          "brief": "See attached zip file",
+          "sourcePin": "b94168ccc1786b6ec1946b3ec0d0ff49d3ac468e9848f725413519e437deca1c",
+          "steps": [
+            "Provide a standalone Rust CLI or API to create a local project, import authorised policies or structured catalogues, and review controls alongside their sources.",
+            "Preserve source identity, declared rights, original bytes, digest, revision and clause references. Keep changed files as separate reproducible revisions.",
+            "Draft controls with stable IDs, revisions, source anchors, applicability, evidence requirements, owner and verification method.",
+            "Explain ambiguous interpretations without inventing mappings. Label any simulated AI output explicitly.",
+            "Require qualified human approval of the exact selected revision before assessment use. Never treat manual or incomplete checks as automatic passes.",
+            "Persist and export machine-readable records. Document interfaces, versioning and migration strategy.",
+            "Support a bounded official OSCAL subset when an owner-approved sample and processing rights are available."
+          ],
+          "acceptance": [
+            "R1-A Import fixtures/policy.json and verify SYNTHETIC-POLICY revision 1, a digest matching the original bytes, and exactly SYN-RET and SYN-APP.",
+            "R1-B Verify both controls start as DRAFT, retain clauses 1 and 2 respectively, scope and evidence requirements, and cannot be used as approved controls.",
+            "R1-C Approve revision 1 and import fixtures/policy-v2.json. Verify the approved 30-day rule remains reproducible and the 20-day revision remains a draft.",
+            "R1-D Test missing rights and corrupt input separately. Each import must identify the affected input and reason, reject it and create no inferred mappings.",
+            "R1-E Restart the local application after importing both revisions and approving only revision 1. Parse the export and verify both revisions and their exact approval states.",
+            "R1-F Demonstrate import of an authorised OSCAL subset or identify the missing sample or rights separately while synthetic import still succeeds."
+          ],
+          "additionalInstructions": "Prioritise delivering working software rather than producing additional theoretical designs.\n\nUse Rust and established libraries wherever possible. Start with the simplest persistent architecture that satisfies the acceptance criteria, while preserving a clear path towards PostgreSQL, Rig-based AI-assisted control generation and a React web interface.\n\nKeep Regentic standalone and separate from Forgegentic. All subsequent REG ideas must extend this same product repository.\n\nUse deterministic structured-data processing for the supplied fixtures. Do not introduce an LLM dependency merely to import structured controls.\n\nI approve the proposed synthetic fixtures and acceptance scenarios for independent review and local implementation.\n\nProceed to development without further discovery unless a material unresolved issue genuinely prevents implementation.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Can a reviewer approve individual control revisions within a catalogue, or must approval cover the entire catalogue revision?",
+              "answer": "Allow reviewers to approve individual control revisions within a catalogue. Also provide an option to approve an entire catalogue of reviewed controls in one operation.\n\nEach approval must reference the exact control revision and source revision.\n\nChanging an individual control creates a new draft without invalidating unrelated approved controls. Existing assessments remain traceable to their original approved versions.\n\nAn approved catalogue or assessment profile should identify the exact set of approved control revisions it contains."
+            },
+            {
+              "question": "How should a local project establish who qualifies as an approver?",
+              "answer": "For the initial local MVP, allow the project owner to designate one or more authorised reviewers.\n\nRecord:\n- Reviewer identity and role.\n- Declared area of expertise.\n- Approved control revision.\n- Approval timestamp.\n- Comments and decision rationale.\nFor synthetic testing, the project owner can act as the designated reviewer.\n\nRegentic should establish that an approval comes from an authorised human, without claiming independently to certify their professional qualifications.\n\nDesign the model so that enterprise authentication, role-based authorisation and external reviewers can be supported later."
+            },
+            {
+              "question": "Which official OSCAL sample, version and processing rights can the owner provide?",
+              "answer": "Use the supplied synthetic JSON fixtures to deliver and verify the initial implementation.\n\nAs the next interoperability test, use an authorised subset of the official NIST SP 800-53 Revision 5 OSCAL catalogue.\n\nRecord the exact source version, digest and applicable usage rights before importing it. Do not block the initial MVP if the official sample is unavailable.\n\nAvoid hardcoding NIST-specific behaviour into the core control model. Regentic must ultimately support multiple regulations, standards and customer policies."
+            }
+          ],
+          "createdAt": "2026-12-23T07:36:16.314Z",
+          "artifact": {
+            "ideaId": "4f07eae7-f850-4017-901b-35d43dac32d2",
+            "revision": 1,
+            "specSha256": "1e275860d60c3386a31a25ef819109db52384fb5ece695e7fa0ef1839c8dd901",
+            "kind": "requirements",
+            "digest": "13c80d17aafcfc671ec9a56d8d060ffee5ea73f76be3306178d3345c598874c4"
+          },
+          "digest": "13c80d17aafcfc671ec9a56d8d060ffee5ea73f76be3306178d3345c598874c4"
         }
       }
     ]
