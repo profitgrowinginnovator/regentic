@@ -1519,7 +1519,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "REG-003 Findings Reports and Remediation",
         "description": "see attached zip",
-        "createdAt": "2026-12-23T10:05:15.409Z"
+        "createdAt": "2026-12-23T10:05:15.409Z",
+        "discovery": {
+          "status": "running",
+          "runId": "1cbf4d3b-07c0-4f5c-b0cb-e643c96a9b36",
+          "deadline": 1798020819369
+        }
       }
     ]
   }
