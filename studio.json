@@ -654,7 +654,11 @@
             "kind": "requirements",
             "digest": "13c80d17aafcfc671ec9a56d8d060ffee5ea73f76be3306178d3345c598874c4"
           },
-          "digest": "13c80d17aafcfc671ec9a56d8d060ffee5ea73f76be3306178d3345c598874c4"
+          "digest": "13c80d17aafcfc671ec9a56d8d060ffee5ea73f76be3306178d3345c598874c4",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-23T07:37:36.922Z"
+          }
         }
       }
     ]
