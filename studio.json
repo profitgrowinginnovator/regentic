@@ -2673,6 +2673,347 @@
               "Verify an unresolved manual check cannot pass and cross-framework evidence reuse is blocked until its mapping is reviewed."
             ]
           }
+        },
+        "answers": [
+          "Use the exact independently accepted REG-01 and REG-03 revisions from the existing Regentic repository, including their associated regression suites, approved interfaces and verification records.\n\nAutomatically locate these revisions through Forgegentic's backlog and project records.\n\nExtend the existing control catalogue, review, assessment and reporting functionality. Do not create a parallel regulatory ingestion architecture.\n\nIf the prerequisites have not been accepted, mark REG-05 as blocked until they become available.",
+          "Use the following bounded official sources for the initial demonstration:\n\nGDPR\n- Official GDPR text on EUR-Lex.\n- Article 5(1)(e), concerning storage limitation.\nThis provides a useful comparison with our synthetic retention policy. Regentic must recognise that the GDPR provision does not itself prescribe a universal 30-day retention period.\n\nNIST\n- Official NIST OSCAL catalogue releases.\n- SP 800-53 Revision 5, version 5.2.0, available in the OSCAL content v1.4.0 release. \n  GitHub\n- Start with a small subset, such as SI-12 for information management and retention.\nPin the exact downloaded files, source versions, clause references and SHA-256 digests.\n\nI approve these sources for the proposed demonstration, subject to confirmation of their applicable processing rights.\n\nFor synthetic acceptance testing, I can act as the project owner and designated reviewer. Production regulatory interpretations require review by appropriately qualified legal, privacy, security or compliance professionals."
+        ],
+        "additionalInstructions": "This milestone should establish Regentic's general regulation-to-controls capability, rather than create separate hardcoded implementations for GDPR, NIST or other frameworks.\n\nUse Rig where appropriate for AI-assisted interpretation and structured control generation. Use deterministic processing for existing machine-readable catalogues.\n\nEach generated control should distinguish:\n- Original regulatory obligation.\n- Proposed interpretation.\n- Applicability conditions.\n- Relevant exceptions.\n- Required evidence.\n- Proposed verification method.\n- Human review requirements.\nSupport approved document uploads and official source retrieval through a common ingestion interface.\n\nMake it possible to add additional frameworks without changing Regentic's core implementation.\n\nDo not automatically interpret a newly generated control as approved or legally definitive.\n\nPreserve all previous Regentic functionality and tests.\n\nI approve the proposed development scope. Proceed once the REG-01 and REG-03 prerequisites have been independently accepted.",
+        "inputAudit": [
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:source",
+            "name": "REG-05-Regulation-and-Standard-Import.zip",
+            "size": 5526,
+            "sha256": "25aeef610d187517a49fc45c06a773549f075e37d79d83ec2f10eb56e12412bf",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-0",
+            "name": "README.md",
+            "size": 666,
+            "sha256": "203cca503a2228c90e9f615ca0046f5fbfe62d4e1d51964ccc66bf3f45b6dc92",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-1",
+            "name": "START.md",
+            "size": 746,
+            "sha256": "2b978ff98cf6757e6ec397cfdd7ceff887f2457c75986d06e7c3c27d196d45d5",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-2",
+            "name": "IDEA.md",
+            "size": 1600,
+            "sha256": "3e78426c4ac5342e435d5f8949419dc1bb31bc2fa05bbbaecfb95126f86a478d",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1121,
+            "sha256": "0e9c9c5834d1709add8a3b4fd0db8d35fd9b7ce5d81c20c8fead41395e8f873a",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-5",
+            "name": "idea.json",
+            "size": 563,
+            "sha256": "ea82c1f8b3a2f2ebc62221edfad58cecad38432c2abdb18bc790841e770db38e",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 1060,
+            "sha256": "4480f87b8a4cb38a5ac82679612446329329c05b3821238bcd6a34abd4ea8679",
+            "outcome": "available",
+            "at": "2026-12-23T13:13:31.530Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:source",
+            "name": "REG-05-Regulation-and-Standard-Import.zip",
+            "size": 5526,
+            "sha256": "25aeef610d187517a49fc45c06a773549f075e37d79d83ec2f10eb56e12412bf",
+            "outcome": "full",
+            "received": {
+              "size": 5526,
+              "sha256": "25aeef610d187517a49fc45c06a773549f075e37d79d83ec2f10eb56e12412bf"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-0",
+            "name": "README.md",
+            "size": 666,
+            "sha256": "203cca503a2228c90e9f615ca0046f5fbfe62d4e1d51964ccc66bf3f45b6dc92",
+            "outcome": "full",
+            "received": {
+              "size": 666,
+              "sha256": "203cca503a2228c90e9f615ca0046f5fbfe62d4e1d51964ccc66bf3f45b6dc92"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-1",
+            "name": "START.md",
+            "size": 746,
+            "sha256": "2b978ff98cf6757e6ec397cfdd7ceff887f2457c75986d06e7c3c27d196d45d5",
+            "outcome": "full",
+            "received": {
+              "size": 746,
+              "sha256": "2b978ff98cf6757e6ec397cfdd7ceff887f2457c75986d06e7c3c27d196d45d5"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-2",
+            "name": "IDEA.md",
+            "size": 1600,
+            "sha256": "3e78426c4ac5342e435d5f8949419dc1bb31bc2fa05bbbaecfb95126f86a478d",
+            "outcome": "full",
+            "received": {
+              "size": 1600,
+              "sha256": "3e78426c4ac5342e435d5f8949419dc1bb31bc2fa05bbbaecfb95126f86a478d"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-3",
+            "name": "CHARTER.md",
+            "size": 3537,
+            "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9",
+            "outcome": "full",
+            "received": {
+              "size": 3537,
+              "sha256": "5170404897fb71cee3be111efd1129da3402ab6ba15f313925fe0e66ba0eb3b9"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-4",
+            "name": "ACCEPTANCE.md",
+            "size": 1121,
+            "sha256": "0e9c9c5834d1709add8a3b4fd0db8d35fd9b7ce5d81c20c8fead41395e8f873a",
+            "outcome": "full",
+            "received": {
+              "size": 1121,
+              "sha256": "0e9c9c5834d1709add8a3b4fd0db8d35fd9b7ce5d81c20c8fead41395e8f873a"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-5",
+            "name": "idea.json",
+            "size": 563,
+            "sha256": "ea82c1f8b3a2f2ebc62221edfad58cecad38432c2abdb18bc790841e770db38e",
+            "outcome": "full",
+            "received": {
+              "size": 563,
+              "sha256": "ea82c1f8b3a2f2ebc62221edfad58cecad38432c2abdb18bc790841e770db38e"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          },
+          {
+            "manifest": "56f46029fae1bd8f1e9138d40c1798b89da53546b3e440718f13c34ac2970104",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "e7c3c1e7-47c7-4619-9635-5cfb0f2cffe0",
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "source": "REG-05-Regulation-and-Standard-Import.zip",
+            "submission": "2d7795f7-be1d-4d75-a62f-21b3334a4b87",
+            "version": 1,
+            "key": "2d7795f7-be1d-4d75-a62f-21b3334a4b87:0:0-6",
+            "name": "attachment-manifest.json",
+            "size": 1060,
+            "sha256": "4480f87b8a4cb38a5ac82679612446329329c05b3821238bcd6a34abd4ea8679",
+            "outcome": "full",
+            "received": {
+              "size": 1060,
+              "sha256": "4480f87b8a4cb38a5ac82679612446329329c05b3821238bcd6a34abd4ea8679"
+            },
+            "at": "2026-12-23T13:13:31.531Z"
+          }
+        ],
+        "prototype": {
+          "id": "89f52159-72c4-4334-bdbd-38b2844578b7",
+          "revision": 1,
+          "source": "c75ab9a7-ba6c-46eb-962a-576bbb186c66",
+          "title": "REG-05 REgulation and Standard Import",
+          "brief": "See attached zip",
+          "sourcePin": "5d8624c2509c80732757fee12f1ae64ce19e3bc414fa737aed10d84a157107af",
+          "steps": [
+            "Let owners select an approved source or supply an authorised document. Import complete bytes and retain origin, digest, dates, version, clause references and rights review.",
+            "Support approved official legal texts and structured NIST controls. Require licensed inputs and processing rights for restricted standards such as ISO and SOC 2.",
+            "Draft controls and applicability questions with exact source anchors, obligations, conditions, exceptions, evidence objectives and verification methods.",
+            "Require qualified human review of each interpretation and its applicability before use. Keep review decisions separate from software test results.",
+            "Keep unknown applicability and manual checks explicit. Never infer legal compliance or certification from passing software tests.",
+            "Require reviewed mappings before reusing controls or evidence across frameworks.",
+            "Show amendment impacts on controls and assessments without automatically adopting policy changes or deploying them."
+          ],
+          "acceptance": [
+            "R5-A. Import an authorised excerpt and a synthetic source of known revision. Verify each digest against the complete input and match origin, revision, dates, references and rights to the fixture.",
+            "R5-B. Follow a draft control to its exact clause. Verify a reviewer can reject or approve the specific revision and applicability, and that passing tests cannot approve it.",
+            "R5-C. Submit an unapproved source and a restricted document without processing rights. Each is blocked before content processing with a clear reason and no inferred controls.",
+            "R5-D. Amend a clause linked to an assessed control. Verify a revised draft appears, the affected assessment is marked stale, the active profile stays unchanged and no deployment occurs.",
+            "R5-E. Once rights and a bounded official fixture are approved, an independent reviewer checks the proposal against the cited text and verifies unavailable evidence is explicitly labelled.",
+            "Verify an unresolved manual check cannot pass and cross-framework evidence reuse is blocked until its mapping is reviewed."
+          ],
+          "additionalInstructions": "This milestone should establish Regentic's general regulation-to-controls capability, rather than create separate hardcoded implementations for GDPR, NIST or other frameworks.\n\nUse Rig where appropriate for AI-assisted interpretation and structured control generation. Use deterministic processing for existing machine-readable catalogues.\n\nEach generated control should distinguish:\n- Original regulatory obligation.\n- Proposed interpretation.\n- Applicability conditions.\n- Relevant exceptions.\n- Required evidence.\n- Proposed verification method.\n- Human review requirements.\nSupport approved document uploads and official source retrieval through a common ingestion interface.\n\nMake it possible to add additional frameworks without changing Regentic's core implementation.\n\nDo not automatically interpret a newly generated control as approved or legally definitive.\n\nPreserve all previous Regentic functionality and tests.\n\nI approve the proposed development scope. Proceed once the REG-01 and REG-03 prerequisites have been independently accepted.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Which accepted revisions of REG-01 and REG-03 should REG-05 build on?",
+              "answer": "Use the exact independently accepted REG-01 and REG-03 revisions from the existing Regentic repository, including their associated regression suites, approved interfaces and verification records.\n\nAutomatically locate these revisions through Forgegentic's backlog and project records.\n\nExtend the existing control catalogue, review, assessment and reporting functionality. Do not create a parallel regulatory ingestion architecture.\n\nIf the prerequisites have not been accepted, mark REG-05 as blocked until they become available."
+            },
+            {
+              "question": "Which official excerpt and NIST catalogue version are approved for processing, and who can confirm the rights and review interpretations?",
+              "answer": "Use the following bounded official sources for the initial demonstration:\n\nGDPR\n- Official GDPR text on EUR-Lex.\n- Article 5(1)(e), concerning storage limitation.\nThis provides a useful comparison with our synthetic retention policy. Regentic must recognise that the GDPR provision does not itself prescribe a universal 30-day retention period.\n\nNIST\n- Official NIST OSCAL catalogue releases.\n- SP 800-53 Revision 5, version 5.2.0, available in the OSCAL content v1.4.0 release. \n  GitHub\n- Start with a small subset, such as SI-12 for information management and retention.\nPin the exact downloaded files, source versions, clause references and SHA-256 digests.\n\nI approve these sources for the proposed demonstration, subject to confirmation of their applicable processing rights.\n\nFor synthetic acceptance testing, I can act as the project owner and designated reviewer. Production regulatory interpretations require review by appropriately qualified legal, privacy, security or compliance professionals."
+            }
+          ],
+          "createdAt": "2026-12-23T13:13:31.531Z",
+          "artifact": {
+            "ideaId": "2f817f3b-ec41-4496-86f7-c23c997579c2",
+            "revision": 1,
+            "specSha256": "805e77f300d481adb75e6cc60e4c1d1da06215b34a5c0b2d15cb5390e76872ed",
+            "kind": "requirements",
+            "digest": "5ad686cea9d0765911f7dc9855bdf3d21095eaeed1007394d628d36d573c08ba"
+          },
+          "digest": "5ad686cea9d0765911f7dc9855bdf3d21095eaeed1007394d628d36d573c08ba"
         }
       }
     ]
