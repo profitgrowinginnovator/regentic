@@ -167,7 +167,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "REG-01 Control Catalogue and Review",
         "description": "See attached zip file",
-        "createdAt": "2026-12-23T07:32:28.172Z"
+        "createdAt": "2026-12-23T07:32:28.172Z",
+        "discovery": {
+          "status": "running",
+          "runId": "702a10e4-da07-4759-a987-befeaaeee2e6",
+          "deadline": 1798011494771
+        }
       }
     ]
   }
