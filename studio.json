@@ -7885,6 +7885,60 @@
               "In an isolated rehearsal with the matching archive unavailable, installation exits unsuccessfully, reports the failure and leaves no newly installed executable."
             ]
           }
+        },
+        "answers": [
+          "Use version 0.1.1 provided it has not already been published to crates.io or used for a public release with different artifacts. Otherwise select the next available patch version.\n\nVerify registry versions, Git tags and existing releases before selecting the version.\n\nI remain the release approver. Forgegentic must independently verify the six binary packages and obtain my approval before public promotion.",
+          "Target Windows 11 24H2 or later, macOS 15 or later and Ubuntu 22.04 LTS or later, for both requested architectures.\n\nBuild Linux binaries against the oldest supported runtime environment and additionally verify Ubuntu 24.04 LTS.\n\nTreat these versions as proposed compatibility targets until independently verified. Document actual tested OS versions and runtime prerequisites. Windows Server testing alone does not establish Windows 11 desktop compatibility.\n\nAvoid introducing dependencies that unnecessarily restrict operating system compatibility.",
+          "Use the GitHub-hosted windows-11-arm runner to build and independently test the native aarch64-pc-windows-msvc binary.\n\nVerify that Cargo Binstall selects the ARM64 artifact automatically and that both installed executables are native ARM64 binaries.\n\nInvestigate runner availability and compatible Cargo Binstall versions before requesting additional hardware. An emulated x64 executable does not satisfy native ARM64 acceptance."
+        ],
+        "additionalInstructions": "The primary acceptance criterion is that the following two commands work on all six supported platforms:\n\ncargo binstall regentic\nregentic serve\n\nUsers must not specify an architecture, custom download URL, repository URL or installation strategy.\n\nVerify the published crate metadata and all six official GitHub release archives. Publish assets before the corresponding crate version becomes discoverable.\n\nSource compilation, third-party quick installation and architecture emulation do not meet the acceptance criteria.\n\nTest Studio startup and its real browser demo in addition to CLI help and diagnostics.\n\nReuse the existing REG-08 release workflow. Do not create a parallel release infrastructure or introduce unnecessary development work. Preserve previous functionality, documentation and screenshots.\n\nProceed directly with this correction without another interactive prototype.",
+        "prototype": {
+          "id": "2cb59302-5200-4c43-befe-9c78a6c28f7b",
+          "revision": 1,
+          "source": "be45d314-8f44-407b-9901-c1ce34b0439e",
+          "title": "fix binstall",
+          "brief": "cargo binstall regentic is now working:\ncargo binstall regentic\ncargo-binstall:  INFO resolve: Resolving package: 'regentic'\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target aarch64-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target universal-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target universal2-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target x86_64-apple-darwin.\ncargo-binstall:  WARN The package regentic v0.1.0 will be installed from source (with cargo)\nDo you wish to continue? [yes]/no\n\nAcceptance criteria\ncargo binstall regentic installs from binary on windows arm & intel, macos arm & intel and ubuntu arm & intel",
+          "steps": [
+            "Let a first-time policy reviewer with Cargo and cargo-binstall install Regentic using cargo binstall regentic without selecting a target, compiling source or configuring a download location.",
+            "Provide native ARM64 and x86_64 binaries for Windows MSVC, macOS and Ubuntu GNU. Include aarch64-pc-windows-msvc in staging, release checks and support documentation.",
+            "Ship repository and binstall metadata in the published crate that resolves the matching official v{version} release and regentic-v{version}-{target} archive. Use ZIP for both Windows targets and tar.gz elsewhere, with regentic and admission at the archive root and .exe extensions on Windows.",
+            "Retain the exclusions for compilation and third-party quick installs. Report unavailable binaries without silently installing a substitute.",
+            "Verify all six archives and checksums against one approved revision and version. Make the release assets publicly accessible before publishing the matching crate under the existing approval process.",
+            "Document installation prerequisites, the default command and verified status for each platform. Distinguish staging results from public installation evidence."
+          ],
+          "acceptance": [
+            "Archive inspection finds exactly one matching package for each of the six targets. Both root executables match the expected machine architecture and the archive hashes match the release checksums.",
+            "Removing the Windows ARM64 archive or changing one recorded checksum independently causes release verification to fail.",
+            "On each clean native host, run cargo binstall regentic with default settings and accept the standard confirmation if prompted. It exits successfully with no missing-repository warning, source-build offer, compilation or third-party download.",
+            "On each host, compare both installed executable hashes with the corresponding official archive and run regentic --help and regentic doctor successfully.",
+            "In a second empty installation prefix on each host, pin the released version and use only the crate-meta-data strategy. The installed hashes match the default installation.",
+            "In an isolated rehearsal with the matching archive unavailable, installation exits unsuccessfully, reports the failure and leaves no newly installed executable."
+          ],
+          "additionalInstructions": "The primary acceptance criterion is that the following two commands work on all six supported platforms:\n\ncargo binstall regentic\nregentic serve\n\nUsers must not specify an architecture, custom download URL, repository URL or installation strategy.\n\nVerify the published crate metadata and all six official GitHub release archives. Publish assets before the corresponding crate version becomes discoverable.\n\nSource compilation, third-party quick installation and architecture emulation do not meet the acceptance criteria.\n\nTest Studio startup and its real browser demo in addition to CLI help and diagnostics.\n\nReuse the existing REG-08 release workflow. Do not create a parallel release infrastructure or introduce unnecessary development work. Preserve previous functionality, documentation and screenshots.\n\nProceed directly with this correction without another interactive prototype.",
+          "priorRounds": [],
+          "clarifications": [
+            {
+              "question": "Which release version should carry the fix after checking registry and tag availability, and who will approve promotion?",
+              "answer": "Use version 0.1.1 provided it has not already been published to crates.io or used for a public release with different artifacts. Otherwise select the next available patch version.\n\nVerify registry versions, Git tags and existing releases before selecting the version.\n\nI remain the release approver. Forgegentic must independently verify the six binary packages and obtain my approval before public promotion."
+            },
+            {
+              "question": "Which minimum Windows, macOS and Ubuntu releases should the native installation tests cover?",
+              "answer": "Target Windows 11 24H2 or later, macOS 15 or later and Ubuntu 22.04 LTS or later, for both requested architectures.\n\nBuild Linux binaries against the oldest supported runtime environment and additionally verify Ubuntu 24.04 LTS.\n\nTreat these versions as proposed compatibility targets until independently verified. Document actual tested OS versions and runtime prerequisites. Windows Server testing alone does not establish Windows 11 desktop compatibility.\n\nAvoid introducing dependencies that unnecessarily restrict operating system compatibility."
+            },
+            {
+              "question": "Which native Windows ARM64 host is available to verify the new target?",
+              "answer": "Use the GitHub-hosted windows-11-arm runner to build and independently test the native aarch64-pc-windows-msvc binary.\n\nVerify that Cargo Binstall selects the ARM64 artifact automatically and that both installed executables are native ARM64 binaries.\n\nInvestigate runner availability and compatible Cargo Binstall versions before requesting additional hardware. An emulated x64 executable does not satisfy native ARM64 acceptance."
+            }
+          ],
+          "createdAt": "2026-12-24T16:35:15.686Z",
+          "artifact": {
+            "ideaId": "2d8a64af-fbae-4c9b-846c-3f30fedd0138",
+            "revision": 1,
+            "specSha256": "f0727cb389e465fe5cde0ac39ab85b1d3905e3b7780517b606df4f0e86db4e49",
+            "kind": "requirements",
+            "digest": "5cf38171b3d0422ade9b81dc746f2efc267d361df2436b1ad34bceede9982bb1"
+          },
+          "digest": "5cf38171b3d0422ade9b81dc746f2efc267d361df2436b1ad34bceede9982bb1"
         }
       }
     ]
