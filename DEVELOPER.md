@@ -356,3 +356,22 @@ Run from the frozen root with WORK set to a writable build directory on native h
 | Independent replay | R6-F requires a separate reviewer to rerun all four suites including prior milestones and record revision, environment, scope, expected and observed results, logs, identity, elapsed time, cost or unavailability, limitations and unresolved regressions. Local runs do not establish independent acceptance. |
 
 The historical pins and check links are in .forgegentic/evidence.json. The synthetic repository workflow is in forgegentic.verify/repository.sh.
+
+## Source build and contributions
+
+Use a checkout with Rust 1.96 (tested toolchain, no minimum asserted). Run
+`cargo fetch --locked`, `cargo build --frozen`, `cargo test --frozen` and
+`cargo install --frozen --path . --bin regentic`. Run `regentic serve`.
+Use a separate prefix for experiments. For changes run `cargo fmt --check`,
+`cargo clippy --frozen --all-targets` and the [regression suites](STUDIO-TESTS.md).
+Submit a small PR with synthetic reproduction steps, rights review and observed verdicts.
+Refresh captures for visible changes. Keep legacy CLI examples separate from browser workflows.
+
+The Rust dispatcher routes Studio to src/studio.rs, which embeds ui and fixtures,
+serves loopback assets and handles same-origin JSON POST /api requests.
+The browser supplies workspace, key, op and operation-specific fields. Treat this
+as a private coupled interface. Keep secrets out of diagnostics. Preserve existing
+workspace fields and immutable report bindings. Version incompatible formats explicitly,
+reject unknown versions and test migrations against stopped copies before rollout.
+Legacy CLI project JSON version 1 is separate from Studio storage. The admission
+binary handles local signed assessments. Node scripts support testing and legacy flows.

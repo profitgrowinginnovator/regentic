@@ -36,3 +36,4 @@ echo "R2-E passed"
 . forgegentic.verify/regulation.sh
 . forgegentic.verify/repository.sh
 cargo test --frozen --bin regentic studio_permissions
+node forgegentic.verify/distribution.mjs

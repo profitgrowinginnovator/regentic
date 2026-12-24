@@ -1586,7 +1586,7 @@ function render(target) {
             "Regentic Studio",
             kv({
               Mode: "Local only",
-              Version: "0.1.0",
+              Version: "__REGENTIC_VERSION__",
               Address: location.origin,
               Start: "regentic serve",
               Stop: "Ctrl+C in the launch window",

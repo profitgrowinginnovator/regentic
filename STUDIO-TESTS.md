@@ -63,3 +63,10 @@ The Debian ARM64 dependency image ran all four suites as uid 1000 without networ
 | 20 | `410cfcc83f343e4fd56aecbbefc50c7b30430c1ea2b779d1a8ccd3e43d0c1f19` |
 | 21 | `9cfcc77b166282377e0e29b807a2ef3fea669799cbd72acea9a946e49655debe` |
 | 22 | `dee6e8b41f4404dc50702da32774c554f3e914bebaff703c73283c4f43ab357f` |
+
+## Distribution stories
+
+- As an analyst I can start and recover Studio. Run `sh forgegentic.verify/functional.sh` for both browser widths, exact revision counts, replay and ZIP, then installed-version parity, conflicting launch, foreign origin rejection, SIGINT and stopped-copy restart. Independently time a new reader following only README through report download. Record interventions and require at most 300 seconds.
+- As a reviewer I can check the guides. Run `sh forgegentic.verify/code.sh` for frozen tests, syntax, links, screenshot sizes and SHA-256. Compare every capture with an installed build, including keyboard focus and Escape. Reject sensitive or stale views.
+- As a maintainer I can check trust boundaries with `sh forgegentic.verify/security.sh` and workload limits with `sh forgegentic.verify/performance.sh`. Each timed group has a 30-second ceiling, including 250 evaluations and the seven-case oracle on both revisions.
+- Follow the [release checklist](docs/release.md) for separate native, permission, interruption and public checks. Run `cargo package --frozen`, unpack the crate outside the checkout, run `cargo test --frozen` and `cargo build --frozen` there and invoke `node forgegentic.verify/launch.mjs PATH_TO_BINARY` from the original checkout. Verify the licence and embedded assets before distribution.

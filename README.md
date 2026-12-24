@@ -1,48 +1,52 @@
 # Regentic Studio
 
-Use Studio to review policies and check evidence on your computer. The bundled project uses synthetic records. An assessment describes the evidence in scope and cannot certify compliance.
+Review a policy, check evidence on your computer and export a report explaining each gap. Start with synthetic records. A pass covers only the reviewed control and evidence in scope. Studio provides no certification, legal advice, automatic legal interpretation or production integration.
 
-## Install and start
+![Studio overview with a synthetic project and review queue](docs/screenshots/overview.png)
 
-From this source folder with Rust and Cargo installed, run these two commands.
+*The demo opens with a reviewed policy and a proposed change.*
+
+## Install and launch
+
+**Candidate 0.1.1 is unpublished.** The registry already lists 0.1.0. Wait for matching [official release assets](https://github.com/profitgrowinginnovator/regentic/releases) and [registry metadata](https://crates.io/crates/regentic) before using these binary instructions. For local evaluation see the [source build](DEVELOPER.md).
+
+With Cargo and cargo-binstall on PATH (check with `cargo --version` and `cargo binstall -V`), the intended release commands are
 
 ```sh
-cargo install --locked --path . --bin regentic
+cargo binstall regentic
 regentic serve
 ```
 
-Open [Regentic Studio](http://127.0.0.1:4173/) in your browser. Keep the launch window open. Stop with Ctrl+C. Studio includes its own web interface. No separate Node installation or database setup is needed. The first install needs access to Rust dependencies.
+Check that the installer offers the approved version from profitgrowinginnovator/regentic. Cancel any other offer. Alternatively download the matching official archive, verify its SHA-256 against the reviewed manifest, extract it and place the executables in a private directory on PATH. The binary includes Studio and sample data. You need a browser, with no separate server, database, Node or build tools for the app.
 
-Use `regentic demo` to launch the same local Studio and choose **Try demo**. For version, command help and a port availability check, use `regentic --version`, `regentic help` or `regentic doctor` before starting. If the address is in use, check for an existing launch window. Stop that instance before restarting.
+| Platform | Archive | Public installation |
+|---|---|---|
+| macOS Apple Silicon and Intel | tar.gz | Both unverified |
+| Ubuntu x64 and ARM64 GNU | tar.gz | Both unverified |
+| Windows x64 MSVC | ZIP | Unverified |
 
-This is a source build. Prebuilt packages and cargo-binstall availability have not been established. Testing on this development machine does not establish clean installation support for macOS Intel or Apple Silicon, Ubuntu x64 or ARM64, or Windows x64.
+Open [local Studio](http://127.0.0.1:4173/) at the printed address. Keep the terminal open. Ctrl+C stops Studio.
 
-## Check your first release
+## Five-minute demo
 
-1. Choose **Try demo**. The first screen summarises your workspace. On a phone open the menu at the top left. Escape closes it.
-2. Choose **New assessment** and **Continue to evidence**. Expand the evidence records, confirm the read-only scope and choose **Run assessment**. Cancel before starting if the scope is wrong. Local checks finish in one operation.
-3. Filter for **Fail** and open the finding for the 31-day record. Compare its dates with the 30-day limit. For an incomplete record, choose **Request evidence**. The request stays in your workspace. Contact the record owner yourself.
-4. Open **Reports & comparison**. Select a run and download a text report or JSON for replay. Choose the synthetic JSON file under **Offline replay** to repeat all seven checks. The first and latest columns show how results changed. Downloads require the author account.
-5. For a confirmed failure, open **Prepare remediation** and submit it. A separate reviewer must approve before the author can download the idea ZIP from **View remediation**. Review its acceptance criteria before using it. Studio never submits an idea or changes your project.
+1. Choose **Try demo**, then **New assessment**. On mobile open the top-left menu. Escape closes it.
+2. Choose **Continue to evidence**, inspect the records and confirm the read-only scope. Choose **Run assessment**.
+3. Expect seven results, two passes, one failure and four with insufficient evidence. Filter by **Fail**, open **View finding** for **late-31** and compare 31 days with the 30-day rule.
+4. Clear the filter. Find **missing-31** under **Insufficient evidence** and inspect what is missing.
+5. As author open **Reports & comparison**, select the run and download the text report or JSON.
 
-## Review a change
+![Search results for late-31 with verdict counts](docs/screenshots/filtered.png)
 
-Open **Settings & help**. Save your recovery key privately. Choose **Invite reviewer** and give only the single-use invitation to an independent, qualified reviewer. In a separate browser profile on this computer, open Studio, go to **Join a workspace** on the welcome screen and sign in with the invitation. Joining replaces any previous reviewer. Local accounts separate credentials. The operator remains responsible for verifying the human reviewer’s identity, independence and qualifications.
+*Search narrows the findings while totals describe the whole run.*
 
-The reviewer opens **Review** in the overview queue, reads the source and controls, checks **Revision comparison**, and records a rationale before approving or returning the proposal. Refresh the author's page to see changes. In the demo, run again after approval to see the 25-day record exceed the new 20-day limit. Earlier results remain available. The release approval rule is unchanged.
+## Check your own policy
 
-## Use your own policy
+Choose **Create project**, then **Regulations & policies**. Author a requirement or preview an authorised source. Arrange independent review of the controls and evidence before assessing. Your records require manual review.
 
-Choose **Create project**, name the project and open **Regulations & policies**. Each project uses one active policy profile. Use a separate project for another profile. Choose **Author policy** or **Add source**. Use an authorised UTF-8 text or Markdown file, a Regentic policy catalogue or the supported OSCAL JSON subset. Uploads are limited to 150,000 bytes. OSCAL requires grouped controls with unique identifiers and one plain statement per control, up to 100 controls. PDF, XML and nested catalogues need separate preparation. No official or GitHub fetch adapter is enabled.
+![Policy library showing active and pending revisions](docs/screenshots/library.png)
 
-Confirm processing rights before previewing. Only use restricted publications with applicable permission, including ISO and licensed SOC 2 materials. Have a qualified person review regulatory interpretations. Do not enter secrets or personal data. Check the original text, proposed requirement, scope and evidence objective. Save a draft and submit for independent review. For a returned text policy, edit it and submit a new revision. Drafts cannot be assessed.
+*The existing revision stays active during review.*
 
-After approval, choose **New assessment**, select the project, continue and supply an authorised redacted text record. Its original bytes and digest are retained locally. Request evidence approval and ask the reviewer to refresh and open **Review evidence**. After approval, refresh, reselect the project and confirm scope. Customer records produce **Manual review** findings. Only the bundled reviewed controls perform automated deletion and release checks. Customer exports omit source and evidence text.
+Follow the [review, assessment and recovery guide](docs/tasks.md) or browse the [illustrated walkthrough](docs/views.md). Before updating, stop Studio and back up the workspace. Compare Settings & help with `regentic --version` and the approved release.
 
-## Local trust and recovery
-
-**Attestations** accepts a WASM artifact, a reviewed local trust profile and a signed assessment from the existing admission utility. The browser hashes the artifact without executing it. A missing, expired, incomplete, failing or mismatched package cannot be admitted. This is local test trust only.
-
-Studio binds to loopback. Use a trusted computer and profile. Each new browser profile starts a separate workspace. To recover access after clearing browser storage, enter your saved key under **Join a workspace**. A reviewer can request another invitation. Workspace files are stored under `.regentic-studio` in your home directory unless the operator sets `REGENTIC_HOME`. Back up this folder securely while stopped. Keep recovery keys separate. There is no remote mode or central key reset.
-
-[Developer and legacy CLI guide](DEVELOPER.md) · [Stories, acceptance and verification](STUDIO-TESTS.md)
+[Development and contributions](DEVELOPER.md) · [Test cases](STUDIO-TESTS.md) · [Release status](docs/release.md) · [Licensing inventory](NOTICE.md). MIT is proposed pending owner confirmation. Redistribution remains on hold.

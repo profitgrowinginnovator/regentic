@@ -1,0 +1,47 @@
+{
+  "version": "0.1.1",
+  "base": "b2c97a7073ce5ff2d052084372c64d637b8c3b27",
+  "build": "uncommitted release rehearsal, aarch64-apple-darwin, Binstall 1.25.3",
+  "binary": "b8a9275377e889f4fe50ffbd466107083850e71a1cb3ff6bd169060423e733ee",
+  "browser": "Chrome 159.0.8154.113",
+  "theme": "default",
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "sha256": {
+    "Cargo.toml": "f8bd688b9ef9c1e4390fb93fd18119a5c6b94f5cbe54c324d474ecb21de84e7e",
+    "Cargo.lock": "aa4499e76315caf88165b0bca94a0ef24b2e069386d783c9a307f47affa1a17d",
+    "fixtures/seven.json": "7ecfafe018c687a16f2d7bc3581c6ff455d563ccde8301916260a1c5c306da53",
+    "fixtures/policy.json": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
+    "fixtures/policy-v2.json": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811",
+    "forgegentic.verify/signed.mjs": "2116961aea43a56e49d02a2aac001a7d643cefffe8a87ae2fdc7d730dc0513ed",
+    "ui/index.html": "b47ac36ac15456257ed417182e6489b492624d97adeefe2f0134abbeeb0be38b",
+    "ui/studio.css": "6b5aa654781d69154b65fec1a3dca29a34636042f211d3f57713ad841c2f828e",
+    "ui/studio.js": "58c7d04973fafe43266fedd795f3e8ab98061139af26a3c6f1102985a2eaad7e",
+    "src/assessment.rs": "9447ceb05ecf63286df49bd6b53ccffab6553b362c048756e1e06bf07734d2c1",
+    "src/main.rs": "1cd6ab31d7beda5fb6ee198967be4a88ad7acc99e130321475c7da664559a328",
+    "src/regulation.rs": "35d99a28d7cc909d2e13b16301426a619f358e302d416a94413ef0231026e576",
+    "src/repository.rs": "a24c435b81290baf1f990f6669695010c378bd4f1338179387a391054b1f1ae0",
+    "src/signed.rs": "6e1227d7d41769e7de1fd7b79bf7b500081a9ceb8292da0046efc3d1456427e3",
+    "src/studio.rs": "d03891f0e2c7d6bc5b66f14b300b755afd07b2b4fed24e801d3ba892ff6c3dee",
+    "src/bin/admission.rs": "5fcaf842d6428ec490c081963c904370a781e00bba4367393903afd8d63035fa",
+    "docs/screenshots/overview.png": "b154bc1b90e8ec0737c470c2be86c8a76d3844c3b9606c6a110eaf9f6199da1d",
+    "docs/screenshots/library.png": "2b02fecf0bba1baa2d1e9b28bba9ee4991aeab480774d555ae330b6f477afb73",
+    "docs/screenshots/scope.png": "541e8542676b65584ba8e96f6518fca7099e57222918d93798b3394b526c2deb",
+    "docs/screenshots/filtered.png": "8c239d2aa2fabd234af14837f3241dc116fe9df96af7e71205919d07ab10e0af",
+    "docs/screenshots/detail.png": "07eea7a51f1fef5b1ea2d485230a9828e778dc3c3a6b9bf3ac6a0f50aa6e0e7a",
+    "docs/screenshots/review.png": "45b4342359051bdb0aeaabc24c351d169ddde585fd112aa8602d7f6851042895",
+    "docs/screenshots/history.png": "d47609aa4f8c27d162787581d6e88eb912dcb0a7c2e15056c0278f02f9344b0a",
+    "docs/screenshots/reports.png": "be4416131794a7c4b054a90ab4e462a818b70408d1cb8784d6a50b14a836fd6e",
+    "docs/screenshots/approval.png": "8141d6bdbc40e1f67b57229a9e15b42975d323e70310428a90bced9aae38bf91",
+    "docs/screenshots/preview.png": "17697ad471d78345a378ec017653ca88bf4e38b1350382b2ac394f85310670de",
+    "docs/screenshots/trust.png": "c3087d8974f79cced74cc698935beabbd2bec52582f4843b480f905740af05ab",
+    "docs/screenshots/mobile-findings.png": "72e222341bca7043548ef18ff4bc2d2dbe97611964d18b7d1d0a9b7109fdb270",
+    "docs/screenshots/mobile-menu.png": "720486e7e28318d3706b0d8af13abe294a1e5d71219129557f2c137298b96caf"
+  }
+}

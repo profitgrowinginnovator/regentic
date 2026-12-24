@@ -17,13 +17,18 @@ pub fn command() -> Option<Result<()>> {
                 env!("CARGO_PKG_VERSION")
             );
             Some(if cmd == "doctor" {
-                TcpListener::bind(ADDRESS).map(drop).map_err(Into::into)
+                listen().map(drop)
             } else {
                 Ok(())
             })
         }
         _ => None,
     }
+}
+fn listen() -> Result<TcpListener> {
+    TcpListener::bind(ADDRESS).map_err(|err| {
+        format!("Cannot listen on {ADDRESS} ({err}). Check for a running Studio and stop it with Ctrl+C before restarting.").into()
+    })
 }
 fn serve() -> Result<()> {
     let root = env::var_os("REGENTIC_HOME")
@@ -40,8 +45,9 @@ fn serve() -> Result<()> {
         private_dir(&root)?;
     }
     let path = root.join("workspace.json");
-    let listener = TcpListener::bind(ADDRESS)?;
-    println!("Open http://{ADDRESS}/ • Ctrl+C to stop");
+    let listener = listen()?;
+    let address = listener.local_addr()?;
+    println!("Open http://{address}/ • Ctrl+C to stop");
     for mut stream in listener.incoming().flatten() {
         stream.set_read_timeout(Some(Duration::from_secs(4)))?;
         stream.set_write_timeout(Some(Duration::from_secs(5)))?;
@@ -89,7 +95,13 @@ fn request(s: &mut TcpStream, path: &Path) -> Result<()> {
     let (mime, data) = match headers.lines().next().unwrap_or("") {
         "GET / HTTP/1.1" => ("text/html", include_str!("../ui/index.html")),
         "GET /studio.css HTTP/1.1" => ("text/css", include_str!("../ui/studio.css")),
-        "GET /studio.js HTTP/1.1" => ("text/javascript", include_str!("../ui/studio.js")),
+        "GET /studio.js HTTP/1.1" => {
+            static SCRIPT: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+                include_str!("../ui/studio.js")
+                    .replace("__REGENTIC_VERSION__", env!("CARGO_PKG_VERSION"))
+            });
+            ("text/javascript", SCRIPT.as_str())
+        }
         "POST /api HTTP/1.1"
             if header("origin") == format!("http://{ADDRESS}")
                 && header("content-type") == "application/json" =>

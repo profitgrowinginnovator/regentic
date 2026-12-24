@@ -1,8 +1,24 @@
 [package]
 name="regentic"
-version="0.1.0"
+version="0.1.1"
 edition="2024"
 default-run="regentic"
+
+description = "Local policy review, scoped evidence assessment and reporting with an embedded web studio"
+repository = "https://github.com/profitgrowinginnovator/regentic"
+readme = "README.md"
+keywords = ["policy", "evidence", "audit", "compliance"]
+categories = ["command-line-utilities"]
+include = ["src/**", "Cargo.lock", "ui/**", "fixtures/**", "README.md", "NOTICE.md", "docs/**", "DEVELOPER.md", "STUDIO-TESTS.md"]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }{ archive-suffix }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+disabled-strategies = ["quick-install", "compile"]
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
 
 [dependencies]
 serde={version="1",features=["derive"]}
