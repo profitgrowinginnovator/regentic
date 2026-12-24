@@ -7938,7 +7938,12 @@
             "kind": "requirements",
             "digest": "5cf38171b3d0422ade9b81dc746f2efc267d361df2436b1ad34bceede9982bb1"
           },
-          "digest": "5cf38171b3d0422ade9b81dc746f2efc267d361df2436b1ad34bceede9982bb1"
+          "digest": "5cf38171b3d0422ade9b81dc746f2efc267d361df2436b1ad34bceede9982bb1",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-24T17:07:11.230Z",
+            "mode": "bug-fix"
+          }
         }
       }
     ]
