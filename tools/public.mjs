@@ -21,7 +21,14 @@ const index = 'https://index.crates.io/re/ge/regentic'
 const archive = t => 'regentic-' + tag + '-' + t + (t.includes('windows') ? '.zip' : '.tar.gz')
 
 async function download(url, expected = 200) {
-  const response = await fetch(url, {signal: AbortSignal.timeout(90000)})
+  // GitHub can briefly cache the 404 from the preflight request after creation.
+  let response
+  for (let attempt = 0; ; attempt++) {
+    response = await fetch(url, {signal: AbortSignal.timeout(90000), cache: 'no-store'})
+    if (mode !== 'verify' || response.status !== 404 || attempt === 7) break
+    await response.body?.cancel()
+    await delay(Math.min(1000 * 2 ** attempt, 15000))
+  }
   assert.equal(response.status, expected, url + ' returned ' + response.status)
   return Buffer.from(await response.arrayBuffer())
 }

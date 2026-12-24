@@ -6,6 +6,10 @@ on:
         description: Exact reviewed commit on protected main
         type: string
         required: true
+      resume_run:
+        description: Failed release run with an existing public release and unpublished crate
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -18,7 +22,7 @@ env:
 
 jobs:
   build:
-    if: inputs.expected_sha == github.sha && github.repository == 'profitgrowinginnovator/regentic' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.ref_protected
+    if: inputs.resume_run == '' && inputs.expected_sha == github.sha && github.repository == 'profitgrowinginnovator/regentic' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.ref_protected
     strategy:
       fail-fast: false
       matrix: &native
@@ -51,16 +55,46 @@ jobs:
 
   inspect:
     needs: build
+    if: >-
+      !cancelled() && inputs.expected_sha == github.sha && github.repository == 'profitgrowinginnovator/regentic' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.ref_protected &&
+      (needs.build.result == 'success' || (inputs.resume_run != '' && needs.build.result == 'skipped'))
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      revision: ${{ steps.source.outputs.revision }}
     runs-on: ubuntu-24.04
     steps:
-      - *checkout
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
       - *node
-      - uses: actions/download-artifact@v6
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.resume_run }}
+        run: |
+          revision="$GITHUB_SHA"
+          if [[ -n "$RUN" ]]; then
+            [[ "$RUN" =~ ^[0-9]+$ ]]
+            api="repos/$GITHUB_REPOSITORY/actions/runs/$RUN"
+            revision=$(gh api "$api" | jq -er 'select(.path == ".github/workflows/release.yml" and .head_branch == "main" and .event == "workflow_dispatch" and .conclusion == "failure") | .head_sha')
+            git merge-base --is-ancestor "$revision" HEAD
+            git diff --exit-code "$revision" HEAD -- . ':!tests/release.rs' ':!.github/workflows/release.yml' ':!tools/public.mjs'
+            gh api "$api/approvals" | jq -e 'any(.[]; .state == "approved" and any(.environments[]; .name == "release"))'
+            gh run download "$RUN" -n candidate -D "$DIST"
+            GITHUB_SHA="$revision" node tools/public.mjs verify
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - if: inputs.resume_run == ''
+        uses: actions/download-artifact@v6
         with:
           pattern: native-*
           merge-multiple: true
           path: ${{ env.DIST }}
-      - run: |
+      - if: inputs.resume_run == ''
+        run: |
           node tools/public.mjs sums > "$DIST/SHA256SUMS"
           node tools/stage.mjs inspect "$DIST" "$DIST/SHA256SUMS" > "$DIST/manifest.json"
           {
@@ -87,13 +121,19 @@ jobs:
 
   promote:
     needs: inspect
+    if: "!cancelled() && needs.inspect.result == 'success'"
+    outputs:
+      revision: ${{ needs.inspect.outputs.revision }}
     environment: release
     runs-on: ubuntu-24.04
     permissions:
       contents: write
       id-token: write
     steps:
-      - *checkout
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          ref: ${{ needs.inspect.outputs.revision }}
       - *node
       - uses: actions/download-artifact@v6
         with:
@@ -110,16 +150,22 @@ jobs:
           test -f "$package"
           printf '%s  %s\n' "$expected" "$package" | sha256sum -c -
           (cd "$DIST" && sha256sum -c SHA256SUMS)
-          node tools/public.mjs preflight
+          if gh release view "$(jq -r .tag "$DIST/manifest.json")" >/dev/null; then
+            echo "EXISTING=true" >> "$GITHUB_ENV"
+          else
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            node tools/public.mjs preflight
+          fi
       - uses: rust-lang/crates-io-auth-action@v1
         id: auth
       - name: Create tag and publish approved assets
+        if: env.EXISTING != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$DIST"
           gh release create "$(jq -r .tag manifest.json)" --target "$GITHUB_SHA" --notes-file notes.md *.zip *.tar.gz SHA256SUMS manifest.json notes.md
-      - run: node tools/public.mjs verify
+      - run: GITHUB_SHA="$(git rev-parse HEAD)" node tools/public.mjs verify
       - env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
@@ -128,18 +174,22 @@ jobs:
   install:
     name: Install ${{ matrix.target }}
     needs: promote
+    if: "!cancelled() && needs.promote.result == 'success'"
     strategy:
       fail-fast: false
       matrix: *native
     runs-on: ${{ matrix.runner }}
     steps:
-      - *checkout
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          ref: ${{ needs.promote.outputs.revision }}
       - *node
       - *native_tools
       - uses: actions/download-artifact@v6
         with:
           name: candidate
           path: ${{ env.DIST }}
-      - run: node tools/public.mjs install ${{ matrix.target }}
+      - run: GITHUB_SHA="$(git rev-parse HEAD)" node tools/public.mjs install ${{ matrix.target }}
         id: installed
       - run: node forgegentic.verify/launch.mjs "${{ steps.installed.outputs.binary }}"

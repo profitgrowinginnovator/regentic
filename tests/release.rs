@@ -69,3 +69,28 @@ fn binary_release_pipeline() {
     assert!(steps("install").contains("tools/public.mjs install"));
     assert!(steps("install").contains("forgegentic.verify/launch.mjs"));
 }
+
+#[test]
+fn resume_requires_the_approved_candidate() {
+    let source = std::fs::read_to_string(".github/workflows/release.yml").unwrap();
+    let workflow: serde_yaml::Value = serde_yaml::from_str(&source).unwrap();
+    let jobs = &workflow["jobs"];
+    assert!(
+        jobs["build"]["if"]
+            .as_str()
+            .unwrap()
+            .contains("inputs.resume_run == ''")
+    );
+    for guard in [
+        "git merge-base --is-ancestor",
+        "git diff --exit-code",
+        ".state == \"approved\"",
+        "gh run download",
+        "GITHUB_SHA=\"$revision\" node tools/public.mjs verify",
+        "ref: ${{ needs.inspect.outputs.revision }}",
+        "if: env.EXISTING != 'true'",
+        "ref: ${{ needs.promote.outputs.revision }}",
+    ] {
+        assert!(source.contains(guard), "missing {guard}");
+    }
+}
