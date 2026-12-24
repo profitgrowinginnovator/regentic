@@ -7852,7 +7852,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "fix binstall",
         "description": "cargo binstall regentic is now working:\ncargo binstall regentic\ncargo-binstall:  INFO resolve: Resolving package: 'regentic'\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target aarch64-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target universal-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target universal2-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target x86_64-apple-darwin.\ncargo-binstall:  WARN The package regentic v0.1.0 will be installed from source (with cargo)\nDo you wish to continue? [yes]/no\n\nAcceptance criteria\ncargo binstall regentic installs from binary on windows arm & intel, macos arm & intel and ubuntu arm & intel",
-        "createdAt": "2026-12-24T16:23:59.867Z"
+        "createdAt": "2026-12-24T16:23:59.867Z",
+        "discovery": {
+          "status": "running",
+          "runId": "be45d314-8f44-407b-9901-c1ce34b0439e",
+          "deadline": 1798130222977
+        }
       }
     ]
   }
