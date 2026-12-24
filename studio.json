@@ -8484,7 +8484,61 @@
             },
             "digest": "083dc75e988561ffbcb2e828e01c9878dbd7cd4d34e16a8b797409a845f6ab72"
           }
-        ]
+        ],
+        "prototype": {
+          "id": "cc32c73c-63c6-492b-8ef9-221e1edb77e2",
+          "revision": 2,
+          "source": "bug-fix",
+          "title": "beinstall still not working",
+          "brief": "# REG-08B — Implement missing GitHub binary release and publication workflows\n\n**Priority: P0 — Release blocker**\n\n**Repository:** https://github.com/profitgrowinginnovator/regentic\n\n## Problem\n\nThe previous two release-related changes have not implemented actual release automation.\n\nThe existing `.github/workflows/forgegentic-release.yml` only produces a verified source artifact. It does not create a public GitHub Release containing precompiled binaries or publish the corresponding crate to crates.io.\n\nLocal staging scripts, updated Cargo.toml metadata, documentation and successful Forgegentic verification are insufficient to resolve this defect.\n\n## Required implementation\n\nCreate a dedicated production release workflow, preferably `.github/workflows/release.yml`, while preserving existing Forgegentic verification workflows.\n\n### 1. Binary build matrix\n\nBuild and package both the regentic and admission executables for all six targets:\n\n- aarch64-apple-darwin\n- x86_64-apple-darwin\n- aarch64-pc-windows-msvc\n- x86_64-pc-windows-msvc\n- aarch64-unknown-linux-gnu\n- x86_64-unknown-linux-gnu\n\nUse native GitHub runners or verified compatible build environments. Reuse the existing staging and reconciliation scripts where appropriate.\n\n### 2. Release assets\n\nGenerate six archives using the naming convention already defined in Cargo.toml.\n\nUse tar.gz for macOS and Linux and ZIP for Windows.\n\nPlace both executables at the archive root, with .exe extensions on Windows.\n\nGenerate SHA256SUMS and a release manifest identifying the exact commit, version, target and artifact digests.\n\n### 3. GitHub Release publication\n\nImplement a protected release-promotion job with the necessary GitHub permissions.\n\nAfter independent verification and explicit operator approval:\n\n- Create the matching semantic version tag.\n- Create the actual GitHub Release.\n- Upload all six binary archives.\n- Upload checksums and release notes.\n- Verify the public download URLs match Cargo Binstall metadata.\n\nUploading GitHub Actions artifacts alone is not sufficient.\n\n### 4. Crates.io publication\n\nPublish the matching crate using the existing authorised crates.io publishing configuration.\n\nPrefer Trusted Publishing with GitHub OIDC. Identify any configuration the operator must complete.\n\nEnsure all official GitHub binary assets are publicly accessible before publishing the matching crate version.\n\n### 5. Public installation verification\n\nAfter publication, independently run:\n\n```bash\ncargo binstall regentic\nregentic serve\n```\n\nVerify that Cargo Binstall downloads the official native binary rather than compiling source or using a third-party substitute.\n\nTest all six target architectures, both executable hashes, Regentic Studio startup and the bundled demonstration.\n\n## Mandatory acceptance criteria\n\n- At least one dedicated GitHub binary release workflow has been committed.\n- The actual workflow has executed successfully.\n- Six native binary archives are available in the public GitHub Release.\n- The corresponding version is published to crates.io.\n- Cargo Binstall automatically discovers and installs the correct official binary.\n- Existing Regentic functionality and regression tests remain intact.\n- The independent verifier records actual workflow, release, crate and installation evidence.\n- No unsupported or unverified target is represented as successfully tested.\n\n## Explicit rejection conditions\n\nReject the implementation if it only changes Cargo.toml, documentation, local scripts or test fixtures without implementing and executing the release workflow.\n\nReject completion if the binaries exist only as temporary GitHub Actions artifacts.\n\nReject completion if the release is still a draft, or Cargo Binstall falls back to source compilation.\n\nIf operator approval, registry permissions or runner availability prevents publication, report the exact blocker and keep the idea open until resolved.\n\nDo not create another interactive prototype. This is a release engineering defect.",
+          "steps": [
+            "Reproduce the reported failure.",
+            "Identify the cause and make the smallest correction."
+          ],
+          "acceptance": [
+            "Add a regression test that fails before the correction and passes afterwards.",
+            "Run the existing project checks."
+          ],
+          "additionalInstructions": "This is the third attempt to implement functioning binary distribution.\n\nThe first implementation task must create or modify the actual GitHub Actions workflow under .github/workflows/. A candidate containing no production release workflow changes must fail acceptance.\n\nDo not mistake local verification, source archives, CI artifacts or documentation for a completed public release.\n\nThe independent verifier must inspect the actual workflow execution and publicly downloadable release assets.\n\nIf Forgegentic cannot modify, execute or monitor GitHub Actions workflows, explicitly identify this as a missing Forgegentic capability. Do not work around it by reducing Regentic's acceptance requirements.\n\nRemove the simulated installation prototype and its mobile keyboard acceptance criterion from this bug fix. They are unrelated to release automation. Retain existing Studio usability regression tests.\n\nProceed directly to implementation. Request operator intervention only for genuine permission, licensing, infrastructure or approval blockers.",
+          "changes": "this should be a bug fix to make binstall work",
+          "priorRounds": [
+            {
+              "runId": "1e1c220a-afef-46bd-8c56-a70bf58d8d47",
+              "clarifications": [
+                {
+                  "question": "Is 0.1.1 still available and approved after checking GitHub tags, releases and the crates.io index, or must the owner reserve a new version?",
+                  "answer": "Prefer version 0.1.1 if it remains available on crates.io and has not already been used for a different public GitHub release.\n\nIf it is unavailable, select the next unused patch version. Verify live registry and GitHub availability before promotion.\n\nI approve this version-selection approach. Do not initiate another discovery round solely to select a version."
+                },
+                {
+                  "question": "Who will supply the outstanding review decisions and licensing clearance described in docs/release.md, independently verify the candidate and authorize promotion?",
+                  "answer": "Locate existing independent review decisions in Forgegentic's mission history. Assign a separate verifier agent to validate the release candidate and outstanding acceptance checks.\n\nUse the existing owner-approved licence if documented. If licensing clearance remains outstanding, present the precise decision required without blocking unrelated release preparation.\n\nI will provide final product acceptance and authorise promotion of the independently verified release candidate.\n\nComplete all possible preparation before asking me for these decisions."
+                },
+                {
+                  "question": "Which protected environment and workflow are registered with crates.io, and which native hosts are available for all six installs, especially Windows ARM64?",
+                  "answer": "Use .github/workflows/release.yml and the protected GitHub environment named release for crates.io Trusted Publishing.\n\nVerify whether the existing publisher registration matches these values. If configuration is missing, provide the exact operator setup instructions.\n\nUse the following candidate GitHub-hosted runners, subject to availability and architecture verification:\n- macos-15: Apple Silicon\n- macos-15-intel: Intel Mac\n- windows-11-arm: Windows ARM64\n- windows-2025: Windows x64 build and runtime verification, supplemented by Windows desktop compatibility testing\n- ubuntu-22.04-arm: Linux ARM64\n- ubuntu-22.04: Linux x64\n\nReuse verified binaries and retry failed jobs independently. Do not silently defer any target."
+                }
+              ]
+            }
+          ],
+          "clarifications": [],
+          "createdAt": "2026-12-24T18:26:55.716Z",
+          "artifact": {
+            "ideaId": "1a008532-cc50-453c-a3c0-f7ea9b2fdc2b",
+            "revision": 2,
+            "specSha256": "a356fd1cd6c31f4870f719ba127f92642c40a29bee729a784eb754aec8e787bc",
+            "kind": "requirements",
+            "digest": "79d56c12c62633daa026812235dfb99f1e75b3c465fc7c6f861e92fb861fc693"
+          },
+          "digest": "79d56c12c62633daa026812235dfb99f1e75b3c465fc7c6f861e92fb861fc693",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-24T18:26:55.716Z",
+            "mode": "bug-fix",
+            "workflows": [
+              ".github/workflows/release.yml"
+            ]
+          }
+        }
       }
     ]
   }
