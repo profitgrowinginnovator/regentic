@@ -7322,7 +7322,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "REG-08 Releases and docs",
         "description": "See attached zip",
-        "createdAt": "2026-12-24T11:13:20.095Z"
+        "createdAt": "2026-12-24T11:13:20.095Z",
+        "discovery": {
+          "status": "running",
+          "runId": "60adc115-009b-466f-8a2b-96afc0eb1903",
+          "deadline": 1798111610544
+        }
       }
     ]
   }
