@@ -4933,9 +4933,10 @@
           }
         ],
         "discovery": {
-          "status": "running",
+          "status": "failed",
           "runId": "93202d8a-4aeb-491b-a71b-825c86677e10",
-          "deadline": 1798098448013
+          "deadline": 1798098448013,
+          "error": "Expected requirements, assumptions, questions, acceptance and optional screens."
         }
       }
     ]
