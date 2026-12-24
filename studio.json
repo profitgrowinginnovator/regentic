@@ -7170,7 +7170,11 @@
             "digest": "00a7d3ebee84d148dfd232b0c84269c018f752e615e557fe0a4aa1c0967008a7",
             "designSha256": "e459de333ec1f2577169644aa53de7ffb9aa12b441233d9374560deba36c5fdb"
           },
-          "digest": "00a7d3ebee84d148dfd232b0c84269c018f752e615e557fe0a4aa1c0967008a7"
+          "digest": "00a7d3ebee84d148dfd232b0c84269c018f752e615e557fe0a4aa1c0967008a7",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-24T09:11:49.000Z"
+          }
         }
       }
     ]
