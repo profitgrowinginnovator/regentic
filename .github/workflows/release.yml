@@ -105,7 +105,10 @@ jobs:
           cargo metadata --locked --no-deps --format-version 1 | jq -e '.packages[0] | .license or .license_file'
           test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$GITHUB_SHA"
           cargo publish --locked --dry-run
-          sha256sum -c "$DIST/crate.sha256"
+          expected=$(cut -d' ' -f1 "$DIST/crate.sha256")
+          package=$(find target/package -type f -name 'regentic-*.crate')
+          test -f "$package"
+          printf '%s  %s\n' "$expected" "$package" | sha256sum -c -
           (cd "$DIST" && sha256sum -c SHA256SUMS)
           node tools/public.mjs preflight
       - uses: rust-lang/crates-io-auth-action@v1

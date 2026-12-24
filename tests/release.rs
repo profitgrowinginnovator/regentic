@@ -61,6 +61,8 @@ fn binary_release_pipeline() {
         assert_eq!(jobs["promote"]["permissions"][permission], "write");
     }
     let promotion = steps("promote");
+    assert!(promotion.contains("find target/package -type f"));
+    assert!(promotion.contains("sha256sum -c -"));
     let create = promotion.find("gh release create").unwrap();
     let check = promotion.find("tools/public.mjs verify").unwrap();
     assert!(create < check && check < promotion.find("cargo publish --locked\n").unwrap());
