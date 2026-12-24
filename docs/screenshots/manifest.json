@@ -14,7 +14,7 @@
     844
   ],
   "sha256": {
-    "Cargo.toml": "f8bd688b9ef9c1e4390fb93fd18119a5c6b94f5cbe54c324d474ecb21de84e7e",
+    "Cargo.toml": "1537a513bd772c24d101b6a422d78ad632e78505c9d63611ee613e4c00504596",
     "Cargo.lock": "aa4499e76315caf88165b0bca94a0ef24b2e069386d783c9a307f47affa1a17d",
     "fixtures/seven.json": "7ecfafe018c687a16f2d7bc3581c6ff455d563ccde8301916260a1c5c306da53",
     "fixtures/policy.json": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",

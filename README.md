@@ -23,7 +23,7 @@ Check that the installer offers the approved version from profitgrowinginnovator
 |---|---|---|
 | macOS Apple Silicon and Intel | tar.gz | Both unverified |
 | Ubuntu x64 and ARM64 GNU | tar.gz | Both unverified |
-| Windows x64 MSVC | ZIP | Unverified |
+| Windows x64 and ARM64 MSVC | ZIP | Both unverified |
 
 Open [local Studio](http://127.0.0.1:4173/) at the printed address. Keep the terminal open. Ctrl+C stops Studio.
 
