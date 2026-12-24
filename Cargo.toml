@@ -14,3 +14,4 @@ jsonwebtoken="9.3.1"
 serde_yaml="0.9"
 toml="0.8"
 quick-xml={version="0.41",features=["serialize"]}
+getrandom="0.2.17"

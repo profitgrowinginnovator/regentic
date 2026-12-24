@@ -30,7 +30,7 @@ fn number(s: &str) -> Option<u64> {
         .then(|| s.parse().ok())
         .flatten()
 }
-fn instant(v: &V) -> Option<u64> {
+pub(super) fn instant(v: &V) -> Option<u64> {
     let s = v.as_str()?;
     if !s.is_ascii()
         || s.len() != 20
@@ -76,7 +76,8 @@ fn prior(_: &V, r: &V, now: u64) -> Option<bool> {
     }
     Some(approval < release)
 }
-const CHECKS: &[(&str, Check)] = &[("retention-days", retention), ("prior-human", prior)];
+pub(super) const CHECKS: &[(&str, Check)] =
+    &[("retention-days", retention), ("prior-human", prior)];
 
 fn approved(db: &mut V, id: &str, rev: &str, key: &str) -> Result<(V, V)> {
     let s = controls(db, id, rev)?;
@@ -251,7 +252,7 @@ pub fn assess(db: &mut V, pin: &str, file: &str) -> V {
     json!({"schema":"regentic.assessment.v1","pin":pin,"limitations":"Reviewed local snapshot only. No independent identity verification or live checks.","results":results})
 }
 
-fn evaluate_case(b: &V, r: &V, now: u64, check: Option<&(&str, Check)>) -> V {
+pub(super) fn evaluate_case(b: &V, r: &V, now: u64, check: Option<&(&str, Check)>) -> V {
     let (verdict, basis) = if b["method"] == "exclude" {
         ("NOT_APPLICABLE", "reviewed exclusion")
     } else if r

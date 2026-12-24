@@ -1,6 +1,8 @@
 mod assessment;
 mod regulation;
 mod repository;
+mod signed;
+mod studio;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value as V, json};
 use sha2::{Digest, Sha256};
@@ -9,7 +11,6 @@ use std::{
     env,
     fs::{self, DirBuilder, File},
     io::{Read, Write},
-    os::unix::fs::DirBuilderExt,
     path::Path,
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -61,9 +62,18 @@ fn parse(raw: &str) -> Result<Policy> {
     }
     Ok(p)
 }
+fn private_dir(root: &Path) -> std::io::Result<()> {
+    let mut dir = DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        dir.mode(0o700);
+    }
+    dir.create(root)
+}
 fn token() -> Result<String> {
     let mut bytes = [0; 32];
-    File::open("/dev/urandom")?.read_exact(&mut bytes)?;
+    getrandom::getrandom(&mut bytes).map_err(|_| "System randomness unavailable")?;
     Ok(hash(&bytes))
 }
 fn authenticate(key: &V) -> Result<()> {
@@ -122,7 +132,7 @@ fn run() -> Result<()> {
     let root = Path::new(dir);
     let init = *cmd == "init";
     if init {
-        DirBuilder::new().mode(0o700).create(root)?
+        private_dir(root)?
     }
     let lock = File::open(root)?;
     lock.lock()?;
@@ -267,6 +277,13 @@ fn run() -> Result<()> {
     Ok(())
 }
 fn main() {
+    if let Some(result) = studio::command() {
+        if let Err(e) = result {
+            eprintln!("{e}");
+            std::process::exit(1)
+        }
+        return;
+    }
     if let Err(e) = run() {
         eprintln!("{e}");
         std::process::exit(1)

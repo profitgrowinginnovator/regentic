@@ -67,3 +67,8 @@ run repo timeline | jq -e '[.[]|select(.action=="import")]|length==50'
 elapsed=$(($(date +%s)-repo_start))
 echo "50 repository imports with history in $elapsed seconds (limit 30)"
 test "$elapsed" -le 30
+start=$(date +%s)
+cargo test --frozen --bin regentic studio_oracle
+elapsed=$(($(date +%s)-start))
+echo "Both Studio revisions with all seven verdicts in $elapsed seconds (limit 30)"
+test "$elapsed" -le 30

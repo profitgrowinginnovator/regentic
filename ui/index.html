@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Regentic Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script defer src="/studio.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="side" id="side">
+        <div class="brand">
+          <span class="mark">R</span><span>Regentic<small>Studio</small></span>
+        </div>
+        <div class="workspace">
+          <b>My workspace</b><small>Local · Private</small>
+        </div>
+        <nav aria-label="Workspace" id="nav"></nav>
+        <div class="sidefooter">
+          <span class="dot"></span>Local workspace<br />Read-only assessments
+        </div>
+      </aside>
+      <main class="main">
+        <header class="top" hidden>
+          <div class="row">
+            <button
+              class="mobilemenu"
+              aria-label="Open navigation"
+              aria-controls="side"
+              aria-expanded="false"
+              id="menu"
+            >
+              ☰
+            </button>
+            <div class="crumb" id="crumb"></div>
+          </div>
+          <div class="account">
+            <button class="small" id="account">Access</button
+            ><span class="avatar">AM</span>
+          </div>
+        </header>
+        <div class="wrap">
+          <div id="feedback" role="alert" tabindex="-1"></div>
+          <div id="view" aria-live="polite">Opening your workspace…</div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
