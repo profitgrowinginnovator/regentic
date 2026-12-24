@@ -8,7 +8,16 @@ fn binary_release_pipeline() {
     let matrix = &jobs["build"]["strategy"]["matrix"]["include"];
     assert_eq!(matrix.as_sequence().unwrap().len(), 6);
     assert_eq!(jobs["install"]["strategy"]["matrix"]["include"], *matrix);
-    assert_eq!(jobs["install"]["needs"], "promote");
+    assert_eq!(jobs["install"]["needs"][0], "inspect");
+    assert_eq!(jobs["install"]["needs"][1], "promote");
+    let install = jobs["install"]["steps"]
+        .as_sequence()
+        .unwrap()
+        .iter()
+        .find(|s| s["id"] == "installed")
+        .unwrap();
+    assert_eq!(install["shell"], "bash");
+    assert_eq!(install["env"]["GITHUB_TOKEN"], "${{ github.token }}");
     for os in ["apple-darwin", "unknown-linux-gnu", "pc-windows-msvc"] {
         for arch in ["aarch64", "x86_64"] {
             let target = format!("{arch}-{os}");
@@ -89,7 +98,8 @@ fn resume_requires_the_approved_candidate() {
         "GITHUB_SHA=\"$revision\" node tools/public.mjs verify",
         "ref: ${{ needs.inspect.outputs.revision }}",
         "if: env.EXISTING != 'true'",
-        "ref: ${{ needs.promote.outputs.revision }}",
+        "needs.inspect.outputs.published == 'true'",
+        "needs.inspect.outputs.published != 'true'",
     ] {
         assert!(source.contains(guard), "missing {guard}");
     }

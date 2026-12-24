@@ -39,6 +39,13 @@ async function registryEntry() {
 
 if (mode === 'sums') {
   for (const t of targets) console.log(sha(read(archive(t))) + '  ' + archive(t))
+} else if (mode === 'registry') {
+  const entry = await registryEntry()
+  if (entry) {
+    assert.equal(entry.cksum, read('crate.sha256').toString().split(' ')[0])
+    assert.equal(entry.yanked, false)
+    appendFileSync(process.env.GITHUB_OUTPUT, 'published=true\n')
+  }
 } else {
   const manifest = JSON.parse(read('manifest.json'))
   const commit = process.env.GITHUB_SHA

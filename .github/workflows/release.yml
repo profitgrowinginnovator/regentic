@@ -7,7 +7,7 @@ on:
         type: string
         required: true
       resume_run:
-        description: Failed release run with an existing public release and unpublished crate
+        description: Failed release run with an existing public release to resume publication or check installations
         type: string
         required: false
 
@@ -63,6 +63,7 @@ jobs:
       actions: read
     outputs:
       revision: ${{ steps.source.outputs.revision }}
+      published: ${{ steps.source.outputs.published }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -85,6 +86,7 @@ jobs:
             gh api "$api/approvals" | jq -e 'any(.[]; .state == "approved" and any(.environments[]; .name == "release"))'
             gh run download "$RUN" -n candidate -D "$DIST"
             GITHUB_SHA="$revision" node tools/public.mjs verify
+            node tools/public.mjs registry
           fi
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - if: inputs.resume_run == ''
@@ -121,9 +123,7 @@ jobs:
 
   promote:
     needs: inspect
-    if: "!cancelled() && needs.inspect.result == 'success'"
-    outputs:
-      revision: ${{ needs.inspect.outputs.revision }}
+    if: "!cancelled() && needs.inspect.result == 'success' && needs.inspect.outputs.published != 'true'"
     environment: release
     runs-on: ubuntu-24.04
     permissions:
@@ -173,8 +173,11 @@ jobs:
 
   install:
     name: Install ${{ matrix.target }}
-    needs: promote
-    if: "!cancelled() && needs.promote.result == 'success'"
+    needs: [inspect, promote]
+    if: >-
+      !cancelled() && needs.inspect.result == 'success' &&
+      (needs.promote.result == 'success' ||
+       (needs.promote.result == 'skipped' && needs.inspect.outputs.published == 'true'))
     strategy:
       fail-fast: false
       matrix: *native
@@ -183,13 +186,17 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-          ref: ${{ needs.promote.outputs.revision }}
+          ref: ${{ needs.inspect.outputs.revision }}
       - *node
       - *native_tools
       - uses: actions/download-artifact@v6
         with:
           name: candidate
           path: ${{ env.DIST }}
-      - run: GITHUB_SHA="$(git rev-parse HEAD)" node tools/public.mjs install ${{ matrix.target }}
-        id: installed
+      - id: installed
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BINSTALL_MAXIMUM_RESOLUTION_TIMEOUT: '150'
+        run: GITHUB_SHA="$(git rev-parse HEAD)" node tools/public.mjs install ${{ matrix.target }}
       - run: node forgegentic.verify/launch.mjs "${{ steps.installed.outputs.binary }}"
