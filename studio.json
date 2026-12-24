@@ -7176,6 +7176,153 @@
             "at": "2026-12-24T09:11:49.000Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "56156151-e495-41fa-870e-fbc96c818ed1",
+        "sourceHistory": [
+          {
+            "ideaId": "56156151-e495-41fa-870e-fbc96c818ed1",
+            "name": "REG-08-Regentic-Releases-and-Documentation.zip",
+            "submission": "95772fe5-ae01-4fc1-b287-333131ea15db",
+            "index": 0,
+            "version": 1,
+            "size": 14267,
+            "sha256": "a4254a8919d692e52d150e5379ed8be2dbb7020b4516caa28a54b34aab7db3d0",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 4688,
+                "sha256": "eee1f82c0de32e9abd25b0229733ae041301055ac63e0d2438fe4d03340022c3"
+              },
+              {
+                "name": "BASELINE.md",
+                "slot": "0-1",
+                "size": 2471,
+                "sha256": "6385d2b06ac75d87c6a8e9d54ec1c92e59aca19183f91a7e63f73ed60f864a9c"
+              },
+              {
+                "name": "DOCS-PLAN.md",
+                "slot": "0-2",
+                "size": 5366,
+                "sha256": "a31d402b33abed8ef43be4e8264b8f2a200c4b98a13dc90db816f016cd76b11d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 7039,
+                "sha256": "5f54a1d3853c2908e7a8770f070a0501543cbc53173868e4a0decb7173180d40"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-4",
+                "size": 699,
+                "sha256": "d01d7c4feb9bad9479582cb7ba6f50ad349f69b279c42867b8149bfbf4e46e16"
+              },
+              {
+                "name": "RELEASE-PLAN.md",
+                "slot": "0-5",
+                "size": 4290,
+                "sha256": "7935486005ad00df09b9cf3ca0a605b78d62f37008fe2cf1b0c0bd6bb7362e45"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-6",
+                "size": 1816,
+                "sha256": "4f37af2323095d2e2842362cedf52b8626a1384665ad3e33a238732e95b09e5f"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-7",
+                "size": 414,
+                "sha256": "291daa6c18c0a231cb5092b6597876e727478b967c4ab7a7f833f680dbfb5372"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-8",
+                "size": 1265,
+                "sha256": "304dda3f125ff6eec1870a0986bb3346b649a03d8d14ec6773903f9b44f02d92"
+              }
+            ],
+            "approvedAt": "2026-12-24T11:13:19.405Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "56156151-e495-41fa-870e-fbc96c818ed1",
+            "name": "REG-08-Regentic-Releases-and-Documentation.zip",
+            "submission": "95772fe5-ae01-4fc1-b287-333131ea15db",
+            "index": 0,
+            "version": 1,
+            "size": 14267,
+            "sha256": "a4254a8919d692e52d150e5379ed8be2dbb7020b4516caa28a54b34aab7db3d0",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 4688,
+                "sha256": "eee1f82c0de32e9abd25b0229733ae041301055ac63e0d2438fe4d03340022c3"
+              },
+              {
+                "name": "BASELINE.md",
+                "slot": "0-1",
+                "size": 2471,
+                "sha256": "6385d2b06ac75d87c6a8e9d54ec1c92e59aca19183f91a7e63f73ed60f864a9c"
+              },
+              {
+                "name": "DOCS-PLAN.md",
+                "slot": "0-2",
+                "size": 5366,
+                "sha256": "a31d402b33abed8ef43be4e8264b8f2a200c4b98a13dc90db816f016cd76b11d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 7039,
+                "sha256": "5f54a1d3853c2908e7a8770f070a0501543cbc53173868e4a0decb7173180d40"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-4",
+                "size": 699,
+                "sha256": "d01d7c4feb9bad9479582cb7ba6f50ad349f69b279c42867b8149bfbf4e46e16"
+              },
+              {
+                "name": "RELEASE-PLAN.md",
+                "slot": "0-5",
+                "size": 4290,
+                "sha256": "7935486005ad00df09b9cf3ca0a605b78d62f37008fe2cf1b0c0bd6bb7362e45"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-6",
+                "size": 1816,
+                "sha256": "4f37af2323095d2e2842362cedf52b8626a1384665ad3e33a238732e95b09e5f"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-7",
+                "size": 414,
+                "sha256": "291daa6c18c0a231cb5092b6597876e727478b967c4ab7a7f833f680dbfb5372"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-8",
+                "size": 1265,
+                "sha256": "304dda3f125ff6eec1870a0986bb3346b649a03d8d14ec6773903f9b44f02d92"
+              }
+            ],
+            "approvedAt": "2026-12-24T11:13:19.405Z"
+          }
+        ],
+        "files": [
+          "REG-08-Regentic-Releases-and-Documentation.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "REG-08 Releases and docs",
+        "description": "See attached zip",
+        "createdAt": "2026-12-24T11:13:20.095Z"
       }
     ]
   }
