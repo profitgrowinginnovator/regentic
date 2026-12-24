@@ -101,5 +101,21 @@
     "head": "3840cc80549aa22e6be7c35d3f68bbe18928809a",
     "checks": [],
     "githubChecks": []
+  },
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/8",
+    "merge": "74f3eb6557dc562450142db3338d3bd42244d847",
+    "verified": "102a2078e6cd56065f73db2fc90d477cbe5b9d54",
+    "head": "102a2078e6cd56065f73db2fc90d477cbe5b9d54",
+    "workflowOnly": false,
+    "checks": [
+      "code",
+      "functional",
+      "security",
+      "performance"
+    ],
+    "githubChecks": [
+      "https://github.com/profitgrowinginnovator/regentic/actions/runs/51615669943"
+    ]
   }
 ]

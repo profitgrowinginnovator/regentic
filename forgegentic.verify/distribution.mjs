@@ -27,7 +27,25 @@ for(const file of ['README.md','docs/tasks.md','docs/views.md','docs/release.md'
 }
 console.log('Official archive template, fallback restrictions, capture hashes, dimensions and guide links passed')
 
-import { targets, reconcile } from '../tools/reconcile.mjs'
+import { targets, reconcile, checkMachine } from '../tools/reconcile.mjs'
+const armWindows="aarch64-pc-windows-msvc"
+assert(targets.includes(armWindows))
+assert.deepEqual(targets,[
+  'aarch64-apple-darwin','x86_64-apple-darwin',
+  'x86_64-unknown-linux-gnu','aarch64-unknown-linux-gnu',
+  'x86_64-pc-windows-msvc',armWindows
+])
+assert(cargo.includes('bin-dir = "{ bin }{ binary-ext }"\npkg-fmt = "tgz"'))
+const pe=Buffer.alloc(70)
+pe.write('MZ')
+pe.writeUInt32LE(64,60)
+pe.write('PE',64)
+pe.writeUInt16LE(0xaa64,68)
+checkMachine(pe,armWindows)
+assert.throws(()=>checkMachine(pe,'x86_64-pc-windows-msvc'))
+for(const target of [armWindows,"x86_64-pc-windows-msvc"]) {
+  assert(cargo.includes(`[package.metadata.binstall.overrides.${target}]\npkg-fmt = "zip"`))
+}
 const rows=targets.map((target,i)=>{
   const win=target.includes('windows')
   const executable=win?'regentic.exe':'regentic'
@@ -35,9 +53,12 @@ const rows=targets.map((target,i)=>{
     archive:'regentic-v1.0.0-'+target+(win?'.zip':'.tar.gz'),sha256:String(i).repeat(64),
     files:{[executable]:'a'.repeat(64)},buildMs:1,totalMs:2}
 })
-const sums=rows.map(r=>r.sha256+'  '+r.archive+'\n').join('')
+const checksums=rows=>rows.map(r=>r.sha256+'  '+r.archive+'\n').join('')
+const sums=checksums(rows)
 const inspect=(candidate,checksums=sums)=>reconcile(candidate,checksums,'fixture','1.0.0')
 inspect(rows)
+const missingArm=rows.filter(r=>r.target!==armWindows)
+assert.throws(()=>inspect(missingArm,checksums(missingArm)))
 assert.throws(()=>inspect(rows.slice(1)))
 assert.throws(()=>inspect(rows,'f'+sums.slice(1)))
 for(const change of [{buildMs:null},{clean:false},{commit:'different'},{version:'1.0.1'},{files:{}}]){

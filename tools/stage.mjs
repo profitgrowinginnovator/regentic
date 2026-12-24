@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { arch, platform, release } from 'node:os'
 
-import { reconcile, targets } from './reconcile.mjs'
+import { reconcile, targets, checkMachine } from './reconcile.mjs'
 const run = (cmd,...args) => execFileSync(cmd,args,{encoding:'utf8'}).trim()
 const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const version = readFileSync('Cargo.toml','utf8').match(/^version\s*=\s*"([\d.]+)"/m)[1]
@@ -35,12 +35,13 @@ function check(target) {
   for(const f of files(target)) {
     const bytes = execFileSync(zip ? 'unzip' : 'tar',zip ? ['-p',path,f] : ['-xOf',path,f],{maxBuffer:128*1024*1024})
     assert.equal(createHash('sha256').update(bytes).digest('hex'),data.files[f])
-    if(!bins(target).includes(f)) assert.equal(sha(f),data.files[f])
+    if(bins(target).includes(f)) checkMachine(bytes,target)
+    else assert.equal(sha(f),data.files[f])
   }
   return data
 }
 if(mode==='inspect') {
-  // Reconcile all five against an independently retained checksum file.
+  // Reconcile all six against an independently retained checksum file.
   assert.equal(run('git','status','--porcelain'),'')
   const rows = targets.map(check)
   reconcile(rows,readFileSync(out,'utf8'),commit,version)
@@ -63,25 +64,34 @@ if(mode==='inspect') {
   run('cargo','build','--release','--frozen','--bins','--target',target,'--target-dir',temp)
   const buildMs = Date.now()-start
   for(const f of files(target)) copyFileSync(bins(target).includes(f)?join(temp,target,'release',f):f,join(temp,f))
+  for(const f of bins(target)) checkMachine(readFileSync(join(temp,f)),target)
   const hashes = Object.fromEntries(files(target).map(f=>[f,sha(join(temp,f))]))
   const executable = bins(target)[0]
   assert(run(join(temp,executable),'--version').startsWith('Regentic '+version+' '))
   run('tar',path.endsWith('.zip')?'-acf':'-czf',path,'-C',temp,...files(target))
   assert.deepEqual(run('tar','-tf',path).split(/\r?\n/).sort(),files(target).sort())
   const prefix = scratch()
+  let available = true
   const server = createServer((req,res)=>{
-    if(req.url!=='/releases/download/'+tag+'/'+name) return res.writeHead(404).end()
+    if(!available || req.url!=='/releases/download/'+tag+'/'+name) return res.writeHead(404).end()
     res.end(readFileSync(path))
   })
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
   try {
     const template = readFileSync('Cargo.toml','utf8').match(/^pkg-url = "(.+)"/m)[1]
-    const child = spawn('cargo',['binstall','regentic','--manifest-path',resolve('Cargo.toml'),
-      '--strategies','crate-meta-data','--no-confirm','--no-track','--no-symlinks',
-      '--install-path',prefix,'--allow-insecure-http','--pkg-url',
-      template.replace('{ repo }','http://127.0.0.1:'+server.address().port)],{stdio:'inherit'})
-    assert.equal((await once(child,'exit'))[0],0)
+    const install = async prefix => {
+      const child = spawn('cargo',['binstall','regentic','--manifest-path',resolve('Cargo.toml'),
+        '--strategies','crate-meta-data','--no-confirm','--no-track','--no-symlinks',
+        '--install-path',prefix,'--allow-insecure-http','--pkg-url',
+        template.replace('{ repo }','http://127.0.0.1:'+server.address().port)],{stdio:'inherit'})
+      return (await once(child,'exit'))[0]
+    }
+    assert.equal(await install(prefix),0)
+    available = false
+    const empty = scratch()
+    assert((await install(empty)) > 0)
+    for(const f of bins(target)) assert(!existsSync(join(empty,f)))
   } finally {server.close()}
   for(const f of bins(target)) assert.equal(sha(join(prefix,f)),hashes[f])
   const data = {commit,clean,version,target,archive:name,executable,sha256:sha(path),files:hashes,
