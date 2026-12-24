@@ -1,0 +1,134 @@
+name: Native binary release
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency: regentic-release
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  DIST: ${{ github.workspace }}/target/dist
+
+jobs:
+  build:
+    if: github.repository == 'profitgrowinginnovator/regentic' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.ref_protected
+    strategy:
+      fail-fast: false
+      matrix: &native
+        include:
+          - { runner: macos-15, target: aarch64-apple-darwin }
+          - { runner: macos-15-intel, target: x86_64-apple-darwin }
+          - { runner: windows-11-arm, target: aarch64-pc-windows-msvc }
+          - { runner: windows-2025, target: x86_64-pc-windows-msvc }
+          - { runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
+          - { runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - &native_tools
+        run: |
+          node -e "require('node:assert')(require('node:child_process').execSync('rustc -vV').toString().includes('host: ${{ matrix.target }}'))"
+          cargo install cargo-binstall --locked --version =1.25.3 --force
+      - run: cargo fetch --locked --target ${{ matrix.target }}
+      - run: node tools/stage.mjs stage "${{ env.DIST }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.target }}
+          path: ${{ env.DIST }}/*
+          if-no-files-found: error
+
+  inspect:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+      - *node
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: native-*
+          merge-multiple: true
+          path: ${{ env.DIST }}
+      - run: |
+          node tools/public.mjs sums > "$DIST/SHA256SUMS"
+          node tools/stage.mjs inspect "$DIST" "$DIST/SHA256SUMS" > "$DIST/manifest.json"
+          {
+            jq -r '"# Regentic " + .tag, "", "Native archives include regentic and admission. Verify SHA256SUMS before installation.", "", (.rows[] | "- " + .target)' "$DIST/manifest.json"
+            echo
+            echo "Stop Studio and back up the workspace before upgrading."
+            echo "[Installation and demo](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/README.md)"
+          } > "$DIST/notes.md"
+          cargo package --locked
+          sha256sum target/package/regentic-*.crate > "$DIST/crate.sha256"
+          cat "$DIST/manifest.json" "$DIST/crate.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: candidate
+          path: |
+            ${{ env.DIST }}/*.zip
+            ${{ env.DIST }}/*.tar.gz
+            ${{ env.DIST }}/SHA256SUMS
+            ${{ env.DIST }}/manifest.json
+            ${{ env.DIST }}/notes.md
+            ${{ env.DIST }}/crate.sha256
+          if-no-files-found: error
+
+  promote:
+    needs: inspect
+    environment: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - *checkout
+      - *node
+      - uses: actions/download-artifact@v6
+        with:
+          name: candidate
+          path: ${{ env.DIST }}
+      - run: |
+          cargo metadata --locked --no-deps --format-version 1 | jq -e '.packages[0] | .license or .license_file'
+          cargo publish --locked --dry-run
+          sha256sum -c "$DIST/crate.sha256"
+          (cd "$DIST" && sha256sum -c SHA256SUMS)
+          node tools/public.mjs preflight
+      - name: Create tag and publish approved assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$DIST"
+          gh release create "$(jq -r .tag manifest.json)" --target "$GITHUB_SHA" --notes-file notes.md *.zip *.tar.gz SHA256SUMS manifest.json notes.md
+      - run: node tools/public.mjs verify
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          cargo publish --locked
+
+  install:
+    needs: promote
+    strategy:
+      fail-fast: false
+      matrix: *native
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - *checkout
+      - *node
+      - *native_tools
+      - uses: actions/download-artifact@v6
+        with:
+          name: candidate
+          path: ${{ env.DIST }}
+      - run: node tools/public.mjs install ${{ matrix.target }}
+        id: installed
+      - run: node forgegentic.verify/launch.mjs "${{ steps.installed.outputs.binary }}"
