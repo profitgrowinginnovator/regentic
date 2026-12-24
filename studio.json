@@ -7854,9 +7854,37 @@
         "description": "cargo binstall regentic is now working:\ncargo binstall regentic\ncargo-binstall:  INFO resolve: Resolving package: 'regentic'\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target aarch64-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target universal-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target universal2-apple-darwin.\ncargo-binstall:  WARN Package does not specify repository, cargo-binstall cannot provide default pkg_url for it.\nPlease ask the upstream to provide it for target x86_64-apple-darwin.\ncargo-binstall:  WARN The package regentic v0.1.0 will be installed from source (with cargo)\nDo you wish to continue? [yes]/no\n\nAcceptance criteria\ncargo binstall regentic installs from binary on windows arm & intel, macos arm & intel and ubuntu arm & intel",
         "createdAt": "2026-12-24T16:23:59.867Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "be45d314-8f44-407b-9901-c1ce34b0439e",
-          "deadline": 1798130222977
+          "deadline": 1798130222977,
+          "result": {
+            "requirements": [
+              "Let a first-time policy reviewer with Cargo and cargo-binstall install Regentic using cargo binstall regentic without selecting a target, compiling source or configuring a download location.",
+              "Provide native ARM64 and x86_64 binaries for Windows MSVC, macOS and Ubuntu GNU. Include aarch64-pc-windows-msvc in staging, release checks and support documentation.",
+              "Ship repository and binstall metadata in the published crate that resolves the matching official v{version} release and regentic-v{version}-{target} archive. Use ZIP for both Windows targets and tar.gz elsewhere, with regentic and admission at the archive root and .exe extensions on Windows.",
+              "Retain the exclusions for compilation and third-party quick installs. Report unavailable binaries without silently installing a substitute.",
+              "Verify all six archives and checksums against one approved revision and version. Make the release assets publicly accessible before publishing the matching crate under the existing approval process.",
+              "Document installation prerequisites, the default command and verified status for each platform. Distinguish staging results from public installation evidence."
+            ],
+            "assumptions": [
+              "The supplied log shows 0.1.0 offering a source build. The explicit binary installation criteria define success despite the description saying the command works.",
+              "ARM and Intel mean ARM64 and x86_64 respectively. Emulated x86_64 on ARM does not count as native support.",
+              "The confirmed REG-08 merge contains candidate 0.1.1 metadata and a five-target staging list. Its workflow uploads verified source. The receipt does not establish public binary availability or reserve a version."
+            ],
+            "questions": [
+              "Which release version should carry the fix after checking registry and tag availability, and who will approve promotion?",
+              "Which minimum Windows, macOS and Ubuntu releases should the native installation tests cover?",
+              "Which native Windows ARM64 host is available to verify the new target?"
+            ],
+            "acceptance": [
+              "Archive inspection finds exactly one matching package for each of the six targets. Both root executables match the expected machine architecture and the archive hashes match the release checksums.",
+              "Removing the Windows ARM64 archive or changing one recorded checksum independently causes release verification to fail.",
+              "On each clean native host, run cargo binstall regentic with default settings and accept the standard confirmation if prompted. It exits successfully with no missing-repository warning, source-build offer, compilation or third-party download.",
+              "On each host, compare both installed executable hashes with the corresponding official archive and run regentic --help and regentic doctor successfully.",
+              "In a second empty installation prefix on each host, pin the released version and use only the crate-meta-data strategy. The installed hashes match the default installation.",
+              "In an isolated rehearsal with the matching archive unavailable, installation exits unsuccessfully, reports the failure and leaves no newly installed executable."
+            ]
+          }
         }
       }
     ]
