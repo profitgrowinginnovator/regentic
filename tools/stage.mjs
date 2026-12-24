@@ -20,7 +20,7 @@ const scratch = () => mkdtempSync(join(tmpdir(),'regentic-'))
 const tag = 'v'+version
 const archive = target => 'regentic-'+tag+'-'+target+(target.includes('windows')?'.zip':'.tar.gz')
 const bins = target => ['regentic','admission'].map(n=>target.includes('windows')?n+'.exe':n)
-const files = target => [...bins(target),'NOTICE.md','README.md']
+const files = target => [...bins(target),'NOTICE.md','README.md','LICENSE','THIRD-PARTY.txt']
 function check(target) {
   assert(targets.includes(target))
   const name = archive(target)

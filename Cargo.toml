@@ -2,6 +2,7 @@
 name="regentic"
 version="0.1.1"
 edition="2024"
+license="MIT"
 default-run="regentic"
 
 description = "Local policy review, scoped evidence assessment and reporting with an embedded web studio"
@@ -9,7 +10,7 @@ repository = "https://github.com/profitgrowinginnovator/regentic"
 readme = "README.md"
 keywords = ["policy", "evidence", "audit", "compliance"]
 categories = ["command-line-utilities"]
-include = ["src/**", "Cargo.lock", "ui/**", "fixtures/**", "README.md", "NOTICE.md", "docs/**", "DEVELOPER.md", "STUDIO-TESTS.md"]
+include = ["src/**", "Cargo.lock", "ui/**", "fixtures/**", "README.md", "NOTICE.md", "LICENSE", "THIRD-PARTY.txt", "docs/**", "DEVELOPER.md", "STUDIO-TESTS.md"]
 
 [package.metadata.binstall]
 pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }{ archive-suffix }"

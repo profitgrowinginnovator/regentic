@@ -1,6 +1,6 @@
 # Distribution review
 
-Project licensing awaits owner confirmation. MIT is proposed. This inventory grants no permission.
+Regentic is distributed under the MIT license in LICENSE. THIRD-PARTY.txt contains the license texts and notices for the locked Rust dependencies.
 Review src, embedded ui (HTML, CSS, JavaScript), bundled synthetic policies and seven-record fixture,
 other fixtures and synthetic documentation captures with the owner before redistribution.
 No external regulatory publication is required. Review each target's linked libraries and Rust runtime.

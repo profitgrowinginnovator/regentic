@@ -1,6 +1,15 @@
 {
-  "trigger": "on_merge",
-  "policy": "observe",
-  "workflow": "forgegentic-release.yml",
-  "artifact": "verified-source"
+  "trigger": "github_workflow",
+  "policy": "ask",
+  "workflow": "release.yml",
+  "dispatchDefault": true,
+  "outcomeJobs": [
+    "Install aarch64-apple-darwin",
+    "Install aarch64-pc-windows-msvc",
+    "Install aarch64-unknown-linux-gnu",
+    "Install x86_64-apple-darwin",
+    "Install x86_64-pc-windows-msvc",
+    "Install x86_64-unknown-linux-gnu"
+  ],
+  "guide": "docs/release.md"
 }

@@ -14,7 +14,7 @@
     844
   ],
   "sha256": {
-    "Cargo.toml": "1537a513bd772c24d101b6a422d78ad632e78505c9d63611ee613e4c00504596",
+    "Cargo.toml": "9bb9f787fdc921ee98fe1bc3e4af222754d2c167949ab3d3c5fa8b27c486e641",
     "Cargo.lock": "aa4499e76315caf88165b0bca94a0ef24b2e069386d783c9a307f47affa1a17d",
     "fixtures/seven.json": "7ecfafe018c687a16f2d7bc3581c6ff455d563ccde8301916260a1c5c306da53",
     "fixtures/policy.json": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
@@ -43,5 +43,6 @@
     "docs/screenshots/trust.png": "c3087d8974f79cced74cc698935beabbd2bec52582f4843b480f905740af05ab",
     "docs/screenshots/mobile-findings.png": "72e222341bca7043548ef18ff4bc2d2dbe97611964d18b7d1d0a9b7109fdb270",
     "docs/screenshots/mobile-menu.png": "720486e7e28318d3706b0d8af13abe294a1e5d71219129557f2c137298b96caf"
-  }
+  },
+  "captureCargoSha256": "1537a513bd772c24d101b6a422d78ad632e78505c9d63611ee613e4c00504596"
 }

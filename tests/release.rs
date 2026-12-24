@@ -21,6 +21,28 @@ fn binary_release_pipeline() {
             );
         }
     }
+    let profile: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(".forgegentic/release.json").unwrap())
+            .unwrap();
+    assert_eq!(profile["workflow"], "release.yml");
+    assert_eq!(profile["dispatchDefault"], true);
+    assert!(
+        jobs["build"]["if"]
+            .as_str()
+            .unwrap()
+            .contains("inputs.expected_sha == github.sha")
+    );
+    assert_eq!(profile["outcomeJobs"].as_array().unwrap().len(), 6);
+    for row in matrix.as_sequence().unwrap() {
+        let name = format!("Install {}", row["target"].as_str().unwrap());
+        assert!(
+            profile["outcomeJobs"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|job| job == &name)
+        );
+    }
     let steps = |job: &str| {
         jobs[job]["steps"]
             .as_sequence()

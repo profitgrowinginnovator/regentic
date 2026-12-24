@@ -8,7 +8,7 @@ Review a policy, check evidence on your computer and export a report explaining 
 
 ## Install and launch
 
-**Candidate 0.1.1 is unpublished.** The registry already lists 0.1.0. Wait for matching [official release assets](https://github.com/profitgrowinginnovator/regentic/releases) and [registry metadata](https://crates.io/crates/regentic) before using these binary instructions. For local evaluation see the [source build](DEVELOPER.md).
+For binary installation, check for matching [official release assets](https://github.com/profitgrowinginnovator/regentic/releases) and [registry metadata](https://crates.io/crates/regentic) before using these binary instructions. For local evaluation see the [source build](DEVELOPER.md).
 
 With Cargo and cargo-binstall on PATH (check with `cargo --version` and `cargo binstall -V`), the intended release commands are
 
@@ -49,4 +49,4 @@ Choose **Create project**, then **Regulations & policies**. Author a requirement
 
 Follow the [review, assessment and recovery guide](docs/tasks.md) or browse the [illustrated walkthrough](docs/views.md). Before updating, stop Studio and back up the workspace. Compare Settings & help with `regentic --version` and the approved release.
 
-[Development and contributions](DEVELOPER.md) · [Test cases](STUDIO-TESTS.md) · [Release status](docs/release.md) · [Licensing inventory](NOTICE.md). MIT is proposed pending owner confirmation. Redistribution remains on hold.
+[Development and contributions](DEVELOPER.md) · [Test cases](STUDIO-TESTS.md) · [Release status](docs/release.md) · [Licensing inventory](NOTICE.md). Regentic is licensed under [MIT](LICENSE). See [third-party notices](THIRD-PARTY.txt).

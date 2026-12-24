@@ -1,0 +1,8 @@
+{
+  "cargo-binstall-aarch64-apple-darwin.zip": "sha256:b027e09e54431e56a75ce63858a798e1bfd9cd5fa62894186d46808d50b31335",
+  "cargo-binstall-aarch64-pc-windows-msvc.zip": "sha256:52723f6d28fc769c3d9de7841f37bddc0f3bade0061641e9f483fb1f4ff17dcf",
+  "cargo-binstall-aarch64-unknown-linux-gnu.tgz": "sha256:6beb20bdaa19033d51e296a3610e812e0b41f43bd6646287e4d510b3256bcda0",
+  "cargo-binstall-x86_64-apple-darwin.zip": "sha256:8f194ca2bf4bfe42fa70763e2f1227e7fd617d814fd12bf81dd2e09e380b0134",
+  "cargo-binstall-x86_64-pc-windows-msvc.zip": "sha256:de20bf4eefbbc4d90888e32938e4e66808c14bfe122458b2dd7d826821529cd9",
+  "cargo-binstall-x86_64-unknown-linux-gnu.tgz": "sha256:a974ce4e525edfb78f953869cbe7c1b57d00ae04358adc1ae47462120d80bb6c"
+}
