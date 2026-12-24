@@ -1,0 +1,58 @@
+{
+  "fixture_scope": "synthetic-only",
+  "evaluation_at": "2026-12-01T12:00:00Z",
+  "retention": [
+    {
+      "case": "timely-25",
+      "created": "2026-11-01",
+      "deleted": "2026-11-26",
+      "evidence_valid_until": "2026-12-05T12:00:00Z"
+    },
+    {
+      "case": "late-31",
+      "created": "2026-10-01",
+      "deleted": "2026-11-01",
+      "evidence_valid_until": "2026-12-05T12:00:00Z"
+    },
+    {
+      "case": "missing-31",
+      "created": "2026-10-31",
+      "deleted": null,
+      "evidence_valid_until": "2026-12-05T12:00:00Z"
+    },
+    {
+      "case": "stale-25",
+      "created": "2026-10-01",
+      "deleted": "2026-10-26",
+      "evidence_valid_until": "2026-11-30T12:00:00Z"
+    }
+  ],
+  "approvals": [
+    {
+      "case": "matching-prior",
+      "release_id": "REL-1",
+      "released_at": "2026-11-26T10:00:00Z",
+      "approval": {
+        "release_id": "REL-1",
+        "reviewer": "synthetic-reviewer",
+        "approved_at": "2026-11-25T10:00:00Z"
+      }
+    },
+    {
+      "case": "missing",
+      "release_id": "REL-2",
+      "released_at": "2026-11-26T10:00:00Z",
+      "approval": null
+    },
+    {
+      "case": "different-release",
+      "release_id": "REL-3",
+      "released_at": "2026-11-26T10:00:00Z",
+      "approval": {
+        "release_id": "REL-X",
+        "reviewer": "synthetic-reviewer",
+        "approved_at": "2026-11-25T10:00:00Z"
+      }
+    }
+  ]
+}
