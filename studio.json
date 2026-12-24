@@ -6442,6 +6442,254 @@
               "digest": "f381ceacf668b88290569f0bec18354b1a6ab9f974a87b11e2b2b22b32368411"
             },
             "digest": "f381ceacf668b88290569f0bec18354b1a6ab9f974a87b11e2b2b22b32368411"
+          },
+          {
+            "id": "47a1ab08-b5f8-425d-afd7-947044f4ebbc",
+            "revision": 2,
+            "source": "93202d8a-4aeb-491b-a71b-825c86677e10",
+            "title": "REG-07 Human friendly regentic studio",
+            "brief": "Look at the zip file. I want to see a prototype before you start the actual build",
+            "sourcePin": "67e7911cf0af7fbdee868a93d584d9e414f044b0e3df983a2a3edb15f4ff9e5c",
+            "steps": [
+              "Present a connected simulation for owner approval before building. Pin the approved design and all 22 desktop and mobile references. Obtain approval for visual departures.",
+              "Inventory the accepted REG-01 through REG-06 capabilities and current candidate. Extend standalone Regentic using existing Rust services, schemas, APIs, authentication, parsers, storage and suitable UI components. Preserve data and compatibility. Replace fixed frontend mappings with persisted records. Identify unavailable prerequisites and separate genuinely new capabilities.",
+              "Support macOS Apple Silicon and Intel, Windows x64 and Ubuntu x64 and ARM64 through existing Rust packaging and cargo binstall where supported. Bundle the frontend for installation and launch in two commands without a Node toolchain or separate development server.",
+              "Default to local access, open the browser or display the address and require explicit secure configuration for remote access. Show version, address, start and stop guidance, diagnostics, roles and recovery in Settings and help.",
+              "Offer Try demo and Create project immediately. Let business users complete every normal task after launch in the browser without terminal work, developer assistance, internal identifiers, JSON editing or database setup. Clearly distinguish synthetic results from customer evidence and certification.",
+              "Use the reference navy sidebar, white top bar, light grey workspace, teal primary actions, system type, rounded cards and subtle borders. Provide breadcrumbs and persistent access to Overview, Projects, Regulations and policies, Assessments and history, Reports and comparison, Attestations, Settings and help.",
+              "Populate overview cards, review queues, tables and selections with actual authorised data. Lead with names, versions and next actions. Reveal identifiers and digests on demand. Explain empty, loading, offline, unknown, denied, invalid, stale, cancelled, failed and no result states with recovery steps.",
+              "Collapse navigation below 700 pixels, stack cards and confine wide scrolling to tables. Use semantic headings, accessible names, keyboard operation, visible focus, readable contrast and text alongside status colours.",
+              "Let the initial operator create a workspace and provision independent reviewer credentials or a secure single use invitation. Show pending controls and assessments to reviewers. Enforce roles, workspace isolation, rights, audit, protected checks and separation of author and approver on the server.",
+              "Show project scope, evidence and run history. Select only authorised read only snapshots or the bundled example. Permit GitHub reads only with separately approved scope and an available adapter.",
+              "Search and filter sources by title, framework, revision, review status and effective dates. Support authorised uploads, official source selection or address through approved adapters and multiline customer policy authoring.",
+              "Explain actual text, Markdown, PDF, JSON, XML and catalogue support and limitations. Check processing rights and approval before processing. Show progress, errors, complete source preview, original bytes, digest, origin, revision and exact clause anchors. Never fill missing content.",
+              "Prepare conditional support for GDPR Article 5 paragraph 1 point e from EUR-Lex and a bounded NIST SP 800-53 OSCAL subset. Require permissions for restricted standards including ISO and applicable SOC 2 material and qualified review for real interpretations.",
+              "Pair clauses with editable proposed controls, applicability, uncertainty, evidence objectives and deterministic, supplied evidence or qualified manual checks. Allow draft validation and synthetic sandbox preview only. Record independent approval or rejection of exact revisions with rationale and history.",
+              "Show source and control changes, unchanged requirements and affected runs before activating a revision. Keep prior approval active until replacement approval. Mark affected results stale for current use, identify outdated evidence, retain unaffected evidence and offer reassessment without rewriting history.",
+              "Guide users through project, approved policy or profile, snapshot, approved functional, configuration, inventory, provenance and reviewed assessment evidence, scope confirmation and execution. Show progress, safe cancellation where supported and actionable errors.",
+              "Run only reviewed checks through the existing engine. Never execute repository instructions, probe live targets, generate exploits or change targets.",
+              "Show separate counts and filterable rows for pass, fail, insufficient evidence, manual review, blocked and not applicable. Include scope, versions, fixed evaluation time and limitations. Avoid aggregate compliance scores and certification claims.",
+              "Filter by status, source and control. Trace each finding to the exact clause, reviewed interpretation, expected and observed values, provenance, digest, freshness, rationale and limits. Offer evidence request or upload, review or appropriate remediation.",
+              "Compare runs and retain scoped, redacted human and machine readable exports with access control and offline replay. Keep personal data and secrets out of fixtures, screenshots and reports.",
+              "For confirmed engineering gaps only, prepare a remediation proposal linking source, control, evidence and immutable acceptance criteria. Require separate approval for Forgegentic idea ZIP download. Never automatically publish, merge or deploy.",
+              "Expose supported signed WASM verification and local mock admission with artifact, profile, evidence, issuer, expiry, reviewed exceptions and actual outcome. Distinguish test identities from production trust. Exclude production Fastgentic integration.",
+              "Preserve existing CLI commands and provide simple launch, demo, help, version and prerequisite checks with examples, defaults, clear errors and exit codes. Write a plain language README and short task guides covering installation through export, rights, approvals, local paths, limitations and troubleshooting. Separate developer documentation.",
+              "Require independent real browser usability and regression verification before release. Resolve blockers and repeat affected checks. Keep operator promotion separate."
+            ],
+            "acceptance": [
+              "Before implementation, record owner approval of the connected simulation and pinned reference checksums, plus independent confirmation of the baseline, candidate, fixture versions, hashes, evaluation clock and case oracle.",
+              "On each requested platform in isolation or CI, follow the README from a clean environment. Verify two command installation and startup, local browser access, help, version, diagnostics, demo and shutdown without Node or manual setup. Record any unsupported combination explicitly.",
+              "Using only the quickstart and approved inputs, an independent first time user launches the installed app, selects Try demo, runs real checks, opens evidence and exports a report within five minutes. Measure installation separately and record interventions.",
+              "Create a project, import an authorised readable policy and approved structured catalogue and compare complete bytes, digests, origins, rights, anchors and proposed controls with the inputs. Unsupported, incomplete and unlicensed inputs stop with named corrective guidance.",
+              "Author a policy, preview the draft and verify it cannot produce an approved run. In separate browser sessions, verify reviewer onboarding, pending work, rejection, revision and exact approval with reasons. Direct API attempts at self approval or cross workspace access fail.",
+              "Run the wizard against the pinned snapshot and evidence. Verify explicit scope, methods, progress, safe cancellation where available, unchanged snapshot digest and visible versions, evaluation time and all six outcome counts.",
+              "At the pinned clock the 30 day policy yields two passes, one failure and four insufficient evidence cases. The other three categories are zero. Verify each of the seven cases against the independent oracle.",
+              "Filter by source, status and control. The 31 day record shows a confirmed breach of the 30 day limit. Missing, expired and mismatched records show insufficient evidence with a request or upload action and no inferred engineering fix.",
+              "Compare 30 and 20 day revisions. Pending changes leave the original active. After approval only affected prior results become stale. Reassess identical fixtures and verify the 25 day case changes to fail, giving one pass, two failures and four insufficient cases. Export both unchanged historical and current reports.",
+              "Verify authorised redacted exports in both formats, denied unauthorised downloads and independent offline replay. Verify a signed failing or incomplete result cannot pass local admission and inspect issuer, expiry, identity and exceptions.",
+              "Download is denied before separate remediation approval. Import the approved ZIP in isolated Forgegentic and verify original traceability and protected acceptance criteria with no automatic external change.",
+              "Restart and recover projects, revisions, approvals, evidence, runs, audit, reports and role boundaries. Resolve a benign configuration error and missing input using only the UI and help.",
+              "Compare every mapped view with approved references at 1440 by 1000 and 390 by 844. Capture redacted screenshots and owner decisions on deviations. Complete keyboard tasks with visible focus, readable labels, contrast and no page overflow.",
+              "An independent reviewer completes all five journeys without developer help and reruns REG-01 through REG-07 checks. Record reviewer designation, commits, versions, environment, fixture hashes, paths, expected and observed results, timings, cost, confusion, failures, feedback, interventions and limitations. Require no unresolved regression or usability blocker."
+            ],
+            "screens": [
+              {
+                "title": "Welcome to Regentic Studio",
+                "detail": "Simulated design review throughout. Local workspace. A navy navigation panel frames a white header and two project cards. Try the synthetic release with seven evidence cases or start a new project. No real checks or changes occur.",
+                "actions": [
+                  {
+                    "label": "Try demo",
+                    "next": 1
+                  },
+                  {
+                    "label": "Create project",
+                    "next": 2
+                  }
+                ]
+              },
+              {
+                "title": "Overview and projects",
+                "detail": "Synthetic release selected. Overview cards show one read only snapshot, two approved controls and seven evidence cases. The policy library lists Retention and release approval, revision 1, active. Revision 2 awaits review.",
+                "actions": [
+                  {
+                    "label": "New assessment",
+                    "next": 4
+                  },
+                  {
+                    "label": "Add policy",
+                    "next": 2
+                  },
+                  {
+                    "label": "Review pending revision",
+                    "next": 3
+                  },
+                  {
+                    "label": "Return to welcome",
+                    "next": 0
+                  }
+                ]
+              },
+              {
+                "title": "Projects and policies   Add source",
+                "detail": "Sample project Records archive. Choose upload, permitted official source or write a policy. The editor previews a proposed 20 day deletion rule beside the active 30 day clause. Processing rights confirmed for this synthetic example only.",
+                "fields": [
+                  "Project name",
+                  "Source type",
+                  "Policy title",
+                  "Policy text",
+                  "Processing rights"
+                ],
+                "actions": [
+                  {
+                    "label": "Preview draft and request review",
+                    "next": 3
+                  },
+                  {
+                    "label": "Open demo library",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "title": "Reviewer inbox   Compare revisions",
+                "detail": "Simulated independent session. Retention clause changes from 30 to 20 days. The proposed control requires a dated deletion record. Release approval stays unchanged. One prior run is affected. Revision 1 remains active pending decision.",
+                "fields": [
+                  "Review rationale"
+                ],
+                "actions": [
+                  {
+                    "label": "Approve revision 2 and compare rerun",
+                    "next": 7
+                  },
+                  {
+                    "label": "Return for edits",
+                    "next": 2
+                  },
+                  {
+                    "label": "Keep pending",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "title": "New assessment   Confirm scope",
+                "detail": "Step 3 of 3. Synthetic release, approved revision 1, read only snapshot. Evidence table lists four retention cases and three release approval cases. Evaluation preview uses 1 December 2026 at noon UTC. Local checks only.",
+                "fields": [
+                  "Project",
+                  "Approved policy",
+                  "Snapshot",
+                  "Evidence set"
+                ],
+                "actions": [
+                  {
+                    "label": "Run sample assessment",
+                    "next": 5
+                  },
+                  {
+                    "label": "Change project",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "title": "Assessment results   Revision 1",
+                "detail": "Simulated completion. Pass 2, fail 1, insufficient evidence 4, manual review 0, blocked 0, not applicable 0. Findings include timely deletion at 25 days, late deletion at 31 days and a missing record. Seven cases across two controls.",
+                "fields": [
+                  "Status",
+                  "Source",
+                  "Control"
+                ],
+                "actions": [
+                  {
+                    "label": "Inspect late deletion",
+                    "next": 6
+                  },
+                  {
+                    "label": "Inspect evidence gaps",
+                    "next": 6
+                  },
+                  {
+                    "label": "Review proposed change",
+                    "next": 3
+                  },
+                  {
+                    "label": "Run again",
+                    "next": 4
+                  }
+                ]
+              },
+              {
+                "title": "Evidence and next steps",
+                "detail": "Retention clause beside observed records. The 31 day deletion exceeds the approved limit by one day. A fix proposal needs separate approval before download. The missing record proves no breach. Request a dated record and reassess. Report preview includes both findings.",
+                "actions": [
+                  {
+                    "label": "Select replacement evidence",
+                    "next": 4
+                  },
+                  {
+                    "label": "Back to findings",
+                    "next": 5
+                  },
+                  {
+                    "label": "Review policy revision",
+                    "next": 3
+                  }
+                ]
+              },
+              {
+                "title": "Reports and comparison   Revision 2 active",
+                "detail": "Simulated reassessment complete. Revision 1 is historical and stale for current use. Pass falls from 2 to 1 and fail rises from 1 to 2. Four cases still lack evidence. The 25 day record now exceeds 20 days. Both report versions remain available.",
+                "actions": [
+                  {
+                    "label": "Open historical report",
+                    "next": 5
+                  },
+                  {
+                    "label": "Restart simulation",
+                    "next": 0
+                  }
+                ]
+              }
+            ],
+            "additionalInstructions": "The primary objective of REG-07 is usability for humans, not simply satisfying technical requirements.\n\nI want a polished product that a compliance manager or business user can operate without knowing Rust, JSON, Git commands or internal Regentic data structures.\n\nPrioritise:\n1. Installation and startup within two commands.\n2. A working demonstration accessible immediately after launch.\n3. Simple upload, creation and version management of regulations, standards and policies.\n4. An intuitive assessment wizard.\n5. Clear visual findings, evidence and recommended next steps.\n6. Understandable, task-oriented documentation.\nPresent a connected, clickable prototype for approval before implementation. Clearly distinguish simulated prototype behavior from working functionality.\n\nReuse the existing Regentic backend. Remove hardcoded frontend mappings and replace them with real persisted application data.\n\nDo not consider REG-07 complete until an independent reviewer has successfully used the actual application from installation through assessment and reporting, without developer assistance.\n\nI approve the proposed requirements and acceptance criteria. Avoid further discovery unless a material unresolved issue prevents implementation.\nDo not simplify the supplied visual designs into generic forms or replace the eight simulated views with descriptive text.\n\nThe supplied HTML prototype and 22 reference screens are the visual baseline. Every reference screen and supported workflow must remain accessible in the connected product experience. Views may be consolidated only where the resulting user experience is demonstrably equivalent or better and I approve the change.\n\nWhere possible, reuse the supplied HTML and CSS in the prototype to preserve the intended visual quality.\n\nThe independent verifier must assess both functionality and visual usability. Passing backend tests alone is insufficient.\n\nIf Forgegentic cannot render or independently test the supplied interface, identify this as a Forgegentic capability gap rather than reducing Regentic's requirements.",
+            "priorRounds": [
+              {
+                "runId": "f21b9ba2-2dcf-416a-91b4-14de2f808909",
+                "clarifications": [
+                  {
+                    "question": "Which operating systems and prebuilt packages should the clean installation walkthrough cover?",
+                    "answer": "Support the following platforms:\n- macOS — Apple Silicon and Intel.\n- Windows — x64.\n- Linux — Ubuntu x64 and ARM64.\nUse existing Rust release packaging and cargo binstall where supported.\n\nAim for a simple installation and launch experience such as:\ncargo binstall regentic\nregentic serve\n\n\nThese commands are illustrative until verified against the actual release mechanism.\n\nBundle the production frontend with Regentic wherever practical, so users do not need Node.js, npm or a separate frontend development server.\n\nVerify the supported platforms through isolated installations or CI. Explicitly document any unsupported combinations."
+                  },
+                  {
+                    "question": "Which approved fixtures and expected outcomes should anchor the timed demo and revision comparison?",
+                    "answer": "Reuse the approved synthetic policies, records and assessment fixtures from REG-01 through REG-06.\n\nThe demo should demonstrate the following expected results:\nOutcome\t30-day policy\t20-day policy\nPASS\t2\t1\nFAIL\t1\t2\nINSUFFICIENT_EVIDENCE\t4\t4\nUse the previously approved fixed evaluation timestamp and fixture versions.\n\nThe reviewer should independently confirm these expected outcomes before implementation.\n\nThe demo must generate results using the actual Regentic assessment engine, not hardcoded frontend values."
+                  },
+                  {
+                    "question": "How should an independent reviewer sign in locally and receive a pending review without sharing operator credentials?",
+                    "answer": "Reuse Regentic's existing authentication and authorisation mechanisms wherever possible.\n\nFor local operation:\n- The initial operator creates the workspace.\n- The operator can invite or create a separate reviewer account.\n- The reviewer receives independent credentials or a secure, single-use account invitation.\n- Reviewers see pending controls and assessments requiring their decisions.\nUse separate browser sessions to demonstrate the author and reviewer experiences.\n\nDo not require users to share credentials or modify database records. Preserve separation between authoring and approval."
+                  },
+                  {
+                    "question": "Which official sources have confirmed processing rights and qualified reviewers for this release?",
+                    "answer": "Use the project-owned synthetic policies as the mandatory acceptance fixtures.\n\nAlso prepare support for:\n- GDPR Article 5(1)(e), from EUR-Lex.\n- A bounded NIST SP 800-53 OSCAL catalogue subset.\n- Customer-authored policies.\nThe official-source examples are proposed inputs, subject to confirmation of processing rights. Do not claim that their rights or qualified reviewer appointments have already been independently verified.\n\nRestricted standards, including ISO publications and applicable SOC 2 materials, require the appropriate permissions.\n\nFor synthetic testing, I can designate reviewers. Real regulatory interpretations require appropriately qualified compliance, privacy, security or legal reviewers."
+                  }
+                ]
+              }
+            ],
+            "clarifications": [
+              {
+                "question": "Who will independently confirm the fixture hashes, fixed evaluation time and case outcomes before implementation and perform the unaided acceptance walkthrough?",
+                "answer": "The independent verification should be performed by a dedicated Forgegentic verifier agent that has not participated in the design or implementation.\n\nBefore implementation, it must independently establish the fixture hashes, evaluation clock, expected outcomes and regression baseline.\n\nAfter implementation, it must test the installed application through a real browser, following only the user documentation, without developer assistance or knowledge of internal implementation details.\n\nI will act as product owner and retain final approval of the visual design and release. Forgegentic's independent verifier must provide reproducible evidence to support that decision."
+              }
+            ],
+            "createdAt": "2026-12-24T08:26:22.314Z",
+            "artifact": {
+              "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
+              "revision": 2,
+              "specSha256": "59d314d5734c95c53d76d94ac692d8005ad870fc5d3d51d6522732920f31e5d7",
+              "kind": "requirements",
+              "digest": "c425b0fb021ba9877e21b02ac6542f05103a5ba5846209923f13c51fdaba45af"
+            },
+            "digest": "c425b0fb021ba9877e21b02ac6542f05103a5ba5846209923f13c51fdaba45af"
           }
         ],
         "discovery": {
@@ -6658,7 +6906,12 @@
                   }
                 ]
               }
-            ]
+            ],
+            "design": {
+              "kind": "supplied",
+              "name": "prototype/index.html",
+              "sha256": "e459de333ec1f2577169644aa53de7ffb9aa12b441233d9374560deba36c5fdb"
+            }
           },
           "recoveredFrom": "Expected requirements, assumptions, questions, acceptance and optional screens."
         },
@@ -6666,8 +6919,8 @@
           "The independent verification should be performed by a dedicated Forgegentic verifier agent that has not participated in the design or implementation.\n\nBefore implementation, it must independently establish the fixture hashes, evaluation clock, expected outcomes and regression baseline.\n\nAfter implementation, it must test the installed application through a real browser, following only the user documentation, without developer assistance or knowledge of internal implementation details.\n\nI will act as product owner and retain final approval of the visual design and release. Forgegentic's independent verifier must provide reproducible evidence to support that decision."
         ],
         "prototype": {
-          "id": "47a1ab08-b5f8-425d-afd7-947044f4ebbc",
-          "revision": 2,
+          "id": "a1487c5f-532e-4a4f-a5b8-382748c73ebe",
+          "revision": 3,
           "source": "93202d8a-4aeb-491b-a71b-825c86677e10",
           "title": "REG-07 Human friendly regentic studio",
           "brief": "Look at the zip file. I want to see a prototype before you start the actual build",
@@ -6698,6 +6951,11 @@
             "Preserve existing CLI commands and provide simple launch, demo, help, version and prerequisite checks with examples, defaults, clear errors and exit codes. Write a plain language README and short task guides covering installation through export, rights, approvals, local paths, limitations and troubleshooting. Separate developer documentation.",
             "Require independent real browser usability and regression verification before release. Resolve blockers and repeat affected checks. Keep operator promotion separate."
           ],
+          "design": {
+            "kind": "supplied",
+            "name": "prototype/index.html",
+            "sha256": "e459de333ec1f2577169644aa53de7ffb9aa12b441233d9374560deba36c5fdb"
+          },
           "acceptance": [
             "Before implementation, record owner approval of the connected simulation and pinned reference checksums, plus independent confirmation of the baseline, candidate, fixture versions, hashes, evaluation clock and case oracle.",
             "On each requested platform in isolation or CI, follow the README from a clean environment. Verify two command installation and startup, local browser access, help, version, diagnostics, demo and shutdown without Node or manual setup. Record any unsupported combination explicitly.",
@@ -6903,15 +7161,16 @@
               "answer": "The independent verification should be performed by a dedicated Forgegentic verifier agent that has not participated in the design or implementation.\n\nBefore implementation, it must independently establish the fixture hashes, evaluation clock, expected outcomes and regression baseline.\n\nAfter implementation, it must test the installed application through a real browser, following only the user documentation, without developer assistance or knowledge of internal implementation details.\n\nI will act as product owner and retain final approval of the visual design and release. Forgegentic's independent verifier must provide reproducible evidence to support that decision."
             }
           ],
-          "createdAt": "2026-12-24T08:26:22.314Z",
+          "createdAt": "2026-12-24T09:11:05.475Z",
           "artifact": {
             "ideaId": "ba8b65c6-6776-46b2-8fcf-9b5ffca50ca3",
-            "revision": 2,
-            "specSha256": "59d314d5734c95c53d76d94ac692d8005ad870fc5d3d51d6522732920f31e5d7",
-            "kind": "requirements",
-            "digest": "c425b0fb021ba9877e21b02ac6542f05103a5ba5846209923f13c51fdaba45af"
+            "revision": 3,
+            "specSha256": "c9db7a9a5935b7cc57c7927b432a28d60514f2e76fa809c2f8364f7146942484",
+            "kind": "design",
+            "digest": "00a7d3ebee84d148dfd232b0c84269c018f752e615e557fe0a4aa1c0967008a7",
+            "designSha256": "e459de333ec1f2577169644aa53de7ffb9aa12b441233d9374560deba36c5fdb"
           },
-          "digest": "c425b0fb021ba9877e21b02ac6542f05103a5ba5846209923f13c51fdaba45af"
+          "digest": "00a7d3ebee84d148dfd232b0c84269c018f752e615e557fe0a4aa1c0967008a7"
         }
       }
     ]
