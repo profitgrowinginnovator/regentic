@@ -65,3 +65,34 @@ for(const change of [{buildMs:null},{clean:false},{commit:'different'},{version:
   assert.throws(()=>inspect([{...rows[0],...change},...rows.slice(1)]))
 }
 console.log('Missing target, checksum mismatch, absent build, dirty source and metadata drift rejected')
+
+// Exercise the publication gate offline against the bytes returned by each URL.
+const {mkdtempSync,writeFileSync}=await import('node:fs')
+const {tmpdir}=await import('node:os')
+const dist=process.env.DIST=mkdtempSync(join(tmpdir(),'release-'))
+const commit=process.env.GITHUB_SHA='fixture'
+const version=manifest.version, tag='v'+version
+const base='https://github.com/profitgrowinginnovator/regentic/releases/download/'+tag+'/'
+const put=(name,data)=>writeFileSync(join(dist,name),data)
+const candidates=rows.map(row=>{
+  const archive=row.archive.replace('1.0.0',version)
+  put(archive,row.target)
+  return {...row,archive,version,sha256:createHash('sha256').update(row.target).digest('hex')}
+})
+put('manifest.json',JSON.stringify({commit,version,tag,rows:candidates}))
+put('SHA256SUMS',checksums(candidates))
+put('notes.md','fixture')
+const assets=[...candidates.map(r=>r.archive),'manifest.json','SHA256SUMS','notes.md']
+  .map(name=>({browser_download_url:base+name}))
+let corrupt=false
+globalThis.fetch=async url=>{
+  if(url.endsWith('/releases/tags/'+tag))return Response.json({draft:false,prerelease:false,assets})
+  if(url.endsWith('/commits/'+tag))return Response.json({sha:commit})
+  assert(url.startsWith(base))
+  return new Response(corrupt?'changed':readFileSync(join(dist,url.slice(base.length))))
+}
+process.argv[2]='verify'
+await import('../tools/public.mjs?valid')
+corrupt=true
+await assert.rejects(import('../tools/public.mjs?corrupt'),{code:'ERR_ASSERTION'})
+console.log('Offline release gate accepted all nine assets and rejected changed download bytes')
