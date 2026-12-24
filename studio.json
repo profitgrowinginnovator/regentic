@@ -7954,351 +7954,7 @@
         "title": "beinstall still not working",
         "description": "# REG-08B — Implement missing GitHub binary release and publication workflows\n\n**Priority: P0 — Release blocker**\n\n**Repository:** https://github.com/profitgrowinginnovator/regentic\n\n## Problem\n\nThe previous two release-related changes have not implemented actual release automation.\n\nThe existing `.github/workflows/forgegentic-release.yml` only produces a verified source artifact. It does not create a public GitHub Release containing precompiled binaries or publish the corresponding crate to crates.io.\n\nLocal staging scripts, updated Cargo.toml metadata, documentation and successful Forgegentic verification are insufficient to resolve this defect.\n\n## Required implementation\n\nCreate a dedicated production release workflow, preferably `.github/workflows/release.yml`, while preserving existing Forgegentic verification workflows.\n\n### 1. Binary build matrix\n\nBuild and package both the regentic and admission executables for all six targets:\n\n- aarch64-apple-darwin\n- x86_64-apple-darwin\n- aarch64-pc-windows-msvc\n- x86_64-pc-windows-msvc\n- aarch64-unknown-linux-gnu\n- x86_64-unknown-linux-gnu\n\nUse native GitHub runners or verified compatible build environments. Reuse the existing staging and reconciliation scripts where appropriate.\n\n### 2. Release assets\n\nGenerate six archives using the naming convention already defined in Cargo.toml.\n\nUse tar.gz for macOS and Linux and ZIP for Windows.\n\nPlace both executables at the archive root, with .exe extensions on Windows.\n\nGenerate SHA256SUMS and a release manifest identifying the exact commit, version, target and artifact digests.\n\n### 3. GitHub Release publication\n\nImplement a protected release-promotion job with the necessary GitHub permissions.\n\nAfter independent verification and explicit operator approval:\n\n- Create the matching semantic version tag.\n- Create the actual GitHub Release.\n- Upload all six binary archives.\n- Upload checksums and release notes.\n- Verify the public download URLs match Cargo Binstall metadata.\n\nUploading GitHub Actions artifacts alone is not sufficient.\n\n### 4. Crates.io publication\n\nPublish the matching crate using the existing authorised crates.io publishing configuration.\n\nPrefer Trusted Publishing with GitHub OIDC. Identify any configuration the operator must complete.\n\nEnsure all official GitHub binary assets are publicly accessible before publishing the matching crate version.\n\n### 5. Public installation verification\n\nAfter publication, independently run:\n\n```bash\ncargo binstall regentic\nregentic serve\n```\n\nVerify that Cargo Binstall downloads the official native binary rather than compiling source or using a third-party substitute.\n\nTest all six target architectures, both executable hashes, Regentic Studio startup and the bundled demonstration.\n\n## Mandatory acceptance criteria\n\n- At least one dedicated GitHub binary release workflow has been committed.\n- The actual workflow has executed successfully.\n- Six native binary archives are available in the public GitHub Release.\n- The corresponding version is published to crates.io.\n- Cargo Binstall automatically discovers and installs the correct official binary.\n- Existing Regentic functionality and regression tests remain intact.\n- The independent verifier records actual workflow, release, crate and installation evidence.\n- No unsupported or unverified target is represented as successfully tested.\n\n## Explicit rejection conditions\n\nReject the implementation if it only changes Cargo.toml, documentation, local scripts or test fixtures without implementing and executing the release workflow.\n\nReject completion if the binaries exist only as temporary GitHub Actions artifacts.\n\nReject completion if the release is still a draft, or Cargo Binstall falls back to source compilation.\n\nIf operator approval, registry permissions or runner availability prevents publication, report the exact blocker and keep the idea open until resolved.\n\nDo not create another interactive prototype. This is a release engineering defect.",
         "createdAt": "2026-12-24T17:41:35.286Z",
-        "discovery": {
-          "status": "passed",
-          "runId": "1e1c220a-afef-46bd-8c56-a70bf58d8d47",
-          "deadline": 1798134875686,
-          "result": {
-            "requirements": [
-              "REG-08B is a P0 release blocker. Commit and successfully run a dedicated production GitHub Actions workflow, preferably .github/workflows/release.yml. Preserve both Forgegentic workflows and existing Regentic behavior and regression checks.",
-              "Build locked release binaries regentic and admission from one clean pinned revision in read-only jobs on native or verified compatible runners. Reuse tools/stage.mjs staging and inspection where compatible.",
-              "Cover aarch64-apple-darwin, x86_64-apple-darwin, aarch64-pc-windows-msvc, x86_64-pc-windows-msvc, aarch64-unknown-linux-gnu and x86_64-unknown-linux-gnu.",
-              "Package regentic-v{version}-{target}.tar.gz for macOS and Linux and regentic-v{version}-{target}.zip for Windows. Put both binaries directly at archive root with .exe on Windows only.",
-              "Generate SHA256SUMS, release notes and a manifest binding commit, version, targets, archives, both executable digests per target and packaged crate digest. Independently reconcile against the approved files before promotion.",
-              "Require independent verification and explicit operator approval of the revision, workflow, version and digests in a protected environment. Restrict contents write and registry identity to protected release jobs.",
-              "Tag the approved commit v{version}, create the matching GitHub Release and publish all six archives, checksums, manifest and notes. Verify anonymous downloads and bytes at every Cargo Binstall metadata path before crate publication.",
-              "Publish the identical version to crates.io using existing authorized configuration. Prefer Trusted Publishing with GitHub OIDC and id-token write. Document owner setup for the exact repository, workflow filename, protected environment, reviewers and runners.",
-              "Independently verify public installation on every native target, including provenance, both installed hashes, Studio startup and the embedded demo. Retain workflow, release, registry and per-host installation evidence.",
-              "Keep the issue open on missing approval, permissions, unavailable runners or incomplete evidence. Record the exact failed step, target, cause and required intervention. Never report unsupported or untested targets as passing.",
-              "After interruption reconcile remote digests and resume only missing approved operations. Stop on conflicts without replacing assets, moving tags or yanking versions."
-            ],
-            "assumptions": [
-              "First-time users are policy reviewers with Cargo and Cargo Binstall who want to install the official native package and run a synthetic assessment without building Rust source.",
-              "At the pinned revision Cargo declares 0.1.1. Documentation records 0.1.0 on the registry and 0.1.1 on hold. Live availability and release authorization remain unconfirmed.",
-              "PR 8 and 9 receipts cover code, functional, security and performance checks. The existing release workflow archives source. Neither receipt establishes public binary delivery.",
-              "The interactive design models the installation journey with fictional results only. No new Studio interface or release dashboard is required for this engineering fix."
-            ],
-            "questions": [
-              "Is 0.1.1 still available and approved after checking GitHub tags, releases and the crates.io index, or must the owner reserve a new version?",
-              "Who will supply the outstanding review decisions and licensing clearance described in docs/release.md, independently verify the candidate and authorize promotion?",
-              "Which protected environment and workflow are registered with crates.io, and which native hosts are available for all six installs, especially Windows ARM64?"
-            ],
-            "acceptance": [
-              "A recorded successful production workflow run points to the committed workflow and approved SHA. Both existing verification workflows remain intact and the regression suite passes.",
-              "Inspection of the six downloaded archives confirms the expected formats, root filenames and machine architectures. Independent SHA-256 calculations agree with SHA256SUMS and manifest entries for archives and both binaries.",
-              "Withhold approval, remove a target or corrupt a checksum in separate rehearsals. Each prevents promotion and identifies the unmet condition.",
-              "The public non-draft release tag resolves to the approved commit. All six metadata-derived archive paths, checksums, manifest and notes download without authentication. A missing public archive blocks registry publication.",
-              "Registry publication follows successful public asset verification. The non-yanked version, registry checksum and packaged Binstall metadata match the approved crate and release.",
-              "On each clean native host run cargo binstall regentic without overrides. Record OS, architecture, version, official download path and both installed hashes. Reject compilation, quick-install, other publishers or wrong architectures.",
-              "On each target repeat in a fresh prefix with the exact version and crate-meta-data strategy. Both hashes match the official archive again. Run regentic --help, regentic doctor and regentic serve and open the bundled Studio.",
-              "Try demo, start a new assessment, confirm read-only scope and run it. Verify seven results with two passes, one failure and four insufficient records. The late-31 finding shows 31 days against a 30-day limit.",
-              "An independent verifier can trace the run, approval, release files, registry entry and all six install and demo results to one revision. Local staging, fixtures, documentation, metadata, draft releases and temporary artifacts alone cannot close the issue.",
-              "Simulating an unavailable archive leaves the installation empty and offers retry. Keyboard users can complete the simulated journey at desktop and mobile widths without horizontal scrolling."
-            ],
-            "screens": [
-              {
-                "title": "Install Regentic",
-                "detail": "Choose a representative platform and simulate automatic discovery for version 0.1.1. A missing archive stops installation and offers retry.",
-                "fields": [
-                  "Platform",
-                  "Archive availability"
-                ],
-                "actions": [
-                  {
-                    "label": "Simulate install",
-                    "next": 1
-                  }
-                ]
-              },
-              {
-                "title": "Verify installation",
-                "detail": "Review the official archive and both matching executable hashes before starting the bundled server.",
-                "fields": [
-                  "Archive",
-                  "regentic",
-                  "admission"
-                ],
-                "actions": [
-                  {
-                    "label": "Start Studio",
-                    "next": 2
-                  },
-                  {
-                    "label": "Install",
-                    "next": 0
-                  }
-                ]
-              },
-              {
-                "title": "Studio",
-                "detail": "An empty local workspace offers the synthetic policy demo.",
-                "fields": [
-                  "Workspace"
-                ],
-                "actions": [
-                  {
-                    "label": "Try demo",
-                    "next": 3
-                  },
-                  {
-                    "label": "Install",
-                    "next": 0
-                  }
-                ]
-              },
-              {
-                "title": "Review evidence",
-                "detail": "Inspect seven synthetic access reviews and confirm read-only scope.",
-                "fields": [
-                  "Read-only scope"
-                ],
-                "actions": [
-                  {
-                    "label": "Run assessment",
-                    "next": 4
-                  },
-                  {
-                    "label": "Studio",
-                    "next": 2
-                  }
-                ]
-              },
-              {
-                "title": "Assessment results",
-                "detail": "Inspect late-31 and missing-31 alongside the seven-record breakdown.",
-                "fields": [
-                  "Outcome",
-                  "Record",
-                  "Reason"
-                ],
-                "actions": [
-                  {
-                    "label": "Review evidence",
-                    "next": 3
-                  },
-                  {
-                    "label": "Install",
-                    "next": 0
-                  }
-                ]
-              }
-            ],
-            "journey": [
-              {
-                "action": "Simulate install",
-                "expect": "Both executables verified"
-              },
-              {
-                "action": "Start Studio",
-                "expect": "No assessments yet"
-              },
-              {
-                "action": "Try demo",
-                "expect": "Quarterly access review"
-              },
-              {
-                "action": "Confirm read-only scope",
-                "expect": "Ready to assess"
-              },
-              {
-                "action": "Run assessment",
-                "expect": "7 results"
-              },
-              {
-                "action": "View finding",
-                "expect": "31 days exceeds the 30-day limit"
-              }
-            ],
-            "design": {
-              "kind": "generated",
-              "name": "Generated design",
-              "sha256": "dd26ff1cbe4572052389440c2b116bd565c4b08d3d834a89a49d7783df2e2400"
-            }
-          }
-        },
-        "answers": [
-          "Prefer version 0.1.1 if it remains available on crates.io and has not already been used for a different public GitHub release.\n\nIf it is unavailable, select the next unused patch version. Verify live registry and GitHub availability before promotion.\n\nI approve this version-selection approach. Do not initiate another discovery round solely to select a version.",
-          "Locate existing independent review decisions in Forgegentic's mission history. Assign a separate verifier agent to validate the release candidate and outstanding acceptance checks.\n\nUse the existing owner-approved licence if documented. If licensing clearance remains outstanding, present the precise decision required without blocking unrelated release preparation.\n\nI will provide final product acceptance and authorise promotion of the independently verified release candidate.\n\nComplete all possible preparation before asking me for these decisions.",
-          "Use .github/workflows/release.yml and the protected GitHub environment named release for crates.io Trusted Publishing.\n\nVerify whether the existing publisher registration matches these values. If configuration is missing, provide the exact operator setup instructions.\n\nUse the following candidate GitHub-hosted runners, subject to availability and architecture verification:\n- macos-15: Apple Silicon\n- macos-15-intel: Intel Mac\n- windows-11-arm: Windows ARM64\n- windows-2025: Windows x64 build and runtime verification, supplemented by Windows desktop compatibility testing\n- ubuntu-22.04-arm: Linux ARM64\n- ubuntu-22.04: Linux x64\n\nReuse verified binaries and retry failed jobs independently. Do not silently defer any target."
-        ],
         "additionalInstructions": "This is the third attempt to implement functioning binary distribution.\n\nThe first implementation task must create or modify the actual GitHub Actions workflow under .github/workflows/. A candidate containing no production release workflow changes must fail acceptance.\n\nDo not mistake local verification, source archives, CI artifacts or documentation for a completed public release.\n\nThe independent verifier must inspect the actual workflow execution and publicly downloadable release assets.\n\nIf Forgegentic cannot modify, execute or monitor GitHub Actions workflows, explicitly identify this as a missing Forgegentic capability. Do not work around it by reducing Regentic's acceptance requirements.\n\nRemove the simulated installation prototype and its mobile keyboard acceptance criterion from this bug fix. They are unrelated to release automation. Retain existing Studio usability regression tests.\n\nProceed directly to implementation. Request operator intervention only for genuine permission, licensing, infrastructure or approval blockers.",
-        "prototype": {
-          "id": "6d12d053-dfd6-4db9-b054-ba55f84fa9e1",
-          "revision": 1,
-          "source": "1e1c220a-afef-46bd-8c56-a70bf58d8d47",
-          "title": "beinstall still not working",
-          "brief": "# REG-08B — Implement missing GitHub binary release and publication workflows\n\n**Priority: P0 — Release blocker**\n\n**Repository:** https://github.com/profitgrowinginnovator/regentic\n\n## Problem\n\nThe previous two release-related changes have not implemented actual release automation.\n\nThe existing `.github/workflows/forgegentic-release.yml` only produces a verified source artifact. It does not create a public GitHub Release containing precompiled binaries or publish the corresponding crate to crates.io.\n\nLocal staging scripts, updated Cargo.toml metadata, documentation and successful Forgegentic verification are insufficient to resolve this defect.\n\n## Required implementation\n\nCreate a dedicated production release workflow, preferably `.github/workflows/release.yml`, while preserving existing Forgegentic verification workflows.\n\n### 1. Binary build matrix\n\nBuild and package both the regentic and admission executables for all six targets:\n\n- aarch64-apple-darwin\n- x86_64-apple-darwin\n- aarch64-pc-windows-msvc\n- x86_64-pc-windows-msvc\n- aarch64-unknown-linux-gnu\n- x86_64-unknown-linux-gnu\n\nUse native GitHub runners or verified compatible build environments. Reuse the existing staging and reconciliation scripts where appropriate.\n\n### 2. Release assets\n\nGenerate six archives using the naming convention already defined in Cargo.toml.\n\nUse tar.gz for macOS and Linux and ZIP for Windows.\n\nPlace both executables at the archive root, with .exe extensions on Windows.\n\nGenerate SHA256SUMS and a release manifest identifying the exact commit, version, target and artifact digests.\n\n### 3. GitHub Release publication\n\nImplement a protected release-promotion job with the necessary GitHub permissions.\n\nAfter independent verification and explicit operator approval:\n\n- Create the matching semantic version tag.\n- Create the actual GitHub Release.\n- Upload all six binary archives.\n- Upload checksums and release notes.\n- Verify the public download URLs match Cargo Binstall metadata.\n\nUploading GitHub Actions artifacts alone is not sufficient.\n\n### 4. Crates.io publication\n\nPublish the matching crate using the existing authorised crates.io publishing configuration.\n\nPrefer Trusted Publishing with GitHub OIDC. Identify any configuration the operator must complete.\n\nEnsure all official GitHub binary assets are publicly accessible before publishing the matching crate version.\n\n### 5. Public installation verification\n\nAfter publication, independently run:\n\n```bash\ncargo binstall regentic\nregentic serve\n```\n\nVerify that Cargo Binstall downloads the official native binary rather than compiling source or using a third-party substitute.\n\nTest all six target architectures, both executable hashes, Regentic Studio startup and the bundled demonstration.\n\n## Mandatory acceptance criteria\n\n- At least one dedicated GitHub binary release workflow has been committed.\n- The actual workflow has executed successfully.\n- Six native binary archives are available in the public GitHub Release.\n- The corresponding version is published to crates.io.\n- Cargo Binstall automatically discovers and installs the correct official binary.\n- Existing Regentic functionality and regression tests remain intact.\n- The independent verifier records actual workflow, release, crate and installation evidence.\n- No unsupported or unverified target is represented as successfully tested.\n\n## Explicit rejection conditions\n\nReject the implementation if it only changes Cargo.toml, documentation, local scripts or test fixtures without implementing and executing the release workflow.\n\nReject completion if the binaries exist only as temporary GitHub Actions artifacts.\n\nReject completion if the release is still a draft, or Cargo Binstall falls back to source compilation.\n\nIf operator approval, registry permissions or runner availability prevents publication, report the exact blocker and keep the idea open until resolved.\n\nDo not create another interactive prototype. This is a release engineering defect.",
-          "steps": [
-            "REG-08B is a P0 release blocker. Commit and successfully run a dedicated production GitHub Actions workflow, preferably .github/workflows/release.yml. Preserve both Forgegentic workflows and existing Regentic behavior and regression checks.",
-            "Build locked release binaries regentic and admission from one clean pinned revision in read-only jobs on native or verified compatible runners. Reuse tools/stage.mjs staging and inspection where compatible.",
-            "Cover aarch64-apple-darwin, x86_64-apple-darwin, aarch64-pc-windows-msvc, x86_64-pc-windows-msvc, aarch64-unknown-linux-gnu and x86_64-unknown-linux-gnu.",
-            "Package regentic-v{version}-{target}.tar.gz for macOS and Linux and regentic-v{version}-{target}.zip for Windows. Put both binaries directly at archive root with .exe on Windows only.",
-            "Generate SHA256SUMS, release notes and a manifest binding commit, version, targets, archives, both executable digests per target and packaged crate digest. Independently reconcile against the approved files before promotion.",
-            "Require independent verification and explicit operator approval of the revision, workflow, version and digests in a protected environment. Restrict contents write and registry identity to protected release jobs.",
-            "Tag the approved commit v{version}, create the matching GitHub Release and publish all six archives, checksums, manifest and notes. Verify anonymous downloads and bytes at every Cargo Binstall metadata path before crate publication.",
-            "Publish the identical version to crates.io using existing authorized configuration. Prefer Trusted Publishing with GitHub OIDC and id-token write. Document owner setup for the exact repository, workflow filename, protected environment, reviewers and runners.",
-            "Independently verify public installation on every native target, including provenance, both installed hashes, Studio startup and the embedded demo. Retain workflow, release, registry and per-host installation evidence.",
-            "Keep the issue open on missing approval, permissions, unavailable runners or incomplete evidence. Record the exact failed step, target, cause and required intervention. Never report unsupported or untested targets as passing.",
-            "After interruption reconcile remote digests and resume only missing approved operations. Stop on conflicts without replacing assets, moving tags or yanking versions."
-          ],
-          "journey": [
-            {
-              "action": "Simulate install",
-              "expect": "Both executables verified"
-            },
-            {
-              "action": "Start Studio",
-              "expect": "No assessments yet"
-            },
-            {
-              "action": "Try demo",
-              "expect": "Quarterly access review"
-            },
-            {
-              "action": "Confirm read-only scope",
-              "expect": "Ready to assess"
-            },
-            {
-              "action": "Run assessment",
-              "expect": "7 results"
-            },
-            {
-              "action": "View finding",
-              "expect": "31 days exceeds the 30-day limit"
-            }
-          ],
-          "design": {
-            "kind": "generated",
-            "name": "Generated design",
-            "sha256": "dd26ff1cbe4572052389440c2b116bd565c4b08d3d834a89a49d7783df2e2400"
-          },
-          "acceptance": [
-            "A recorded successful production workflow run points to the committed workflow and approved SHA. Both existing verification workflows remain intact and the regression suite passes.",
-            "Inspection of the six downloaded archives confirms the expected formats, root filenames and machine architectures. Independent SHA-256 calculations agree with SHA256SUMS and manifest entries for archives and both binaries.",
-            "Withhold approval, remove a target or corrupt a checksum in separate rehearsals. Each prevents promotion and identifies the unmet condition.",
-            "The public non-draft release tag resolves to the approved commit. All six metadata-derived archive paths, checksums, manifest and notes download without authentication. A missing public archive blocks registry publication.",
-            "Registry publication follows successful public asset verification. The non-yanked version, registry checksum and packaged Binstall metadata match the approved crate and release.",
-            "On each clean native host run cargo binstall regentic without overrides. Record OS, architecture, version, official download path and both installed hashes. Reject compilation, quick-install, other publishers or wrong architectures.",
-            "On each target repeat in a fresh prefix with the exact version and crate-meta-data strategy. Both hashes match the official archive again. Run regentic --help, regentic doctor and regentic serve and open the bundled Studio.",
-            "Try demo, start a new assessment, confirm read-only scope and run it. Verify seven results with two passes, one failure and four insufficient records. The late-31 finding shows 31 days against a 30-day limit.",
-            "An independent verifier can trace the run, approval, release files, registry entry and all six install and demo results to one revision. Local staging, fixtures, documentation, metadata, draft releases and temporary artifacts alone cannot close the issue.",
-            "Simulating an unavailable archive leaves the installation empty and offers retry. Keyboard users can complete the simulated journey at desktop and mobile widths without horizontal scrolling."
-          ],
-          "screens": [
-            {
-              "title": "Install Regentic",
-              "detail": "Choose a representative platform and simulate automatic discovery for version 0.1.1. A missing archive stops installation and offers retry.",
-              "fields": [
-                "Platform",
-                "Archive availability"
-              ],
-              "actions": [
-                {
-                  "label": "Simulate install",
-                  "next": 1
-                }
-              ]
-            },
-            {
-              "title": "Verify installation",
-              "detail": "Review the official archive and both matching executable hashes before starting the bundled server.",
-              "fields": [
-                "Archive",
-                "regentic",
-                "admission"
-              ],
-              "actions": [
-                {
-                  "label": "Start Studio",
-                  "next": 2
-                },
-                {
-                  "label": "Install",
-                  "next": 0
-                }
-              ]
-            },
-            {
-              "title": "Studio",
-              "detail": "An empty local workspace offers the synthetic policy demo.",
-              "fields": [
-                "Workspace"
-              ],
-              "actions": [
-                {
-                  "label": "Try demo",
-                  "next": 3
-                },
-                {
-                  "label": "Install",
-                  "next": 0
-                }
-              ]
-            },
-            {
-              "title": "Review evidence",
-              "detail": "Inspect seven synthetic access reviews and confirm read-only scope.",
-              "fields": [
-                "Read-only scope"
-              ],
-              "actions": [
-                {
-                  "label": "Run assessment",
-                  "next": 4
-                },
-                {
-                  "label": "Studio",
-                  "next": 2
-                }
-              ]
-            },
-            {
-              "title": "Assessment results",
-              "detail": "Inspect late-31 and missing-31 alongside the seven-record breakdown.",
-              "fields": [
-                "Outcome",
-                "Record",
-                "Reason"
-              ],
-              "actions": [
-                {
-                  "label": "Review evidence",
-                  "next": 3
-                },
-                {
-                  "label": "Install",
-                  "next": 0
-                }
-              ]
-            }
-          ],
-          "additionalInstructions": "This is the third attempt to implement functioning binary distribution.\n\nThe first implementation task must create or modify the actual GitHub Actions workflow under .github/workflows/. A candidate containing no production release workflow changes must fail acceptance.\n\nDo not mistake local verification, source archives, CI artifacts or documentation for a completed public release.\n\nThe independent verifier must inspect the actual workflow execution and publicly downloadable release assets.\n\nIf Forgegentic cannot modify, execute or monitor GitHub Actions workflows, explicitly identify this as a missing Forgegentic capability. Do not work around it by reducing Regentic's acceptance requirements.\n\nRemove the simulated installation prototype and its mobile keyboard acceptance criterion from this bug fix. They are unrelated to release automation. Retain existing Studio usability regression tests.\n\nProceed directly to implementation. Request operator intervention only for genuine permission, licensing, infrastructure or approval blockers.",
-          "priorRounds": [],
-          "clarifications": [
-            {
-              "question": "Is 0.1.1 still available and approved after checking GitHub tags, releases and the crates.io index, or must the owner reserve a new version?",
-              "answer": "Prefer version 0.1.1 if it remains available on crates.io and has not already been used for a different public GitHub release.\n\nIf it is unavailable, select the next unused patch version. Verify live registry and GitHub availability before promotion.\n\nI approve this version-selection approach. Do not initiate another discovery round solely to select a version."
-            },
-            {
-              "question": "Who will supply the outstanding review decisions and licensing clearance described in docs/release.md, independently verify the candidate and authorize promotion?",
-              "answer": "Locate existing independent review decisions in Forgegentic's mission history. Assign a separate verifier agent to validate the release candidate and outstanding acceptance checks.\n\nUse the existing owner-approved licence if documented. If licensing clearance remains outstanding, present the precise decision required without blocking unrelated release preparation.\n\nI will provide final product acceptance and authorise promotion of the independently verified release candidate.\n\nComplete all possible preparation before asking me for these decisions."
-            },
-            {
-              "question": "Which protected environment and workflow are registered with crates.io, and which native hosts are available for all six installs, especially Windows ARM64?",
-              "answer": "Use .github/workflows/release.yml and the protected GitHub environment named release for crates.io Trusted Publishing.\n\nVerify whether the existing publisher registration matches these values. If configuration is missing, provide the exact operator setup instructions.\n\nUse the following candidate GitHub-hosted runners, subject to availability and architecture verification:\n- macos-15: Apple Silicon\n- macos-15-intel: Intel Mac\n- windows-11-arm: Windows ARM64\n- windows-2025: Windows x64 build and runtime verification, supplemented by Windows desktop compatibility testing\n- ubuntu-22.04-arm: Linux ARM64\n- ubuntu-22.04: Linux x64\n\nReuse verified binaries and retry failed jobs independently. Do not silently defer any target."
-            }
-          ],
-          "createdAt": "2026-12-24T17:50:19.352Z",
-          "artifact": {
-            "ideaId": "1a008532-cc50-453c-a3c0-f7ea9b2fdc2b",
-            "revision": 1,
-            "specSha256": "475c669f757ecca1e82f4ef5f125c7e3ed6d27c08788d99f7ab33af1994163d3",
-            "kind": "design",
-            "digest": "083dc75e988561ffbcb2e828e01c9878dbd7cd4d34e16a8b797409a845f6ab72",
-            "designSha256": "dd26ff1cbe4572052389440c2b116bd565c4b08d3d834a89a49d7783df2e2400"
-          },
-          "digest": "083dc75e988561ffbcb2e828e01c9878dbd7cd4d34e16a8b797409a845f6ab72"
-        },
         "history": [
           {
             "description": "# REG-08B — Implement missing GitHub binary release and publication workflows\n\n**Priority: P0 — Release blocker**\n\n**Repository:** https://github.com/profitgrowinginnovator/regentic\n\n## Problem\n\nThe previous two release-related changes have not implemented actual release automation.\n\nThe existing `.github/workflows/forgegentic-release.yml` only produces a verified source artifact. It does not create a public GitHub Release containing precompiled binaries or publish the corresponding crate to crates.io.\n\nLocal staging scripts, updated Cargo.toml metadata, documentation and successful Forgegentic verification are insufficient to resolve this defect.\n\n## Required implementation\n\nCreate a dedicated production release workflow, preferably `.github/workflows/release.yml`, while preserving existing Forgegentic verification workflows.\n\n### 1. Binary build matrix\n\nBuild and package both the regentic and admission executables for all six targets:\n\n- aarch64-apple-darwin\n- x86_64-apple-darwin\n- aarch64-pc-windows-msvc\n- x86_64-pc-windows-msvc\n- aarch64-unknown-linux-gnu\n- x86_64-unknown-linux-gnu\n\nUse native GitHub runners or verified compatible build environments. Reuse the existing staging and reconciliation scripts where appropriate.\n\n### 2. Release assets\n\nGenerate six archives using the naming convention already defined in Cargo.toml.\n\nUse tar.gz for macOS and Linux and ZIP for Windows.\n\nPlace both executables at the archive root, with .exe extensions on Windows.\n\nGenerate SHA256SUMS and a release manifest identifying the exact commit, version, target and artifact digests.\n\n### 3. GitHub Release publication\n\nImplement a protected release-promotion job with the necessary GitHub permissions.\n\nAfter independent verification and explicit operator approval:\n\n- Create the matching semantic version tag.\n- Create the actual GitHub Release.\n- Upload all six binary archives.\n- Upload checksums and release notes.\n- Verify the public download URLs match Cargo Binstall metadata.\n\nUploading GitHub Actions artifacts alone is not sufficient.\n\n### 4. Crates.io publication\n\nPublish the matching crate using the existing authorised crates.io publishing configuration.\n\nPrefer Trusted Publishing with GitHub OIDC. Identify any configuration the operator must complete.\n\nEnsure all official GitHub binary assets are publicly accessible before publishing the matching crate version.\n\n### 5. Public installation verification\n\nAfter publication, independently run:\n\n```bash\ncargo binstall regentic\nregentic serve\n```\n\nVerify that Cargo Binstall downloads the official native binary rather than compiling source or using a third-party substitute.\n\nTest all six target architectures, both executable hashes, Regentic Studio startup and the bundled demonstration.\n\n## Mandatory acceptance criteria\n\n- At least one dedicated GitHub binary release workflow has been committed.\n- The actual workflow has executed successfully.\n- Six native binary archives are available in the public GitHub Release.\n- The corresponding version is published to crates.io.\n- Cargo Binstall automatically discovers and installs the correct official binary.\n- Existing Regentic functionality and regression tests remain intact.\n- The independent verifier records actual workflow, release, crate and installation evidence.\n- No unsupported or unverified target is represented as successfully tested.\n\n## Explicit rejection conditions\n\nReject the implementation if it only changes Cargo.toml, documentation, local scripts or test fixtures without implementing and executing the release workflow.\n\nReject completion if the binaries exist only as temporary GitHub Actions artifacts.\n\nReject completion if the release is still a draft, or Cargo Binstall falls back to source compilation.\n\nIf operator approval, registry permissions or runner availability prevents publication, report the exact blocker and keep the idea open until resolved.\n\nDo not create another interactive prototype. This is a release engineering defect.",
@@ -8472,10 +8128,363 @@
             ],
             "reason": "not a bug fix the way this is going",
             "recordedAt": "2026-12-24T18:03:57.668Z"
+          },
+          {
+            "lifecycle": "stopped",
+            "description": "# REG-08B — Implement missing GitHub binary release and publication workflows\n\n**Priority: P0 — Release blocker**\n\n**Repository:** https://github.com/profitgrowinginnovator/regentic\n\n## Problem\n\nThe previous two release-related changes have not implemented actual release automation.\n\nThe existing `.github/workflows/forgegentic-release.yml` only produces a verified source artifact. It does not create a public GitHub Release containing precompiled binaries or publish the corresponding crate to crates.io.\n\nLocal staging scripts, updated Cargo.toml metadata, documentation and successful Forgegentic verification are insufficient to resolve this defect.\n\n## Required implementation\n\nCreate a dedicated production release workflow, preferably `.github/workflows/release.yml`, while preserving existing Forgegentic verification workflows.\n\n### 1. Binary build matrix\n\nBuild and package both the regentic and admission executables for all six targets:\n\n- aarch64-apple-darwin\n- x86_64-apple-darwin\n- aarch64-pc-windows-msvc\n- x86_64-pc-windows-msvc\n- aarch64-unknown-linux-gnu\n- x86_64-unknown-linux-gnu\n\nUse native GitHub runners or verified compatible build environments. Reuse the existing staging and reconciliation scripts where appropriate.\n\n### 2. Release assets\n\nGenerate six archives using the naming convention already defined in Cargo.toml.\n\nUse tar.gz for macOS and Linux and ZIP for Windows.\n\nPlace both executables at the archive root, with .exe extensions on Windows.\n\nGenerate SHA256SUMS and a release manifest identifying the exact commit, version, target and artifact digests.\n\n### 3. GitHub Release publication\n\nImplement a protected release-promotion job with the necessary GitHub permissions.\n\nAfter independent verification and explicit operator approval:\n\n- Create the matching semantic version tag.\n- Create the actual GitHub Release.\n- Upload all six binary archives.\n- Upload checksums and release notes.\n- Verify the public download URLs match Cargo Binstall metadata.\n\nUploading GitHub Actions artifacts alone is not sufficient.\n\n### 4. Crates.io publication\n\nPublish the matching crate using the existing authorised crates.io publishing configuration.\n\nPrefer Trusted Publishing with GitHub OIDC. Identify any configuration the operator must complete.\n\nEnsure all official GitHub binary assets are publicly accessible before publishing the matching crate version.\n\n### 5. Public installation verification\n\nAfter publication, independently run:\n\n```bash\ncargo binstall regentic\nregentic serve\n```\n\nVerify that Cargo Binstall downloads the official native binary rather than compiling source or using a third-party substitute.\n\nTest all six target architectures, both executable hashes, Regentic Studio startup and the bundled demonstration.\n\n## Mandatory acceptance criteria\n\n- At least one dedicated GitHub binary release workflow has been committed.\n- The actual workflow has executed successfully.\n- Six native binary archives are available in the public GitHub Release.\n- The corresponding version is published to crates.io.\n- Cargo Binstall automatically discovers and installs the correct official binary.\n- Existing Regentic functionality and regression tests remain intact.\n- The independent verifier records actual workflow, release, crate and installation evidence.\n- No unsupported or unverified target is represented as successfully tested.\n\n## Explicit rejection conditions\n\nReject the implementation if it only changes Cargo.toml, documentation, local scripts or test fixtures without implementing and executing the release workflow.\n\nReject completion if the binaries exist only as temporary GitHub Actions artifacts.\n\nReject completion if the release is still a draft, or Cargo Binstall falls back to source compilation.\n\nIf operator approval, registry permissions or runner availability prevents publication, report the exact blocker and keep the idea open until resolved.\n\nDo not create another interactive prototype. This is a release engineering defect.",
+            "discovery": {
+              "status": "passed",
+              "runId": "1e1c220a-afef-46bd-8c56-a70bf58d8d47",
+              "deadline": 1798134875686,
+              "result": {
+                "requirements": [
+                  "REG-08B is a P0 release blocker. Commit and successfully run a dedicated production GitHub Actions workflow, preferably .github/workflows/release.yml. Preserve both Forgegentic workflows and existing Regentic behavior and regression checks.",
+                  "Build locked release binaries regentic and admission from one clean pinned revision in read-only jobs on native or verified compatible runners. Reuse tools/stage.mjs staging and inspection where compatible.",
+                  "Cover aarch64-apple-darwin, x86_64-apple-darwin, aarch64-pc-windows-msvc, x86_64-pc-windows-msvc, aarch64-unknown-linux-gnu and x86_64-unknown-linux-gnu.",
+                  "Package regentic-v{version}-{target}.tar.gz for macOS and Linux and regentic-v{version}-{target}.zip for Windows. Put both binaries directly at archive root with .exe on Windows only.",
+                  "Generate SHA256SUMS, release notes and a manifest binding commit, version, targets, archives, both executable digests per target and packaged crate digest. Independently reconcile against the approved files before promotion.",
+                  "Require independent verification and explicit operator approval of the revision, workflow, version and digests in a protected environment. Restrict contents write and registry identity to protected release jobs.",
+                  "Tag the approved commit v{version}, create the matching GitHub Release and publish all six archives, checksums, manifest and notes. Verify anonymous downloads and bytes at every Cargo Binstall metadata path before crate publication.",
+                  "Publish the identical version to crates.io using existing authorized configuration. Prefer Trusted Publishing with GitHub OIDC and id-token write. Document owner setup for the exact repository, workflow filename, protected environment, reviewers and runners.",
+                  "Independently verify public installation on every native target, including provenance, both installed hashes, Studio startup and the embedded demo. Retain workflow, release, registry and per-host installation evidence.",
+                  "Keep the issue open on missing approval, permissions, unavailable runners or incomplete evidence. Record the exact failed step, target, cause and required intervention. Never report unsupported or untested targets as passing.",
+                  "After interruption reconcile remote digests and resume only missing approved operations. Stop on conflicts without replacing assets, moving tags or yanking versions."
+                ],
+                "assumptions": [
+                  "First-time users are policy reviewers with Cargo and Cargo Binstall who want to install the official native package and run a synthetic assessment without building Rust source.",
+                  "At the pinned revision Cargo declares 0.1.1. Documentation records 0.1.0 on the registry and 0.1.1 on hold. Live availability and release authorization remain unconfirmed.",
+                  "PR 8 and 9 receipts cover code, functional, security and performance checks. The existing release workflow archives source. Neither receipt establishes public binary delivery.",
+                  "The interactive design models the installation journey with fictional results only. No new Studio interface or release dashboard is required for this engineering fix."
+                ],
+                "questions": [
+                  "Is 0.1.1 still available and approved after checking GitHub tags, releases and the crates.io index, or must the owner reserve a new version?",
+                  "Who will supply the outstanding review decisions and licensing clearance described in docs/release.md, independently verify the candidate and authorize promotion?",
+                  "Which protected environment and workflow are registered with crates.io, and which native hosts are available for all six installs, especially Windows ARM64?"
+                ],
+                "acceptance": [
+                  "A recorded successful production workflow run points to the committed workflow and approved SHA. Both existing verification workflows remain intact and the regression suite passes.",
+                  "Inspection of the six downloaded archives confirms the expected formats, root filenames and machine architectures. Independent SHA-256 calculations agree with SHA256SUMS and manifest entries for archives and both binaries.",
+                  "Withhold approval, remove a target or corrupt a checksum in separate rehearsals. Each prevents promotion and identifies the unmet condition.",
+                  "The public non-draft release tag resolves to the approved commit. All six metadata-derived archive paths, checksums, manifest and notes download without authentication. A missing public archive blocks registry publication.",
+                  "Registry publication follows successful public asset verification. The non-yanked version, registry checksum and packaged Binstall metadata match the approved crate and release.",
+                  "On each clean native host run cargo binstall regentic without overrides. Record OS, architecture, version, official download path and both installed hashes. Reject compilation, quick-install, other publishers or wrong architectures.",
+                  "On each target repeat in a fresh prefix with the exact version and crate-meta-data strategy. Both hashes match the official archive again. Run regentic --help, regentic doctor and regentic serve and open the bundled Studio.",
+                  "Try demo, start a new assessment, confirm read-only scope and run it. Verify seven results with two passes, one failure and four insufficient records. The late-31 finding shows 31 days against a 30-day limit.",
+                  "An independent verifier can trace the run, approval, release files, registry entry and all six install and demo results to one revision. Local staging, fixtures, documentation, metadata, draft releases and temporary artifacts alone cannot close the issue.",
+                  "Simulating an unavailable archive leaves the installation empty and offers retry. Keyboard users can complete the simulated journey at desktop and mobile widths without horizontal scrolling."
+                ],
+                "screens": [
+                  {
+                    "title": "Install Regentic",
+                    "detail": "Choose a representative platform and simulate automatic discovery for version 0.1.1. A missing archive stops installation and offers retry.",
+                    "fields": [
+                      "Platform",
+                      "Archive availability"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Simulate install",
+                        "next": 1
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Verify installation",
+                    "detail": "Review the official archive and both matching executable hashes before starting the bundled server.",
+                    "fields": [
+                      "Archive",
+                      "regentic",
+                      "admission"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Start Studio",
+                        "next": 2
+                      },
+                      {
+                        "label": "Install",
+                        "next": 0
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Studio",
+                    "detail": "An empty local workspace offers the synthetic policy demo.",
+                    "fields": [
+                      "Workspace"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Try demo",
+                        "next": 3
+                      },
+                      {
+                        "label": "Install",
+                        "next": 0
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review evidence",
+                    "detail": "Inspect seven synthetic access reviews and confirm read-only scope.",
+                    "fields": [
+                      "Read-only scope"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Run assessment",
+                        "next": 4
+                      },
+                      {
+                        "label": "Studio",
+                        "next": 2
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Assessment results",
+                    "detail": "Inspect late-31 and missing-31 alongside the seven-record breakdown.",
+                    "fields": [
+                      "Outcome",
+                      "Record",
+                      "Reason"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Review evidence",
+                        "next": 3
+                      },
+                      {
+                        "label": "Install",
+                        "next": 0
+                      }
+                    ]
+                  }
+                ],
+                "journey": [
+                  {
+                    "action": "Simulate install",
+                    "expect": "Both executables verified"
+                  },
+                  {
+                    "action": "Start Studio",
+                    "expect": "No assessments yet"
+                  },
+                  {
+                    "action": "Try demo",
+                    "expect": "Quarterly access review"
+                  },
+                  {
+                    "action": "Confirm read-only scope",
+                    "expect": "Ready to assess"
+                  },
+                  {
+                    "action": "Run assessment",
+                    "expect": "7 results"
+                  },
+                  {
+                    "action": "View finding",
+                    "expect": "31 days exceeds the 30-day limit"
+                  }
+                ],
+                "design": {
+                  "kind": "generated",
+                  "name": "Generated design",
+                  "sha256": "dd26ff1cbe4572052389440c2b116bd565c4b08d3d834a89a49d7783df2e2400"
+                }
+              }
+            },
+            "additionalInstructions": "This is the third attempt to implement functioning binary distribution.\n\nThe first implementation task must create or modify the actual GitHub Actions workflow under .github/workflows/. A candidate containing no production release workflow changes must fail acceptance.\n\nDo not mistake local verification, source archives, CI artifacts or documentation for a completed public release.\n\nThe independent verifier must inspect the actual workflow execution and publicly downloadable release assets.\n\nIf Forgegentic cannot modify, execute or monitor GitHub Actions workflows, explicitly identify this as a missing Forgegentic capability. Do not work around it by reducing Regentic's acceptance requirements.\n\nRemove the simulated installation prototype and its mobile keyboard acceptance criterion from this bug fix. They are unrelated to release automation. Retain existing Studio usability regression tests.\n\nProceed directly to implementation. Request operator intervention only for genuine permission, licensing, infrastructure or approval blockers.",
+            "answers": [
+              "Prefer version 0.1.1 if it remains available on crates.io and has not already been used for a different public GitHub release.\n\nIf it is unavailable, select the next unused patch version. Verify live registry and GitHub availability before promotion.\n\nI approve this version-selection approach. Do not initiate another discovery round solely to select a version.",
+              "Locate existing independent review decisions in Forgegentic's mission history. Assign a separate verifier agent to validate the release candidate and outstanding acceptance checks.\n\nUse the existing owner-approved licence if documented. If licensing clearance remains outstanding, present the precise decision required without blocking unrelated release preparation.\n\nI will provide final product acceptance and authorise promotion of the independently verified release candidate.\n\nComplete all possible preparation before asking me for these decisions.",
+              "Use .github/workflows/release.yml and the protected GitHub environment named release for crates.io Trusted Publishing.\n\nVerify whether the existing publisher registration matches these values. If configuration is missing, provide the exact operator setup instructions.\n\nUse the following candidate GitHub-hosted runners, subject to availability and architecture verification:\n- macos-15: Apple Silicon\n- macos-15-intel: Intel Mac\n- windows-11-arm: Windows ARM64\n- windows-2025: Windows x64 build and runtime verification, supplemented by Windows desktop compatibility testing\n- ubuntu-22.04-arm: Linux ARM64\n- ubuntu-22.04: Linux x64\n\nReuse verified binaries and retry failed jobs independently. Do not silently defer any target."
+            ],
+            "reason": "this should be a bug fix to make binstall work",
+            "recordedAt": "2026-12-24T18:26:29.603Z"
           }
         ],
-        "lifecycle": "stopped",
-        "reason": "not a bug fix the way this is going"
+        "lifecycle": "rework",
+        "reason": "this should be a bug fix to make binstall work",
+        "prototypeHistory": [
+          {
+            "id": "6d12d053-dfd6-4db9-b054-ba55f84fa9e1",
+            "revision": 1,
+            "source": "1e1c220a-afef-46bd-8c56-a70bf58d8d47",
+            "title": "beinstall still not working",
+            "brief": "# REG-08B — Implement missing GitHub binary release and publication workflows\n\n**Priority: P0 — Release blocker**\n\n**Repository:** https://github.com/profitgrowinginnovator/regentic\n\n## Problem\n\nThe previous two release-related changes have not implemented actual release automation.\n\nThe existing `.github/workflows/forgegentic-release.yml` only produces a verified source artifact. It does not create a public GitHub Release containing precompiled binaries or publish the corresponding crate to crates.io.\n\nLocal staging scripts, updated Cargo.toml metadata, documentation and successful Forgegentic verification are insufficient to resolve this defect.\n\n## Required implementation\n\nCreate a dedicated production release workflow, preferably `.github/workflows/release.yml`, while preserving existing Forgegentic verification workflows.\n\n### 1. Binary build matrix\n\nBuild and package both the regentic and admission executables for all six targets:\n\n- aarch64-apple-darwin\n- x86_64-apple-darwin\n- aarch64-pc-windows-msvc\n- x86_64-pc-windows-msvc\n- aarch64-unknown-linux-gnu\n- x86_64-unknown-linux-gnu\n\nUse native GitHub runners or verified compatible build environments. Reuse the existing staging and reconciliation scripts where appropriate.\n\n### 2. Release assets\n\nGenerate six archives using the naming convention already defined in Cargo.toml.\n\nUse tar.gz for macOS and Linux and ZIP for Windows.\n\nPlace both executables at the archive root, with .exe extensions on Windows.\n\nGenerate SHA256SUMS and a release manifest identifying the exact commit, version, target and artifact digests.\n\n### 3. GitHub Release publication\n\nImplement a protected release-promotion job with the necessary GitHub permissions.\n\nAfter independent verification and explicit operator approval:\n\n- Create the matching semantic version tag.\n- Create the actual GitHub Release.\n- Upload all six binary archives.\n- Upload checksums and release notes.\n- Verify the public download URLs match Cargo Binstall metadata.\n\nUploading GitHub Actions artifacts alone is not sufficient.\n\n### 4. Crates.io publication\n\nPublish the matching crate using the existing authorised crates.io publishing configuration.\n\nPrefer Trusted Publishing with GitHub OIDC. Identify any configuration the operator must complete.\n\nEnsure all official GitHub binary assets are publicly accessible before publishing the matching crate version.\n\n### 5. Public installation verification\n\nAfter publication, independently run:\n\n```bash\ncargo binstall regentic\nregentic serve\n```\n\nVerify that Cargo Binstall downloads the official native binary rather than compiling source or using a third-party substitute.\n\nTest all six target architectures, both executable hashes, Regentic Studio startup and the bundled demonstration.\n\n## Mandatory acceptance criteria\n\n- At least one dedicated GitHub binary release workflow has been committed.\n- The actual workflow has executed successfully.\n- Six native binary archives are available in the public GitHub Release.\n- The corresponding version is published to crates.io.\n- Cargo Binstall automatically discovers and installs the correct official binary.\n- Existing Regentic functionality and regression tests remain intact.\n- The independent verifier records actual workflow, release, crate and installation evidence.\n- No unsupported or unverified target is represented as successfully tested.\n\n## Explicit rejection conditions\n\nReject the implementation if it only changes Cargo.toml, documentation, local scripts or test fixtures without implementing and executing the release workflow.\n\nReject completion if the binaries exist only as temporary GitHub Actions artifacts.\n\nReject completion if the release is still a draft, or Cargo Binstall falls back to source compilation.\n\nIf operator approval, registry permissions or runner availability prevents publication, report the exact blocker and keep the idea open until resolved.\n\nDo not create another interactive prototype. This is a release engineering defect.",
+            "steps": [
+              "REG-08B is a P0 release blocker. Commit and successfully run a dedicated production GitHub Actions workflow, preferably .github/workflows/release.yml. Preserve both Forgegentic workflows and existing Regentic behavior and regression checks.",
+              "Build locked release binaries regentic and admission from one clean pinned revision in read-only jobs on native or verified compatible runners. Reuse tools/stage.mjs staging and inspection where compatible.",
+              "Cover aarch64-apple-darwin, x86_64-apple-darwin, aarch64-pc-windows-msvc, x86_64-pc-windows-msvc, aarch64-unknown-linux-gnu and x86_64-unknown-linux-gnu.",
+              "Package regentic-v{version}-{target}.tar.gz for macOS and Linux and regentic-v{version}-{target}.zip for Windows. Put both binaries directly at archive root with .exe on Windows only.",
+              "Generate SHA256SUMS, release notes and a manifest binding commit, version, targets, archives, both executable digests per target and packaged crate digest. Independently reconcile against the approved files before promotion.",
+              "Require independent verification and explicit operator approval of the revision, workflow, version and digests in a protected environment. Restrict contents write and registry identity to protected release jobs.",
+              "Tag the approved commit v{version}, create the matching GitHub Release and publish all six archives, checksums, manifest and notes. Verify anonymous downloads and bytes at every Cargo Binstall metadata path before crate publication.",
+              "Publish the identical version to crates.io using existing authorized configuration. Prefer Trusted Publishing with GitHub OIDC and id-token write. Document owner setup for the exact repository, workflow filename, protected environment, reviewers and runners.",
+              "Independently verify public installation on every native target, including provenance, both installed hashes, Studio startup and the embedded demo. Retain workflow, release, registry and per-host installation evidence.",
+              "Keep the issue open on missing approval, permissions, unavailable runners or incomplete evidence. Record the exact failed step, target, cause and required intervention. Never report unsupported or untested targets as passing.",
+              "After interruption reconcile remote digests and resume only missing approved operations. Stop on conflicts without replacing assets, moving tags or yanking versions."
+            ],
+            "journey": [
+              {
+                "action": "Simulate install",
+                "expect": "Both executables verified"
+              },
+              {
+                "action": "Start Studio",
+                "expect": "No assessments yet"
+              },
+              {
+                "action": "Try demo",
+                "expect": "Quarterly access review"
+              },
+              {
+                "action": "Confirm read-only scope",
+                "expect": "Ready to assess"
+              },
+              {
+                "action": "Run assessment",
+                "expect": "7 results"
+              },
+              {
+                "action": "View finding",
+                "expect": "31 days exceeds the 30-day limit"
+              }
+            ],
+            "design": {
+              "kind": "generated",
+              "name": "Generated design",
+              "sha256": "dd26ff1cbe4572052389440c2b116bd565c4b08d3d834a89a49d7783df2e2400"
+            },
+            "acceptance": [
+              "A recorded successful production workflow run points to the committed workflow and approved SHA. Both existing verification workflows remain intact and the regression suite passes.",
+              "Inspection of the six downloaded archives confirms the expected formats, root filenames and machine architectures. Independent SHA-256 calculations agree with SHA256SUMS and manifest entries for archives and both binaries.",
+              "Withhold approval, remove a target or corrupt a checksum in separate rehearsals. Each prevents promotion and identifies the unmet condition.",
+              "The public non-draft release tag resolves to the approved commit. All six metadata-derived archive paths, checksums, manifest and notes download without authentication. A missing public archive blocks registry publication.",
+              "Registry publication follows successful public asset verification. The non-yanked version, registry checksum and packaged Binstall metadata match the approved crate and release.",
+              "On each clean native host run cargo binstall regentic without overrides. Record OS, architecture, version, official download path and both installed hashes. Reject compilation, quick-install, other publishers or wrong architectures.",
+              "On each target repeat in a fresh prefix with the exact version and crate-meta-data strategy. Both hashes match the official archive again. Run regentic --help, regentic doctor and regentic serve and open the bundled Studio.",
+              "Try demo, start a new assessment, confirm read-only scope and run it. Verify seven results with two passes, one failure and four insufficient records. The late-31 finding shows 31 days against a 30-day limit.",
+              "An independent verifier can trace the run, approval, release files, registry entry and all six install and demo results to one revision. Local staging, fixtures, documentation, metadata, draft releases and temporary artifacts alone cannot close the issue.",
+              "Simulating an unavailable archive leaves the installation empty and offers retry. Keyboard users can complete the simulated journey at desktop and mobile widths without horizontal scrolling."
+            ],
+            "screens": [
+              {
+                "title": "Install Regentic",
+                "detail": "Choose a representative platform and simulate automatic discovery for version 0.1.1. A missing archive stops installation and offers retry.",
+                "fields": [
+                  "Platform",
+                  "Archive availability"
+                ],
+                "actions": [
+                  {
+                    "label": "Simulate install",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "title": "Verify installation",
+                "detail": "Review the official archive and both matching executable hashes before starting the bundled server.",
+                "fields": [
+                  "Archive",
+                  "regentic",
+                  "admission"
+                ],
+                "actions": [
+                  {
+                    "label": "Start Studio",
+                    "next": 2
+                  },
+                  {
+                    "label": "Install",
+                    "next": 0
+                  }
+                ]
+              },
+              {
+                "title": "Studio",
+                "detail": "An empty local workspace offers the synthetic policy demo.",
+                "fields": [
+                  "Workspace"
+                ],
+                "actions": [
+                  {
+                    "label": "Try demo",
+                    "next": 3
+                  },
+                  {
+                    "label": "Install",
+                    "next": 0
+                  }
+                ]
+              },
+              {
+                "title": "Review evidence",
+                "detail": "Inspect seven synthetic access reviews and confirm read-only scope.",
+                "fields": [
+                  "Read-only scope"
+                ],
+                "actions": [
+                  {
+                    "label": "Run assessment",
+                    "next": 4
+                  },
+                  {
+                    "label": "Studio",
+                    "next": 2
+                  }
+                ]
+              },
+              {
+                "title": "Assessment results",
+                "detail": "Inspect late-31 and missing-31 alongside the seven-record breakdown.",
+                "fields": [
+                  "Outcome",
+                  "Record",
+                  "Reason"
+                ],
+                "actions": [
+                  {
+                    "label": "Review evidence",
+                    "next": 3
+                  },
+                  {
+                    "label": "Install",
+                    "next": 0
+                  }
+                ]
+              }
+            ],
+            "additionalInstructions": "This is the third attempt to implement functioning binary distribution.\n\nThe first implementation task must create or modify the actual GitHub Actions workflow under .github/workflows/. A candidate containing no production release workflow changes must fail acceptance.\n\nDo not mistake local verification, source archives, CI artifacts or documentation for a completed public release.\n\nThe independent verifier must inspect the actual workflow execution and publicly downloadable release assets.\n\nIf Forgegentic cannot modify, execute or monitor GitHub Actions workflows, explicitly identify this as a missing Forgegentic capability. Do not work around it by reducing Regentic's acceptance requirements.\n\nRemove the simulated installation prototype and its mobile keyboard acceptance criterion from this bug fix. They are unrelated to release automation. Retain existing Studio usability regression tests.\n\nProceed directly to implementation. Request operator intervention only for genuine permission, licensing, infrastructure or approval blockers.",
+            "priorRounds": [],
+            "clarifications": [
+              {
+                "question": "Is 0.1.1 still available and approved after checking GitHub tags, releases and the crates.io index, or must the owner reserve a new version?",
+                "answer": "Prefer version 0.1.1 if it remains available on crates.io and has not already been used for a different public GitHub release.\n\nIf it is unavailable, select the next unused patch version. Verify live registry and GitHub availability before promotion.\n\nI approve this version-selection approach. Do not initiate another discovery round solely to select a version."
+              },
+              {
+                "question": "Who will supply the outstanding review decisions and licensing clearance described in docs/release.md, independently verify the candidate and authorize promotion?",
+                "answer": "Locate existing independent review decisions in Forgegentic's mission history. Assign a separate verifier agent to validate the release candidate and outstanding acceptance checks.\n\nUse the existing owner-approved licence if documented. If licensing clearance remains outstanding, present the precise decision required without blocking unrelated release preparation.\n\nI will provide final product acceptance and authorise promotion of the independently verified release candidate.\n\nComplete all possible preparation before asking me for these decisions."
+              },
+              {
+                "question": "Which protected environment and workflow are registered with crates.io, and which native hosts are available for all six installs, especially Windows ARM64?",
+                "answer": "Use .github/workflows/release.yml and the protected GitHub environment named release for crates.io Trusted Publishing.\n\nVerify whether the existing publisher registration matches these values. If configuration is missing, provide the exact operator setup instructions.\n\nUse the following candidate GitHub-hosted runners, subject to availability and architecture verification:\n- macos-15: Apple Silicon\n- macos-15-intel: Intel Mac\n- windows-11-arm: Windows ARM64\n- windows-2025: Windows x64 build and runtime verification, supplemented by Windows desktop compatibility testing\n- ubuntu-22.04-arm: Linux ARM64\n- ubuntu-22.04: Linux x64\n\nReuse verified binaries and retry failed jobs independently. Do not silently defer any target."
+              }
+            ],
+            "createdAt": "2026-12-24T17:50:19.352Z",
+            "artifact": {
+              "ideaId": "1a008532-cc50-453c-a3c0-f7ea9b2fdc2b",
+              "revision": 1,
+              "specSha256": "475c669f757ecca1e82f4ef5f125c7e3ed6d27c08788d99f7ab33af1994163d3",
+              "kind": "design",
+              "digest": "083dc75e988561ffbcb2e828e01c9878dbd7cd4d34e16a8b797409a845f6ab72",
+              "designSha256": "dd26ff1cbe4572052389440c2b116bd565c4b08d3d834a89a49d7783df2e2400"
+            },
+            "digest": "083dc75e988561ffbcb2e828e01c9878dbd7cd4d34e16a8b797409a845f6ab72"
+          }
+        ]
       }
     ]
   }
