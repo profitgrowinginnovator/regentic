@@ -94,5 +94,12 @@
     "githubChecks": [
       "https://github.com/profitgrowinginnovator/regentic/actions/runs/51388126057"
     ]
+  },
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/7",
+    "merge": "b2c97a7073ce5ff2d052084372c64d637b8c3b27",
+    "head": "3840cc80549aa22e6be7c35d3f68bbe18928809a",
+    "checks": [],
+    "githubChecks": []
   }
 ]

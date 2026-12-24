@@ -50,3 +50,4 @@ echo "R2-A/B/C/D/F passed"
 . forgegentic.verify/regulation.sh
 . forgegentic.verify/repository.sh
 REG_SIGNED="$tmp" sh forgegentic.verify/browser.sh
+node forgegentic.verify/launch.mjs "$bin"
