@@ -8539,6 +8539,201 @@
             ]
           }
         }
+      },
+      {
+        "priority": "High",
+        "id": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+        "sourceHistory": [
+          {
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "name": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "index": 0,
+            "version": 1,
+            "size": 26127,
+            "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 5299,
+                "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2344,
+                "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 3192,
+                "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 708,
+                "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 3166,
+                "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1448,
+                "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 6012,
+                "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 802,
+                "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-26T18:07:33.958Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "name": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "index": 0,
+            "version": 1,
+            "size": 26127,
+            "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 5299,
+                "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2344,
+                "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 3192,
+                "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 708,
+                "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 3166,
+                "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1448,
+                "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 6012,
+                "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 802,
+                "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-26T18:07:33.958Z"
+          }
+        ],
+        "files": [
+          "Regentic-01-Platform-Foundation.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "platform foundation",
+        "description": "See attached zip file",
+        "createdAt": "2026-12-26T18:07:34.627Z"
       }
     ]
   }
