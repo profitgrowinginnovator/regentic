@@ -6,7 +6,15 @@
         "id": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "name": "regentic",
         "repository": "https://github.com/profitgrowinginnovator/regentic",
-        "createdAt": "2026-12-22T18:08:08.226Z"
+        "createdAt": "2026-12-22T18:08:08.226Z",
+        "features": [
+          {
+            "id": "4c6aba71-b66c-416c-8aa8-55f8ede6ba6d",
+            "name": "Redesign Regentic on top of Fastgentic",
+            "detail": "We redesign Regentic to reuse fastgentic as the foundation for the platform",
+            "createdAt": "2026-12-26T18:11:08.318Z"
+          }
+        ]
       }
     ],
     "ideas": [
@@ -8738,7 +8746,8 @@
           "status": "running",
           "runId": "6ffa062f-6f29-4dab-a7b3-d62090cda54a",
           "deadline": 1798309262243
-        }
+        },
+        "featureId": "4c6aba71-b66c-416c-8aa8-55f8ede6ba6d"
       }
     ]
   }
