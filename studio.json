@@ -9787,7 +9787,11 @@
             "digest": "07a050850752e2ee6d364aae6b2ed40b0ed2b65f8d06c78fae0d515f4b8ea8e1",
             "designSha256": "ddb0c01afca0e4f2741c06147763868550cc2dbe51e81bde69f2b2fbd98a4e3f"
           },
-          "digest": "07a050850752e2ee6d364aae6b2ed40b0ed2b65f8d06c78fae0d515f4b8ea8e1"
+          "digest": "07a050850752e2ee6d364aae6b2ed40b0ed2b65f8d06c78fae0d515f4b8ea8e1",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-26T19:55:44.669Z"
+          }
         }
       }
     ]
