@@ -8733,7 +8733,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "platform foundation",
         "description": "See attached zip file",
-        "createdAt": "2026-12-26T18:07:34.627Z"
+        "createdAt": "2026-12-26T18:07:34.627Z",
+        "discovery": {
+          "status": "running",
+          "runId": "6ffa062f-6f29-4dab-a7b3-d62090cda54a",
+          "deadline": 1798309262243
+        }
       }
     ]
   }
