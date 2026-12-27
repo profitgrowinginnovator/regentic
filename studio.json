@@ -9793,6 +9793,202 @@
             "at": "2026-12-26T19:55:44.669Z"
           }
         }
+      },
+      {
+        "priority": "High",
+        "featureId": "4c6aba71-b66c-416c-8aa8-55f8ede6ba6d",
+        "id": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+        "sourceHistory": [
+          {
+            "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+            "name": "Regentic-02-Regulatory-Intelligence.zip",
+            "submission": "a418bbfe-5b71-4eca-93df-63d390b59f48",
+            "index": 0,
+            "version": 1,
+            "size": 25410,
+            "sha256": "59e747681ddeb9233c4aff9ec02537484f327684f988c9ff9ffd8ee5ffa9b768",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 5175,
+                "sha256": "23aa070cd3a44c71b93cada4b38de964c405916231b58e0fee07e62f30371e67"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2323,
+                "sha256": "bdfec65ed6bfd880fb80e86fec01c5f31469c00e3e5e4268457d445d0f02d532"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 2683,
+                "sha256": "3e30a543526aaef13093743c9d4ad554f04f269716f6befed9410959548fb56e"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 738,
+                "sha256": "6ef83ff013cc3ff4edb1e4a3bd22bc6b9dc1f38cf35b5fc86050b7f8e1013aac"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 2640,
+                "sha256": "97c4592fa5058fa13e14e94290199166db3115bbc1a36b046e6b5c3b19c5ae9d"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1459,
+                "sha256": "a7dde29160fbfe36599e89dfa5953860cfe92aa1ef17499f22e744d014ccdd46"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 5827,
+                "sha256": "372a257511dfce4a1e17e52512d827ec48dd02feda933cad941e7e0546a5846b"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "c6079d978cd3beb196d3a30a9a14918aa6617eb9b06d1fd203069e4b2b63307d"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 767,
+                "sha256": "c27fd1431a8ed252a411d770d74d61b61aecaf19d067aee098d0c2d60b98f77f"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-27T08:24:06.250Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+            "name": "Regentic-02-Regulatory-Intelligence.zip",
+            "submission": "a418bbfe-5b71-4eca-93df-63d390b59f48",
+            "index": 0,
+            "version": 1,
+            "size": 25410,
+            "sha256": "59e747681ddeb9233c4aff9ec02537484f327684f988c9ff9ffd8ee5ffa9b768",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 5175,
+                "sha256": "23aa070cd3a44c71b93cada4b38de964c405916231b58e0fee07e62f30371e67"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2323,
+                "sha256": "bdfec65ed6bfd880fb80e86fec01c5f31469c00e3e5e4268457d445d0f02d532"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 2683,
+                "sha256": "3e30a543526aaef13093743c9d4ad554f04f269716f6befed9410959548fb56e"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 738,
+                "sha256": "6ef83ff013cc3ff4edb1e4a3bd22bc6b9dc1f38cf35b5fc86050b7f8e1013aac"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 2640,
+                "sha256": "97c4592fa5058fa13e14e94290199166db3115bbc1a36b046e6b5c3b19c5ae9d"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1459,
+                "sha256": "a7dde29160fbfe36599e89dfa5953860cfe92aa1ef17499f22e744d014ccdd46"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 5827,
+                "sha256": "372a257511dfce4a1e17e52512d827ec48dd02feda933cad941e7e0546a5846b"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "c6079d978cd3beb196d3a30a9a14918aa6617eb9b06d1fd203069e4b2b63307d"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 767,
+                "sha256": "c27fd1431a8ed252a411d770d74d61b61aecaf19d067aee098d0c2d60b98f77f"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-27T08:24:06.250Z"
+          }
+        ],
+        "files": [
+          "Regentic-02-Regulatory-Intelligence.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "Regulatory intelligence",
+        "description": "See attached zip file",
+        "createdAt": "2026-12-27T08:24:07.039Z"
       }
     ]
   }
