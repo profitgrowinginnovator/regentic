@@ -11146,7 +11146,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "Regulatory intelligence",
         "description": "See attached zip file",
-        "createdAt": "2026-12-27T08:24:07.039Z"
+        "createdAt": "2026-12-27T08:24:07.039Z",
+        "discovery": {
+          "status": "running",
+          "runId": "c3bd2a20-72ce-486a-8183-192d0a28d8f7",
+          "deadline": 1798370614268
+        }
       },
       {
         "priority": "High",
