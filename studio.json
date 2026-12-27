@@ -12339,9 +12339,206 @@
         "description": "See attached zip file",
         "createdAt": "2026-12-27T08:24:10.539Z",
         "discovery": {
-          "status": "running",
+          "status": "passed",
           "runId": "42bb5715-d37e-4c25-a04c-13608c3de8ec",
-          "deadline": 1798404040937
+          "deadline": 1798404040937,
+          "result": {
+            "requirements": [
+              "Require accepted R2 including the working plan-review extension before R3 implementation. Pin clean current bases, preserve prior data, Studio journeys and CLI semantics, and obtain owner approval of a versioned Solution Contract with traceable scope, dependencies, risks, rights, budgets, recovery and acceptance.",
+              "R3-01 Let a first-time project assessor choose an authorised Forgegentic repository, exact revision and reviewed profile in Regentic Studio or CLI. Discover evidence automatically through qualified read-only GitHub API/Git and approved local checkout or archive adapters.",
+              "Approve paths, data rights, tools, external calls and resource ceilings before collection. Bind commit, tree or archive, file hashes and scope digest to an immutable snapshot. Require explicit selection of changed revisions. Never modify the original or follow escaping paths or unsafe links.",
+              "R3-02 Use signed registry collectors and locked qualified providers for actual source, configuration, workflows, dependency inventory and approved scan or test outputs. Support applicable CycloneDX, SARIF, JUnit and SLSA inputs. Validate semantics, coverage, provenance, subject, freshness, limitations and tool version before use.",
+              "Run native tools only in a separate bounded provider with allowlisted arguments, read-only mounts, writable scratch, deadlines, cleanup, resource caps and immutable redacted logs. Deny ambient network, secret paths, arbitrary commands and host sockets. Treat repository and model content as untrusted.",
+              "R3-03 Execute at least one deterministic native WASI P3 checker on a real reviewed control with typed evidence and versioned mappings. Separate deterministic results, agent proposals and qualified human applicability, mapping and manual decisions. Validators cannot authorise release.",
+              "Check explicit read-only workflow defaults allowing only approved job exceptions, verified protected review before release, commit-bound tests and fresh dependency inventory. Workflow text alone cannot establish branch protection.",
+              "Distinguish PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and reviewed NOT_APPLICABLE from errors, unavailable tools, cancellations and timeouts. Never pass unsupported, ambiguous, missing, stale, revoked, mismatched or unapproved evidence or controls.",
+              "Bind findings to control revision, subject, file anchor, evidence and checker digests, method version, decision history, rationale, limits, expiry and suggested action. Sign the complete canonical scoped report with profile. Avoid certification or broader legal claims.",
+              "R3-04 Use access-controlled Fastgentic retrieval and agent workers to propose cited mappings. Require reviewer-approved scope and expiring grants for reuse. Recheck amendments, revocation and expiry, cap freshness at source limits and retain provenance and impact history without bulk source dumps.",
+              "R3-05 Share authoritative validated actions and durable project state across Studio, API and CLI. Show collection progress, actionable findings, original evidence, review handoff, completed decisions, comparisons and redacted export with immutable historical runs. Keep tenant, project, role and verifier boundaries independent.",
+              "Use the existing Studio visual language with responsive navigation, labelled keyboard controls, visible focus, textual statuses, actionable empty and error messages and accessible recovery. Make scope, read-only access and the limits of each report clear.",
+              "Qualify and record exact Fastgentic contracts, versions, digests, tests and limitations for dispatch, providers, state, identity, secrets, flows, events, review queues, rendering and distribution. Fix shared gaps upstream or document approved temporary bridges with removal criteria. Preserve local one-command installation with a pinned host and signed components.",
+              "Reuse the existing async P3 runtime world and bounded versioned schemas. Bind host identity, tenant, execution, stage, scope, deadline, trace, idempotency and artifact hashes. Intersect all grants and use opaque secret handles. Reject guest overrides, unsigned, altered, incompatible, revoked, wrongly signed or unlocked components on admission and resume.",
+              "Lock compatible WIT, bindings, compiler and runtime. Verify manifest provenance, permissions, limits and conformance. For optional WAC packs compose offline by signed digest, validate imports and trust separation, retain constituent proofs, sign final graph and support atomic update and rollback without changing active pins.",
+              "Use bounded async dispatch with cancellation, backpressure and no locks across calls. Persist versions, checkpoints, digests, deadlines, event cursor, fenced leases and effect journal. Deduplicate deliveries, reconcile uncertain effects before retry and distinguish recorded replay from new inference. Never persist transient handles.",
+              "Coordinate one durable mission with isolated changes, a vertical journey first and bounded repairs. Record attempts, interventions, time, model and compute use, costs and blockers. Escalate repeated failures with exact command and decision needed. Require explicit approval for scope, trust, spend or disclosure changes. Exclude production access, publication and automated remediation.",
+              "Freeze approved inputs, contract, oracle, harness, candidate and dependency hashes outside builder control. Independently exercise real components with fresh controlled inputs from code through installation. Missing, flaky, skipped, failed, blocked, mock-only or self-reported mandatory results prevent readiness.",
+              "Deliver immutable schema-conforming evidence.json, checksums, traceability, signed preview install receipt, clean revisions, PR and CI references, reuse map, rights and security review, walkthrough, logs, limitations and failure-to-repair history. Retain restricted bytes privately and explain unknown metrics as null.",
+              "Record per case mapped requirements, expected and observed assertions, units and thresholds, commands, inputs, exit, toolchain and subject digests, runner role, environment, UTC times, elapsed milliseconds, attempt, status, errors, limits and accessible artifact references with SHA-256 and byte counts. Independently verify bytes and signatures beyond structural validation.",
+              "Require separate independent and owner decisions with identity and rationale on one immutable subject binding revisions, artifacts, approved criteria and pre-decision evidence, excluding decisions themselves. Preserve rejected or blocked decisions and reverify repairs under a new subject. Stop before R4 until both approve and no P0 remains. Stable release requires separate authorisation and all advertised native gates."
+            ],
+            "assumptions": [
+              "The pinned platform foundation receipt confirms prior checks. Acceptance of R2 with a real plan-review extension is unverified and blocks implementation.",
+              "The first user is a project assessor with approved read access. A separate qualified reviewer resolves manual cases. The prototype simulates both roles and illustrative revisions, never actual findings.",
+              "Apple Silicon macOS is the default review platform. The proposed operating targets are two working days to proof or escalation, two concurrent builders, three repair attempts per blocker and 15 minutes of daily owner input."
+            ],
+            "questions": [
+              "Which immutable R2 decision and install receipt demonstrate acceptance of the live plan-review extension?",
+              "Which Forgegentic commit, disposable comparison environment, paths, reviewers and external requests are approved?",
+              "Which profile versions, job exceptions, protection evidence, freshness windows, scanner versions and retention rights apply?",
+              "What compute, memory, model, network and spend ceilings apply, and does the proposed 60-second bound cover both snapshot sizes?"
+            ],
+            "acceptance": [
+              "R3-A01 (R3-01) Compare approved GitHub and local clone or archive receipts with independent Git or API commit, tree and sampled file hashes. Verify zero original writes, explicit revision changes and rejection of unauthorised repositories and path escapes. Retain approvals, manifests and connector logs.",
+              "R3-A02 (R3-01/02) Obtain at least three real evidence types including workflow or config, dependency inventory and an approved scan or test. Verify digest, tool version, commit, scope, timestamp and limits for each. Inspect runner arguments and logs for zero forbidden mounts, effects or disclosures under hostile links, scripts and secret paths. Timeout, absent and stale evidence never pass.",
+              "R3-A03 (R3-02/03) An independent reviewer seals unseen expected labels and mutation receipt for a disposable revision. Run actual collection on both pins. Detect both seeded violations at the correct controls and file anchors, with zero false passes, at least one known PASS and missing evidence marked INSUFFICIENT_EVIDENCE or BLOCKED. Verify unchanged original and retain both reports.",
+              "R3-A04 (R3-03) Install a signed P3 check without changing host digest. Verify good and bad evidence yield PASS and FAIL, missing or expired evidence yields INSUFFICIENT_EVIDENCE or BLOCKED, and changed hashes, unapproved versions, unsigned or revoked plugins and unsupported controls cannot pass. Inspect compiler and admission logs, checker digest and evidence binding.",
+              "R3-A05 (R3-04) Review a cited mapping from actual files. Deny every ungranted, expired, revoked, amended or out-of-scope reuse across roles, projects and tenants without leakage. Verify reapproved permitted reuse preserves rights, provenance and capped expiry in audit and impact records.",
+              "R3-A06 (R3-05) In installed Studio select the approved Forgegentic pin and profile, collect, inspect, complete independent manual review and export. Compare IDs and digests with API and CLI, verify real observed results without predetermined labels and repeat a known controlled case. Interrupt and resume without duplicate effects or altered history. Retain walkthrough, reports, traces and fault logs.",
+              "R3-A07 (R3-05) Clean-install the signed pinned candidate, verify checksum, version, launch, restart, restore and upgrade, then independently pass full R1/R2/R3 suites. Benchmark 20 and 100 files within caps. Check proposed local deterministic collection plus report bound of 60 seconds, separately time scans, models and waits. Record memory, calls, cost and owner decision for target misses. Target a 10–30 minute walkthrough.",
+              "At mobile and desktop widths use keyboard navigation through scope, collection, review and export. Verify visible focus, labelled controls, announced errors, recoverable empty states, readable statuses and no horizontal overflow.",
+              "Verify all seven unique case receipts against protected criteria and retained bytes. Reject missing proof, differing decision subjects and self-approval. Require separate affirmative decisions on the same verified subject and zero open P0 issues before progression."
+            ],
+            "screens": [
+              {
+                "title": "Assess repository",
+                "detail": "Select Forgegentic at a31c9e2 or the disposable comparison at b72d104. Confirm read-only scope and limits.",
+                "fields": [
+                  "Repository",
+                  "Revision",
+                  "Control profile"
+                ],
+                "actions": [
+                  {
+                    "label": "Approve and collect",
+                    "next": 1
+                  },
+                  {
+                    "label": "Run history",
+                    "next": 5
+                  }
+                ]
+              },
+              {
+                "title": "Collect evidence",
+                "detail": "Inspect pinned inputs and progress. Pause and resume the same run without repeating completed work.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "View findings",
+                    "next": 2
+                  },
+                  {
+                    "label": "Pause collection",
+                    "next": 1
+                  },
+                  {
+                    "label": "Resume collection",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "title": "Assessment results",
+                "detail": "Inspect workflow permissions, tests, inventory freshness and release review. The comparison revision shows two failures and stale inventory.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "Review release protection",
+                    "next": 3
+                  },
+                  {
+                    "label": "Export report",
+                    "next": 4
+                  },
+                  {
+                    "label": "Compare revisions",
+                    "next": 0
+                  }
+                ]
+              },
+              {
+                "title": "Review release protection",
+                "detail": "A qualified reviewer checks the cited rule and records a reason. Missing proof remains unresolved.",
+                "fields": [
+                  "Decision",
+                  "Reason"
+                ],
+                "actions": [
+                  {
+                    "label": "Record decision",
+                    "next": 2
+                  },
+                  {
+                    "label": "Back to findings",
+                    "next": 2
+                  }
+                ]
+              },
+              {
+                "title": "Scoped report",
+                "detail": "Preview the redacted run, evidence references and outcome. Export a local demo copy.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "Download JSON",
+                    "next": 4
+                  },
+                  {
+                    "label": "Back to findings",
+                    "next": 2
+                  },
+                  {
+                    "label": "Compare revisions",
+                    "next": 0
+                  }
+                ]
+              },
+              {
+                "title": "Run history",
+                "detail": "Reopen a saved snapshot or start an assessment when the history is empty.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "New assessment",
+                    "next": 0
+                  },
+                  {
+                    "label": "Open results",
+                    "next": 2
+                  }
+                ]
+              }
+            ],
+            "journey": [
+              {
+                "action": "Approve and collect",
+                "expect": "Collect evidence"
+              },
+              {
+                "action": "View findings",
+                "expect": "Assessment results"
+              },
+              {
+                "action": "Review release protection",
+                "expect": "Protection rule BR-17"
+              },
+              {
+                "action": "Record decision",
+                "expect": "Review recorded"
+              },
+              {
+                "action": "Export report",
+                "expect": "Scoped report"
+              },
+              {
+                "action": "Compare revisions",
+                "expect": "b72d104"
+              },
+              {
+                "action": "Approve and collect",
+                "expect": "Collect evidence"
+              },
+              {
+                "action": "View findings",
+                "expect": "Two new failures"
+              }
+            ],
+            "design": {
+              "kind": "generated",
+              "name": "Generated design",
+              "sha256": "a22e91f7d041d2875394807a484264ab441082de91d39191e637b830ac4f8453"
+            }
+          }
         }
       },
       {
