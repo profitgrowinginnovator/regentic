@@ -8743,7 +8743,7 @@
         "description": "See attached zip file",
         "createdAt": "2026-12-26T18:07:34.627Z",
         "featureId": "4c6aba71-b66c-416c-8aa8-55f8ede6ba6d",
-        "additionalInstructions": "The primary objective of R1 is to deliver a genuinely working end-to-end Regentic solution, not another prototype or collection of disconnected features.\n\nReuse qualified Fastgentic functionality wherever possible, particularly the runtime, persistence, deterministic flows, human work, identity, authorisation, events, signed WASM components and existing capability registry. Do not develop competing implementations.\n\nPrioritise a thin but complete working journey using previously unseen customer data. Studio and CLI must use the same authoritative services and data. The interactive prototype is a design reference only and does not constitute implementation or acceptance evidence.\n\nUse the existing Forgegentic verification and repair capabilities to work autonomously. Resolve routine engineering problems without asking the owner. Consolidate significant decisions and persistent blockers into a single request.\n\nPreserve all existing working functionality and historical data. Do not weaken, remove or reinterpret mandatory acceptance criteria to achieve a passing result.\n\nVerify every mandatory acceptance case against the actual installed application, including negative cases, restart, migration, real approval workflows and independently generated evidence.\n\nAt completion, provide an installable development release, exact Git revisions, independent test results, artifact digests, a short reproducible walkthrough and a clear list of limitations.\n\nStop for independent and owner acceptance before beginning R2.",
+        "additionalInstructions": "The primary objective of R1 is to deliver a genuinely working end-to-end Regentic solution, not another prototype or collection of disconnected features.\n\nReuse qualified Fastgentic functionality wherever possible, particularly the runtime, persistence, deterministic flows, human work, identity, authorisation, events, signed WASM components and existing capability registry. Do not develop competing implementations.\n\nPrioritise a thin but complete working journey using previously unseen customer data. Studio and CLI must use the same authoritative services and data. The interactive prototype is a design reference only and does not constitute implementation or acceptance evidence.\n\nUse the existing Forgegentic verification and repair capabilities to work autonomously. Resolve routine engineering problems without asking the owner. Consolidate significant decisions and persistent blockers into a single request.\n\nPreserve all existing working functionality and historical data. Do not weaken, remove or reinterpret mandatory acceptance criteria to achieve a passing result.\n\nVerify every mandatory acceptance case against the actual installed application, including negative cases, restart, migration, real approval workflows and independently generated evidence.\n\nAt completion, provide an installable development release, exact Git revisions, independent test results, artifact digests, a short reproducible walkthrough and a clear list of limitations.\n\nStop for independent and owner acceptance before beginning R2.\nTreat this as a targeted repair of the existing R1 candidate, not a new solution development mission.\n\n- Automatically recover the previous candidate, verification evidence and approved requirements.\n- Scope `HOME=/tmp/fastgentic-home` to Fastgentic invocations within the isolated verifier container.\n- Reuse verified runtime and component caches across verification phases.\n- Keep application state, test data, identities, credentials, databases, outputs and workspaces isolated.\n- Prevent cache reuse from bypassing signature, digest, version or compatibility verification.\n- Measure peak temporary storage consumption across the complete verification suite.\n- Do not increase the 1 GiB temporary storage allowance as a workaround.\n- Preserve the original acceptance criteria and independent verification requirements.\n- Rerun the complete verification suite in a fresh container.\n- Continue autonomously towards R1 acceptance without reopening discovery for routine engineering repairs.\n\nOnly escalate when a material product decision, security risk, persistent technical blocker or budget limit requires owner intervention.",
         "inputAudit": [
           {
             "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
@@ -9248,6 +9248,510 @@
               "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
             },
             "at": "2026-12-26T19:54:51.656Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:source",
+            "name": "Regentic-01-Platform-Foundation.zip",
+            "size": 26127,
+            "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.576Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-0",
+            "name": "ACCEPTANCE.md",
+            "size": 5299,
+            "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-1",
+            "name": "CHECKPOINT.md",
+            "size": 2344,
+            "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-2",
+            "name": "EVIDENCE-CONTRACT.md",
+            "size": 3490,
+            "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-3",
+            "name": "IDEA.md",
+            "size": 3192,
+            "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-4",
+            "name": "MASTER-ARCHITECTURE.md",
+            "size": 23539,
+            "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-5",
+            "name": "README.md",
+            "size": 708,
+            "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-6",
+            "name": "REQUIREMENTS.md",
+            "size": 3166,
+            "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-7",
+            "name": "START.md",
+            "size": 1448,
+            "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-8",
+            "name": "acceptance.json",
+            "size": 6012,
+            "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-9",
+            "name": "attachment-manifest.json",
+            "size": 1830,
+            "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-10",
+            "name": "evidence.schema.json",
+            "size": 6526,
+            "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-11",
+            "name": "idea.json",
+            "size": 802,
+            "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-12",
+            "name": "validate_evidence.py",
+            "size": 3051,
+            "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0",
+            "outcome": "available",
+            "at": "2026-12-27T10:21:03.577Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:source",
+            "name": "Regentic-01-Platform-Foundation.zip",
+            "size": 26127,
+            "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449",
+            "outcome": "full",
+            "received": {
+              "size": 26127,
+              "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449"
+            },
+            "at": "2026-12-27T10:21:03.609Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-0",
+            "name": "ACCEPTANCE.md",
+            "size": 5299,
+            "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e",
+            "outcome": "full",
+            "received": {
+              "size": 5299,
+              "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e"
+            },
+            "at": "2026-12-27T10:21:03.643Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-1",
+            "name": "CHECKPOINT.md",
+            "size": 2344,
+            "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f",
+            "outcome": "full",
+            "received": {
+              "size": 2344,
+              "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f"
+            },
+            "at": "2026-12-27T10:21:03.685Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-2",
+            "name": "EVIDENCE-CONTRACT.md",
+            "size": 3490,
+            "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d",
+            "outcome": "full",
+            "received": {
+              "size": 3490,
+              "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+            },
+            "at": "2026-12-27T10:21:03.729Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-3",
+            "name": "IDEA.md",
+            "size": 3192,
+            "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7",
+            "outcome": "full",
+            "received": {
+              "size": 3192,
+              "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7"
+            },
+            "at": "2026-12-27T10:21:03.749Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-4",
+            "name": "MASTER-ARCHITECTURE.md",
+            "size": 23539,
+            "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9",
+            "outcome": "full",
+            "received": {
+              "size": 23539,
+              "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+            },
+            "at": "2026-12-27T10:21:03.773Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-5",
+            "name": "README.md",
+            "size": 708,
+            "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432",
+            "outcome": "full",
+            "received": {
+              "size": 708,
+              "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432"
+            },
+            "at": "2026-12-27T10:21:03.817Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-6",
+            "name": "REQUIREMENTS.md",
+            "size": 3166,
+            "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3",
+            "outcome": "full",
+            "received": {
+              "size": 3166,
+              "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3"
+            },
+            "at": "2026-12-27T10:21:03.855Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-7",
+            "name": "START.md",
+            "size": 1448,
+            "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c",
+            "outcome": "full",
+            "received": {
+              "size": 1448,
+              "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c"
+            },
+            "at": "2026-12-27T10:21:03.887Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-8",
+            "name": "acceptance.json",
+            "size": 6012,
+            "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f",
+            "outcome": "full",
+            "received": {
+              "size": 6012,
+              "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f"
+            },
+            "at": "2026-12-27T10:21:03.895Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-9",
+            "name": "attachment-manifest.json",
+            "size": 1830,
+            "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd",
+            "outcome": "full",
+            "received": {
+              "size": 1830,
+              "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd"
+            },
+            "at": "2026-12-27T10:21:03.955Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-10",
+            "name": "evidence.schema.json",
+            "size": 6526,
+            "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8",
+            "outcome": "full",
+            "received": {
+              "size": 6526,
+              "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+            },
+            "at": "2026-12-27T10:21:03.997Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-11",
+            "name": "idea.json",
+            "size": 802,
+            "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918",
+            "outcome": "full",
+            "received": {
+              "size": 802,
+              "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918"
+            },
+            "at": "2026-12-27T10:21:04.021Z"
+          },
+          {
+            "manifest": "a76f1c9be2a3ffed7a158a51e96adec87d5e22a91d360020d49f1b9aa1a685a4",
+            "phase": "planning",
+            "worker": "studio-planner",
+            "attempt": "f9674d96-77ac-4c39-a700-1fada6b2f5c5",
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "source": "Regentic-01-Platform-Foundation.zip",
+            "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+            "version": 1,
+            "key": "421d0466-59d5-45d8-a171-ec1a819bbd78:0:0-12",
+            "name": "validate_evidence.py",
+            "size": 3051,
+            "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0",
+            "outcome": "full",
+            "received": {
+              "size": 3051,
+              "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+            },
+            "at": "2026-12-27T10:21:04.055Z"
           }
         ],
         "history": [
@@ -10147,6 +10651,301 @@
               "sha256": "778c5868c2a16c753b363beacdb68fd3be60dde1eee9f8c7ca4559435c60ca4d"
             }
           }
+        },
+        "answers": [
+          "Use the candidate from the previous failed R1 verification attempt. Automatically recover its exact Git revision, isolated worktree, mission history and verification logs.\n\nDo not restart implementation from main or discard previously completed R1 work.\n\nConfirm the storage exhaustion against the actual candidate and repair the identified root cause. If the candidate cannot be recovered, report precisely which artifact or revision is missing before requesting owner intervention.",
+          "Expired evidence should result in INSUFFICIENT_EVIDENCE for the affected check, with an explicit EXPIRED_EVIDENCE reason. Unaffected checks should continue normally.\n\nHowever, the overall assessment must not be eligible for a positive compliance conclusion while mandatory checks remain unresolved.\n\nRequest replacement evidence and reassess affected and dependent checks. Preserve historical assessments and their original decisions.\n\nBlock the entire assessment only when a run-wide prerequisite, such as policy approval, signature verification or trust validation, is invalid."
+        ],
+        "prototype": {
+          "id": "b1111df9-7502-492c-b6c3-fd30c381c8d5",
+          "revision": 2,
+          "source": "a1bbd774-1eca-4af5-a551-0a7877c4f91c",
+          "title": "platform foundation",
+          "brief": "See attached zip file",
+          "sourcePin": "dd85fcb35730a5e82d62c710488fe24569e5246196020ad45e19545df53c0e77",
+          "steps": [
+            "A first-time project owner needs to check unseen invoices against a custom reviewed policy, resolve uncertain findings with qualified colleagues and reproduce a scoped report across Studio and CLI. Keep local limitations visible. Never imply certification, legal interpretation or broader compliance.",
+            "Before dependent work verify Forgegentic 1.0.0 integration cbf4c496ad9ebbe7e6f8de075ce698fe33a8479b9a241fc1b5e7444519588d29, FG-A01 through FG-A09 mission receipts, Fastgentic v0.5.4 distribution and exact SDK and dependency digests from engine/sdlc/runtime-lock.json. Check signatures, compatibility and qualification on existing hosts. Reuse valid results. Block unqualified capabilities.",
+            "Protect a versioned owner-approved Solution Contract covering objectives, exclusions, journeys, architecture, dependencies, budgets, rights, deployment, recovery, risks and negative cases. Freeze archive, master, contract, acceptance, oracle, harness, candidate and lock digests outside builder control. Require fresh approval for changes.",
+            "In forgegentic.verify/common.sh scope HOME=/tmp/fastgentic-home to Fastgentic invocations across phases in each isolated verifier container. Keep application data, identities, outputs and workspaces separate per test. Preserve security and runtime digest checks and rerun the full suite under the 1 GiB temporary storage limit.",
+            "R1-01 Share a single typed service and Fastgentic SoRLa transactional record across CLI and Studio for projects, sources, policy and control revisions, evidence, mappings, approvals, runs, findings, tasks and decisions. Share action validation, IDs, permissions and audit. Retire duplicate paths only after verified migration and parity.",
+            "Preserve authorised original bytes securely. Bind canonical revision hashes to source, interpretation, applicability, scope, evaluator, evidence metadata and approvals. Require a new revision and fresh affected reviews on changes even with identical source bytes.",
+            "R1-02 Automatically derive sanitised multi-project fixtures from v0.1.1 project.json and workspace.json with distinct reviewers, evidence, approvals, revisions and historical assessments. Inspect earlier formats for safe compatibility. Preserve timestamps, identities, findings, rights, digests and old report verification.",
+            "Provide verified backup, dry run, deterministic mapping, atomic versioned idempotent migration, verification and rollback. Block incompatible items explicitly. Report conflicting project identities for owner resolution without automatic merging or overwriting originals.",
+            "R1-03 Allow both interfaces to author or import arbitrary reviewed policies with custom identifiers and typed declarative comparisons, required fields, existence, conjunction, manual rules and reviewed exclusions. Validate schemas and mappings. Use qualified deterministic evaluation with Regentic domain logic outside the host. No fixture dependency.",
+            "Handle amounts at or below authorised limits, matching subject consent and specialist narrative checks. Missing, mistyped, unrelated or unverified proof cannot pass. Explain mismatches. Require reliable violation evidence for failure. Follow approved policy for stale or unapproved evidence.",
+            "R1-04 Use Fastgentic flows, local identity, human work, events and permissions for invitations, source and control review, evidence review, evidence requests with status and qualified per-finding decisions. Separate project owner, policy author, policy reviewer, evidence reviewer, specialist assessor and independent auditor.",
+            "Allow multiple roles while forbidding independent approval of own submissions. Bind expiring revocable grants to project, operation and role. Check qualifications on assignment, decision and resume. Use distinct configured test identities and independently verify production qualifications.",
+            "Gate assessment and reporting on reviewed policy. Distinguish PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and reviewed NOT_APPLICABLE from technical errors, cancellation, timeout and unavailability. Require reasoned specialist pass or fail with immutable provenance. Unknown applicability or missing results never pass.",
+            "R1-05 Bind findings to control revision, subject, evidence, method version, rationale, reviewer, expiry, limitations and suggested remedy. Sign complete canonical payload and profile. Compare immutable runs by stable control and case IDs. Mark stale current eligibility and keep original decisions intact.",
+            "Provide safe scoped text and JSON exports, linked audit history and CLI retrieval. Redact restricted content and secrets. Explain replay limits. Verify authorised pinned originals and recorded decisions for deterministic replay and reject altered inputs or reports.",
+            "Bundle qualified pinned Fastgentic host and signed components for one-command local use without separate server or cloud. Reuse registry, persistence, deterministic flows, human tasks, identity, providers and existing Studio. Document exact versions, tests and gaps. Fix generic gaps upstream with reproducer. Require approved bounded bridges with removal criteria.",
+            "Use qualified P3 runtime world, typed async step outcomes and versioned bounded schema dispatch. Pin WIT, bindings and tools. Avoid alternate ABI, native plugins or silent fallback. Host binds tenant, actor, execution, scope, stage, version, deadline, idempotency, trace and artifact digests. Separate validator recommendations from trusted gate authority.",
+            "Bound dispatch, queues, fanout, backpressure, cancellation and cleanup. Avoid locks across calls. Persist versioned checkpoints, digests, deadlines, event cursors, fenced leases and effect journals. Deduplicate retries and reconcile uncertain effects. Resume pinned work without transient handles. Replay recorded tool and model outputs explicitly.",
+            "Require signed scoped extensions with manifest, provenance, compatibility, limits, conformance, locks and revocation checks at installation, activation and resume. Resolve signed dependencies offline. For optional WAC packs retain constituent trust, validate imports and isolation, sign composition and manifest separately. Update atomically with rollback.",
+            "Intersect all grants, deny paths and network by default, use opaque secret handles, isolate native tools with approved arguments, mounts, timeouts and immutable redacted logs. Never expose host commands or sockets to guests. Treat content as untrusted. Audit decisions, failures, permissions and effects.",
+            "R1-06 Preserve synthetic, legacy, CLI, regulation, repository, signed component, security, permission and Studio behavior. Provide accessible labelled responsive review, visible keyboard focus, mobile menu with Escape, actionable empty and error states and minimal handoffs.",
+            "Repair packaging in a distinct signed development preview with clean Apple Silicon macOS review and reproducible Linux CI. Pin source and tools, verify native launch without fallback builds, upgrade, restart and recovery. Preserve v0.1.1 assets. Reserve stable claims for verified native macOS, Linux and Windows target matrices.",
+            "Use one durable Forgegentic mission with bounded isolated work, protected branches, freshness checks, cached builds and repair lineage. Set resource, time, network and spending limits first. Use authorised local resources only. No production access, paid expansion or external publication without explicit approval.",
+            "Independently verify read-only installed candidate with protected fresh oracle and separate authority across code, component, integration, journey and operational gates. Include success, failure and restart paths. Never substitute screenshots, prototype, mock or builder assertions. Missing, flaky, skipped, failed or blocked mandatory checks prevent promotion.",
+            "Retain immutable schema-conforming evidence JSON with requirement mapping, expected and observed assertions, units, thresholds, commands, inputs, versions, environment, runner and role, UTC times, duration, exit status, attempts, errors, blockers, limitations and verified artifact references with SHA-256 and byte counts. Restrict originals and redact portable records.",
+            "Deliver signed install receipt, exact clean revisions, locks, PR and CI references, checksums, traceability, actual timed walkthrough, logs, reuse and trust review, regressions, gaps, repairs, human interventions, wall time, compute, model usage and cost or explained unknowns.",
+            "Bind candidate, contract, acceptance and pre-decision evidence into one immutable subject excluding decisions. Require separate independent and owner decisions with authority and rationale on that subject before R2. Preserve rejection or block, repair and reverify a new subject."
+          ],
+          "journey": [
+            {
+              "action": "Create project",
+              "expect": "Invoice policy"
+            },
+            {
+              "action": "Invite reviewer",
+              "expect": "Policy review"
+            },
+            {
+              "action": "Approve policy",
+              "expect": "Evidence and scope"
+            },
+            {
+              "action": "Approve evidence",
+              "expect": "Ready to assess"
+            },
+            {
+              "action": "Run assessment",
+              "expect": "Assessment results"
+            },
+            {
+              "action": "Review delivery note",
+              "expect": "Specialist decision"
+            },
+            {
+              "action": "Record decision",
+              "expect": "Report R-01"
+            },
+            {
+              "action": "Revise limit",
+              "expect": "Invoice policy"
+            },
+            {
+              "action": "Invite reviewer",
+              "expect": "Policy review"
+            },
+            {
+              "action": "Approve policy",
+              "expect": "Evidence and scope"
+            },
+            {
+              "action": "Approve evidence",
+              "expect": "Ready to assess"
+            },
+            {
+              "action": "Run assessment",
+              "expect": "Assessment results"
+            },
+            {
+              "action": "Review delivery note",
+              "expect": "Specialist decision"
+            },
+            {
+              "action": "Record decision",
+              "expect": "Report R-02"
+            },
+            {
+              "action": "Compare runs",
+              "expect": "Amount changed from Fail to Pass"
+            },
+            {
+              "action": "Replay originals",
+              "expect": "Canonical findings match"
+            }
+          ],
+          "design": {
+            "kind": "generated",
+            "name": "Generated design",
+            "sha256": "778c5868c2a16c753b363beacdb68fd3be60dde1eee9f8c7ca4559435c60ca4d"
+          },
+          "acceptance": [
+            "R1-A01 R1-01, R1-02. Use sanitised CLI project and Studio workspace with at least 2 revisions, distinct approvals and historic runs. Backup, dry-run, migrate twice, compare exported original byte digests and identities; attempt conflict then restore. 100% original source/evidence SHA-256 and historical findings retained or documented incompatibility blocks migration; no duplicate migrated records, 0 changes to backup, restore reopens old workspace; same new schema version across paths.",
+            "R1-A02 R1-01, R1-04. Create fresh non-demo project in UI, author policy using custom control IDs, approve separate role, upload evidence via CLI, assess via UI and retrieve report via CLI, restart and open same project. Same project/control/evidence/run IDs and digests across UI/CLI; one authoritative record per entity; owner self-approval denied; history persists after restart; zero fixture-only policy names required.",
+            "R1-A03 R1-03. Independent generator chooses new bound B and 6+ cases incl B-1, B, B+1, missing authorised limit, wrong type and missing deletion/consent proof; run declared predicates via live Studio and CLI twice. B-1/B pass, B+1 fails, missing/invalid evidence cannot PASS; outputs match independent oracle for 100% cases; 2 repeated deterministic runs yield identical canonical findings for same pinned inputs; no modifying evaluator Rust to add policy.",
+            "R1-A04 R1-03, R1-04. Approve a text/narrative control and evidence; initial MANUAL_REVIEW, independent qualified reviewer submits PASS/FAIL with rationale; try unauthorised reviewer, draft control and reviewed exclusion; change scope/interpretation with identical source bytes. Manual finding resolves to recorded human decision with provenance; draft/unknown/bad role blocked, explicit reviewed exclusion NOT_APPLICABLE; changed metadata invalidates old binding; no false PASS.",
+            "R1-A05 R1-04, R1-05. Run policy rev 1 then rev 2 with altered threshold and reordered controls/cases; compare first/latest in UI, export JSON/text and replay using authorised original inputs; tamper evidence and report. Each result matches stable identity, only intended verdict changes; original report remains immutable, stale eligibility marked; replay yields exact canonical conclusions for original inputs, rejects changed digest; sensitive raw text absent from redacted report.",
+            "R1-A06 R1-02, R1-05. Interrupt approved evidence save/assessment and restart; repeat same request; access other project/workspace without grant; run missing/stale policy input, attempt unauthorised exports and archival review; test rollback. No partial committed run reported PASS, retry idempotent; zero cross-scope disclosed fields or changes; audit and complete historical reports retained; backup restore passes.",
+            "R1-A07 R1-06. Clean install candidate, walkthrough customer project > actual assessment > manual decision > report; run legacy baseline seven-case demo, CLI/regulation/repository/security checks, regression and UI/API tests. Primary-platform install and start, restart and demonstrated path pass; 100% R1 mandatory and baseline regressions pass or explicitly blocked without promotion; target <=30 min owner walkthrough; package digest reproducible to source revision.",
+            "Run every verifier phase in one fresh container. Observe one Fastgentic home, cache reuse, peak temporary use within 1 GiB, distinct application directories and no cross-test state. Modified runtime bytes must still fail verification.",
+            "Correct reviewed consent passes the consent check. Missing or other-subject records produce insufficient evidence with a mismatch reason where applicable. Explicit reliable refusal fails. Stale or unapproved proof is blocked or insufficient according to policy.",
+            "Reject revoked, expired, out-of-scope and self approvals including after resume. Require new review for revised interpretations. Record all denied actions without disclosing restricted fields.",
+            "Reject unsigned, altered, incompatible, revoked, wrong-signer or unlocked components. Exercise nested dispatch, cancellation, resource cleanup and isolation. Install a compatible signed extension without changing host digest and restore the prior version on update failure.",
+            "At phone and desktop widths complete the review by keyboard, dismiss the mobile menu with Escape, recover from missing rationale and read verdicts without colour cues or page overflow.",
+            "Verify seven-case regression returns two passes, one failure and four insufficient findings. Inspect late-31 and missing-31 independently.",
+            "Verify every case artifact against recorded size and digest, inspect real traces and confirm separate owner and independent approvals reference the same immutable subject. A skipped case prevents readiness."
+          ],
+          "screens": [
+            {
+              "title": "Compliance workspace",
+              "detail": "Create a local project for December invoices or inspect migration readiness.",
+              "fields": [
+                "Project name"
+              ],
+              "actions": [
+                {
+                  "label": "Create project",
+                  "next": 1
+                },
+                {
+                  "label": "Review migration",
+                  "next": 7
+                }
+              ]
+            },
+            {
+              "title": "Invoice policy",
+              "detail": "Propose a limit of 1,250, subject consent and a delivery note. Invite a separate policy reviewer.",
+              "fields": [
+                "Policy ID",
+                "Amount ceiling"
+              ],
+              "actions": [
+                {
+                  "label": "Invite reviewer",
+                  "next": 2
+                }
+              ]
+            },
+            {
+              "title": "Policy review",
+              "detail": "Inspect the submitted rules and scope in a simulated reviewer session. Approval unlocks evidence.",
+              "fields": [
+                "Review reason"
+              ],
+              "actions": [
+                {
+                  "label": "Approve policy",
+                  "next": 3
+                }
+              ]
+            },
+            {
+              "title": "Evidence and scope",
+              "detail": "Preview the CLI snapshot for invoice INV-204 and confirm the subject and read-only scope as evidence reviewer.",
+              "fields": [
+                "Evidence sample"
+              ],
+              "actions": [
+                {
+                  "label": "Approve evidence",
+                  "next": 3
+                },
+                {
+                  "label": "Run assessment",
+                  "next": 4
+                }
+              ]
+            },
+            {
+              "title": "Assessment results",
+              "detail": "Inspect the amount, consent and unresolved delivery note. Request missing proof or open specialist work.",
+              "fields": [
+                "Case",
+                "Outcome"
+              ],
+              "actions": [
+                {
+                  "label": "Review delivery note",
+                  "next": 5
+                }
+              ]
+            },
+            {
+              "title": "Specialist decision",
+              "detail": "Read the signed receipt summary and record a reasoned decision as a qualified assessor.",
+              "fields": [
+                "Decision",
+                "Rationale"
+              ],
+              "actions": [
+                {
+                  "label": "Record decision",
+                  "next": 6
+                }
+              ]
+            },
+            {
+              "title": "Reports and comparison",
+              "detail": "Inspect the audit trail, preview redacted exports, replay originals and review a second ceiling of 1,300.",
+              "fields": [
+                "Report format"
+              ],
+              "actions": [
+                {
+                  "label": "Revise limit",
+                  "next": 1
+                },
+                {
+                  "label": "Compare runs",
+                  "next": 6
+                }
+              ]
+            },
+            {
+              "title": "Migration preview",
+              "detail": "Inspect two legacy workspaces, resolve an identity conflict by keeping projects separate, verify backup and rehearse rollback.",
+              "fields": [],
+              "actions": [
+                {
+                  "label": "Back to workspace",
+                  "next": 0
+                }
+              ]
+            }
+          ],
+          "additionalInstructions": "The primary objective of R1 is to deliver a genuinely working end-to-end Regentic solution, not another prototype or collection of disconnected features.\n\nReuse qualified Fastgentic functionality wherever possible, particularly the runtime, persistence, deterministic flows, human work, identity, authorisation, events, signed WASM components and existing capability registry. Do not develop competing implementations.\n\nPrioritise a thin but complete working journey using previously unseen customer data. Studio and CLI must use the same authoritative services and data. The interactive prototype is a design reference only and does not constitute implementation or acceptance evidence.\n\nUse the existing Forgegentic verification and repair capabilities to work autonomously. Resolve routine engineering problems without asking the owner. Consolidate significant decisions and persistent blockers into a single request.\n\nPreserve all existing working functionality and historical data. Do not weaken, remove or reinterpret mandatory acceptance criteria to achieve a passing result.\n\nVerify every mandatory acceptance case against the actual installed application, including negative cases, restart, migration, real approval workflows and independently generated evidence.\n\nAt completion, provide an installable development release, exact Git revisions, independent test results, artifact digests, a short reproducible walkthrough and a clear list of limitations.\n\nStop for independent and owner acceptance before beginning R2.\nTreat this as a targeted repair of the existing R1 candidate, not a new solution development mission.\n\n- Automatically recover the previous candidate, verification evidence and approved requirements.\n- Scope `HOME=/tmp/fastgentic-home` to Fastgentic invocations within the isolated verifier container.\n- Reuse verified runtime and component caches across verification phases.\n- Keep application state, test data, identities, credentials, databases, outputs and workspaces isolated.\n- Prevent cache reuse from bypassing signature, digest, version or compatibility verification.\n- Measure peak temporary storage consumption across the complete verification suite.\n- Do not increase the 1 GiB temporary storage allowance as a workaround.\n- Preserve the original acceptance criteria and independent verification requirements.\n- Rerun the complete verification suite in a fresh container.\n- Continue autonomously towards R1 acceptance without reopening discovery for routine engineering repairs.\n\nOnly escalate when a material product decision, security risk, persistent technical blocker or budget limit requires owner intervention.",
+          "priorRounds": [
+            {
+              "runId": "6ffa062f-6f29-4dab-a7b3-d62090cda54a",
+              "clarifications": [
+                {
+                  "question": "Which immutable Fastgentic proving-mission acceptance record, runtime distribution and SDK lock should R1 use?",
+                  "answer": "Use the latest accepted Forgegentic 1.0.0 integration baseline at commit cbf4c496ad9ebbe7e6f8de075ce698fe33a8479b9a241fc1b5e7444519588d29.\n\nReuse the Fastgentic v0.5.4 distribution and exact dependency digests specified in Forgegentic's engine/sdlc/runtime-lock.json.\n\nVerify the signatures, compatibility and qualification evidence before implementation. Obtain the existing FG-A01–FG-A09 acceptance records from Forgegentic's mission history. Do not rerun or rebuild successfully qualified components unnecessarily.\n\nDiscovery and planning may proceed while outstanding prerequisite evidence is collected, but implementation requiring unqualified capabilities must remain blocked."
+                },
+                {
+                  "question": "Which local identity provider and qualification records authorize policy, evidence and narrative reviewers, and when do those grants expire?",
+                  "answer": "Reuse Fastgentic's existing qualified local identity provider, role-based permissions and human work capabilities. Do not introduce a separate Regentic authentication or approval system.\n\nSupport these distinct roles:\n- Project owner.\n- Policy author.\n- Policy reviewer.\n- Evidence reviewer.\n- Specialist assessor.\n- Independent auditor.\nThe same person may hold multiple roles, but cannot approve their own submission where independent approval is required.\n\nFor R1, use separate local test identities and explicitly configured test qualifications. Production qualifications must be verified independently.\n\nGrants must be scoped to the project, operation and reviewer role, with expiry and revocation support. Recheck permissions when a suspended operation resumes."
+                },
+                {
+                  "question": "Should a reviewed consent record for another subject be treated as a proven mismatch or as missing proof for the requested subject?",
+                  "answer": "Treat it as invalid evidence for the requested subject and return INSUFFICIENT_EVIDENCE unless separate reliable evidence establishes an actual violation.\nEvidence\tOutcome\nValid consent for the correct subject\tPASS\nConsent for another subject\tINSUFFICIENT_EVIDENCE\nMissing consent record\tINSUFFICIENT_EVIDENCE\nExplicit evidence that required consent was refused or absent\tFAIL\nUnapproved or stale evidence\tBLOCKED or INSUFFICIENT_EVIDENCE, according to the approved policy\nPreserve the mismatch as an explicit finding with its rationale. Never infer compliance from an unrelated record."
+                },
+                {
+                  "question": "Which legacy schema versions and sanitized snapshots must be supported, and who may resolve conflicting project identities?",
+                  "answer": "Support the actual formats used by the current Regentic v0.1.1 CLI and Studio, including project.json and workspace.json.\n\nAutomatically derive sanitized migration fixtures from the existing repository formats, covering:\n- Multiple projects.\n- Multiple policy revisions.\n- Evidence and approvals.\n- Historical assessment results.\n- Separate reviewer identities.\nDo not require the owner to manually prepare these fixtures.\n\nInspect older schemas and support them where this can be done safely without disproportionate effort.\n\nConflicting project identities must never be merged automatically. Generate a migration conflict report and allow the project owner to resolve the conflict. Preserve originals and provide verified backup and rollback."
+                },
+                {
+                  "question": "Can the owner supply an Apple Silicon review host or designate an approved alternative, and what are the approved resource, repair and spending limits?",
+                  "answer": "Use Apple Silicon macOS as the primary owner-review platform and Linux CI for automated verification.\n\nQualify the existing native host and runtime before introducing infrastructure changes.\n\nI suggest the following initial limits:\nResource\tProposed limit\nConcurrent implementation workers\t2\nAutomatic repairs per distinct root cause\t3\nProduction access\tNone\nAdditional paid services\tRequire approval\nHuman status review\t15 minutes/day\nOwner acceptance walkthrough\t30 minutes\nUse existing authorised accounts, Codex access and local resources. Do not assume permission to introduce additional billable services.\n\nEscalate only persistent blockers, exhausted budgets or material architecture and security decisions."
+                }
+              ]
+            }
+          ],
+          "clarifications": [
+            {
+              "question": "Which candidate revision contains the Fastgentic calls in common.sh that reproduce temporary storage exhaustion?",
+              "answer": "Use the candidate from the previous failed R1 verification attempt. Automatically recover its exact Git revision, isolated worktree, mission history and verification logs.\n\nDo not restart implementation from main or discard previously completed R1 work.\n\nConfirm the storage exhaustion against the actual candidate and repair the identified root cause. If the candidate cannot be recovered, report precisely which artifact or revision is missing before requesting owner intervention."
+            },
+            {
+              "question": "Should expired evidence block the entire invoice run or leave only the affected check with insufficient evidence under the initial policy?",
+              "answer": "Expired evidence should result in INSUFFICIENT_EVIDENCE for the affected check, with an explicit EXPIRED_EVIDENCE reason. Unaffected checks should continue normally.\n\nHowever, the overall assessment must not be eligible for a positive compliance conclusion while mandatory checks remain unresolved.\n\nRequest replacement evidence and reassess affected and dependent checks. Preserve historical assessments and their original decisions.\n\nBlock the entire assessment only when a run-wide prerequisite, such as policy approval, signature verification or trust validation, is invalid."
+            }
+          ],
+          "createdAt": "2026-12-27T10:21:04.062Z",
+          "artifact": {
+            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+            "revision": 2,
+            "specSha256": "ea7a8b9137f3304df19bccb69ba65b682374772a5eef3b63a28933fee5d3bc2c",
+            "kind": "design",
+            "digest": "8a5f4fdee257d4431afb4560cfe30387c6a465175a0208b7fe9a1439a521e043",
+            "designSha256": "778c5868c2a16c753b363beacdb68fd3be60dde1eee9f8c7ca4559435c60ca4d"
+          },
+          "digest": "8a5f4fdee257d4431afb4560cfe30387c6a465175a0208b7fe9a1439a521e043"
         }
       },
       {
