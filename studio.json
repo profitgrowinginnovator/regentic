@@ -9612,7 +9612,6 @@
             "recordedAt": "2026-12-27T10:09:33.297Z"
           }
         ],
-        "lifecycle": "rework",
         "reason": "Fix the verifier storage exhaustion in forgegentic.verify/common.sh. Each verification phase currently creates a separate Fastgentic cache using HOME=\"$tmp\", exhausting the container's 1 GiB temporary storage.\n\nUse HOME=/tmp/fastgentic-home for Fastgentic invocations so all verification phases reuse the same cache within the isolated container. Keep application test data isolated. Preserve all existing security checks, runtime digest verification and acceptance criteria. Rerun the complete verif",
         "prototypeHistory": [
           {
@@ -9896,7 +9895,12 @@
               "at": "2026-12-26T19:55:44.669Z"
             }
           }
-        ]
+        ],
+        "discovery": {
+          "status": "running",
+          "runId": "a1bbd774-1eca-4af5-a551-0a7877c4f91c",
+          "deadline": 1798367012740
+        }
       },
       {
         "priority": "High",
