@@ -10185,6 +10185,202 @@
         "title": "03 Real Evidence and Verification",
         "description": "See attached zip file",
         "createdAt": "2026-12-27T08:24:10.539Z"
+      },
+      {
+        "priority": "High",
+        "featureId": "4c6aba71-b66c-416c-8aa8-55f8ede6ba6d",
+        "id": "c43b4be3-ff40-47e0-bce5-5f789826d555",
+        "sourceHistory": [
+          {
+            "ideaId": "c43b4be3-ff40-47e0-bce5-5f789826d555",
+            "name": "Regentic-04-Forgegentic-Closed-Loop.zip",
+            "submission": "61f72435-dbe1-4b45-b371-d1af7399c2d9",
+            "index": 0,
+            "version": 1,
+            "size": 24907,
+            "sha256": "f471395b19f31853241df9b70f3533d4579961d687783eb3e95de9754e475fa4",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 4636,
+                "sha256": "08aa3b427d8711cb5dd8725d822da619f263172355569a4e8a2f9dcf63365071"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2331,
+                "sha256": "328d4265e629a1dc9f1a0e507ed3442aa3ce78fd4dc0b6d7dc94e6182a93782f"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 2525,
+                "sha256": "b5dca515c411b7bec70b5c5d325a426803f7c4dead799b38374e4c8d1b3bd982"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 767,
+                "sha256": "ba235892446a8f9df316043be386799fad7779a93ef1ccce360d2f01ca83c2e6"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 2471,
+                "sha256": "fa89a88e235690f3826db83760f3ca5c2513daaaa8ba92dc02ff1539a75cd984"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1482,
+                "sha256": "f991c0b508993011087914f86b3524fd0c0ed316df3a82e880dc67ae5578a400"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 5319,
+                "sha256": "588bcbe5f3d38f80dbfa854b2507a13810c181bf8676a3dcb9266c924687569a"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "77867326ffcd5223c77f164c93c5abd6ddb0c41ac368b41db8a35c4380859700"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 815,
+                "sha256": "214f5923853443a1a5153ffd0c90e9a5eb24a0600788380aefa3d48c6cf2124d"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-27T08:24:13.333Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "c43b4be3-ff40-47e0-bce5-5f789826d555",
+            "name": "Regentic-04-Forgegentic-Closed-Loop.zip",
+            "submission": "61f72435-dbe1-4b45-b371-d1af7399c2d9",
+            "index": 0,
+            "version": 1,
+            "size": 24907,
+            "sha256": "f471395b19f31853241df9b70f3533d4579961d687783eb3e95de9754e475fa4",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 4636,
+                "sha256": "08aa3b427d8711cb5dd8725d822da619f263172355569a4e8a2f9dcf63365071"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2331,
+                "sha256": "328d4265e629a1dc9f1a0e507ed3442aa3ce78fd4dc0b6d7dc94e6182a93782f"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 2525,
+                "sha256": "b5dca515c411b7bec70b5c5d325a426803f7c4dead799b38374e4c8d1b3bd982"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 767,
+                "sha256": "ba235892446a8f9df316043be386799fad7779a93ef1ccce360d2f01ca83c2e6"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 2471,
+                "sha256": "fa89a88e235690f3826db83760f3ca5c2513daaaa8ba92dc02ff1539a75cd984"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1482,
+                "sha256": "f991c0b508993011087914f86b3524fd0c0ed316df3a82e880dc67ae5578a400"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 5319,
+                "sha256": "588bcbe5f3d38f80dbfa854b2507a13810c181bf8676a3dcb9266c924687569a"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "77867326ffcd5223c77f164c93c5abd6ddb0c41ac368b41db8a35c4380859700"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 815,
+                "sha256": "214f5923853443a1a5153ffd0c90e9a5eb24a0600788380aefa3d48c6cf2124d"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-27T08:24:13.333Z"
+          }
+        ],
+        "files": [
+          "Regentic-04-Forgegentic-Closed-Loop.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "04 Forgegentic Closed Loop",
+        "description": "See attached zip file",
+        "createdAt": "2026-12-27T08:24:13.853Z"
       }
     ]
   }
