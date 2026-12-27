@@ -10381,6 +10381,202 @@
         "title": "04 Forgegentic Closed Loop",
         "description": "See attached zip file",
         "createdAt": "2026-12-27T08:24:13.853Z"
+      },
+      {
+        "priority": "High",
+        "featureId": "4c6aba71-b66c-416c-8aa8-55f8ede6ba6d",
+        "id": "bb31aeea-41f0-4941-ab0d-9511ceedc1b0",
+        "sourceHistory": [
+          {
+            "ideaId": "bb31aeea-41f0-4941-ab0d-9511ceedc1b0",
+            "name": "Regentic-05-Trusted-Deployment-and-Continuous-Compliance.zip",
+            "submission": "3c8c5fa7-98e6-434d-83a6-8d63922f078c",
+            "index": 0,
+            "version": 1,
+            "size": 26296,
+            "sha256": "646efd172b224c5436f2e4888af5fa882d667612248a37d8c2f744cdd4d77962",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 5640,
+                "sha256": "62ad31b80462666bfedbd33785c0537d75306ddc820ab577b7a504c551c1276a"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2439,
+                "sha256": "088b9f65cc6b077056549624cb416f978463cff643a7e30e1da43246ccde7563"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 3778,
+                "sha256": "ba7832ae810d74e610ab3d662f016470dbb0c425bca78c9a86e91045d3ab0e44"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 731,
+                "sha256": "3bbf08fba6578a13ea7f28dcd6b49955b2070c32e6d13c657ca15f69fd662097"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 2737,
+                "sha256": "030be2022743444f88badf02edda24e13d293896d84590cccf9f67c0ddaa0a64"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1531,
+                "sha256": "5e5aa593872619c08cbd8a08eb113952c6f842258ef11dd644547dd8988cc84a"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 6335,
+                "sha256": "64d3848feea9c468116848ca889c30c5899c530e5b97d19a92f26709dbe9fd3d"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "0cae33999962aecde4b76bba1b78ec7064347846bb9da50f9eea43531efc91b6"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 871,
+                "sha256": "3d64c898c4f47204b6aa36bca4b412c7e6b92bc69c2594b2dc88bfe5e1610bda"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-27T08:24:16.785Z"
+          }
+        ],
+        "sources": [
+          {
+            "ideaId": "bb31aeea-41f0-4941-ab0d-9511ceedc1b0",
+            "name": "Regentic-05-Trusted-Deployment-and-Continuous-Compliance.zip",
+            "submission": "3c8c5fa7-98e6-434d-83a6-8d63922f078c",
+            "index": 0,
+            "version": 1,
+            "size": 26296,
+            "sha256": "646efd172b224c5436f2e4888af5fa882d667612248a37d8c2f744cdd4d77962",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 5640,
+                "sha256": "62ad31b80462666bfedbd33785c0537d75306ddc820ab577b7a504c551c1276a"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2439,
+                "sha256": "088b9f65cc6b077056549624cb416f978463cff643a7e30e1da43246ccde7563"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 3778,
+                "sha256": "ba7832ae810d74e610ab3d662f016470dbb0c425bca78c9a86e91045d3ab0e44"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 731,
+                "sha256": "3bbf08fba6578a13ea7f28dcd6b49955b2070c32e6d13c657ca15f69fd662097"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 2737,
+                "sha256": "030be2022743444f88badf02edda24e13d293896d84590cccf9f67c0ddaa0a64"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1531,
+                "sha256": "5e5aa593872619c08cbd8a08eb113952c6f842258ef11dd644547dd8988cc84a"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 6335,
+                "sha256": "64d3848feea9c468116848ca889c30c5899c530e5b97d19a92f26709dbe9fd3d"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "0cae33999962aecde4b76bba1b78ec7064347846bb9da50f9eea43531efc91b6"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 871,
+                "sha256": "3d64c898c4f47204b6aa36bca4b412c7e6b92bc69c2594b2dc88bfe5e1610bda"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ],
+            "approvedAt": "2026-12-27T08:24:16.785Z"
+          }
+        ],
+        "files": [
+          "Regentic-05-Trusted-Deployment-and-Continuous-Compliance.zip"
+        ],
+        "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
+        "title": "05 Trusted Deployment and Continous Compliance",
+        "description": "See attached zip file",
+        "createdAt": "2026-12-27T08:24:17.514Z"
       }
     ]
   }
