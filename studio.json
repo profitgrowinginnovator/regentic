@@ -10945,7 +10945,11 @@
             "digest": "8a5f4fdee257d4431afb4560cfe30387c6a465175a0208b7fe9a1439a521e043",
             "designSha256": "778c5868c2a16c753b363beacdb68fd3be60dde1eee9f8c7ca4559435c60ca4d"
           },
-          "digest": "8a5f4fdee257d4431afb4560cfe30387c6a465175a0208b7fe9a1439a521e043"
+          "digest": "8a5f4fdee257d4431afb4560cfe30387c6a465175a0208b7fe9a1439a521e043",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-27T10:25:13.037Z"
+          }
         }
       },
       {
