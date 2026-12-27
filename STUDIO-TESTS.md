@@ -71,3 +71,29 @@ The Debian ARM64 dependency image ran all four suites as uid 1000 without networ
 - As a maintainer I can check trust boundaries with `sh forgegentic.verify/security.sh` and workload limits with `sh forgegentic.verify/performance.sh`. Each timed group has a 30-second ceiling, including 250 evaluations and the seven-case oracle on both revisions.
 - Follow the [release checklist](docs/release.md) for separate native, permission, interruption and public checks. Run `cargo package --frozen`, unpack the crate outside the checkout, run `cargo test --frozen` and `cargo build --frozen` there and invoke `node forgegentic.verify/launch.mjs PATH_TO_BINARY` from the original checkout. Verify the licence and embedded assets before distribution.
 - As a first-time reviewer I can install both native tools without choosing a target. Run `sh forgegentic.verify/code.sh` to check six targets, Windows ZIP overrides, rejection of an ARM64 PE as x64, a missing Windows ARM64 package and a modified checksum. On each native host run `node tools/stage.mjs stage OUTPUT` to compare both hashes and require failed installation into an empty prefix when the archive is withheld. Follow the release checklist for independent archive inspection and both public installs.
+
+## Invoice review development workflow
+
+The invoice workspace opens at the root. The catalogue remains available through **Open Studio catalogue** at `/catalogue`. The catalogue screenshots above describe that existing workflow.
+
+| User story | Observable acceptance check | Evidence command |
+| --- | --- | --- |
+| A policy owner needs to start locally and correct errors. | Use keyboard navigation at 390 and 1440 pixels. Blank names, invalid limits, owner approval and empty rationale must fail. Return a draft and request matching proof. | `sh forgegentic.verify/functional.sh` runs `review.mjs` and the catalogue tests. |
+| A reviewer needs a separate browser profile. | Join with an invitation, approve a custom control, upload through the CLI and record a negative narrative decision. The generated boundary passes at equality and another subject's consent stays insufficient. | `node forgegentic.verify/review.mjs` against an isolated running Studio with WORK pointing at the parent of the Cargo target directory. |
+| A specialist needs to compare and reproduce decisions. | Raise the limit and renew both approvals and the specialist decision. Check the changed finding, CLI digest, replay and both redacted previews. Reject altered evidence. | `sh forgegentic.verify/functional.sh` and `sh forgegentic.verify/security.sh` |
+| A workspace owner wants to preserve legacy files. | Reject duplicate project identities, index revisions, migrate twice, restore original bytes and reject digest drift. | `cargo test --frozen --bin regentic archive_preserves_bytes_and_blocks_conflicts` |
+| An operator needs bounded local checks. | Enforce the existing 30 second ceilings per workload including both seven-case revisions. | `sh forgegentic.verify/performance.sh` |
+
+Run `sh forgegentic.verify/code.sh` for the frozen build, unit and integration tests and distribution checks. On Linux use the dependency image with writable /work and /tmp. Doctor checks the pinned Fastgentic tool digests offline. Native macOS installation, publisher signatures, independent acceptance and owner review require separate evidence.
+
+### Limits of these checks
+
+The new workflow uses the existing Studio access and file service. The local walkthrough keeps both test credentials in the same profile. Use distinct profiles to check handoff. Neither method establishes externally verified reviewer qualifications. Fastgentic runtime distribution verification does not establish signed application execution, durable flow recovery or SoRLa integration. Migration creates an indexed archive with downloadable originals. It does not activate legacy projects or convert every historical assessment into a new run. The invoice evaluator supports three mapped checks on one invoice per revision. Arbitrary policy compilation, protected replay against a hostile store, all seven independent acceptance cases and signed preview release qualification remain open.
+
+### Offline storage and restart checks
+
+Run `sh forgegentic.verify/suite.sh` once in a fresh offline Linux arm64 verifier as uid 1000. Mount source read-only, use writable build storage under `/work` and a separate executable 1 GiB tmpfs at `/tmp`. The script samples filesystem usage every 100 ms. The mount enforces the limit between samples. A nonzero phase exit fails the suite.
+
+Only Fastgentic 0.5.4 receives the shared HOME. Check all cached files against the image manifest before reuse and after doctor. The security phase changes a private copy of sqlite.wasm and requires rejection. Each phase creates fresh project storage. Browser profiles and the server data directory are separate from the runtime cache. The launch test verifies the same invoice project ID after restart and restore and rejects an unrelated key.
+
+The invoice browser test verifies both report exports, Escape on mobile, an altered replay input, matching proof requests and explicit separation of conflicting legacy IDs. The Rust boundary test checks consent expiry at the recorded assessment time. A stale consent record must leave the amount and specialist check unchanged. The independent browser entry point is `sh forgegentic.verify/ux.sh`.

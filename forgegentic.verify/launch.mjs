@@ -13,9 +13,10 @@ const cwd=mkdtempSync(join(tmpdir(),'launch-'))
 const env={...process.env,REGENTIC_HOME:join(cwd,'new')}
 const url='http://127.0.0.1:4173'
 const workspace=randomUUID(), key=randomBytes(32).toString('hex')
-async function action(op,origin=url) {
+let invoiceId
+async function action(op,origin=url,extra={}) {
   const r=await fetch(url+'/api',{method:'POST',headers:{origin,'content-type':'application/json'},
-    body:JSON.stringify({workspace,key,op})})
+    body:JSON.stringify({workspace,key,op,...extra})})
   assert.equal(r.status,origin===url?200:404)
   return r.text()
 }
@@ -39,6 +40,16 @@ for(const cmd of ['demo','serve','restore']){
     await action('view','https://invalid.example')
     if(cmd==='demo'){await action('view');await action('demo')}
     assert.match(await action('view'),/Synthetic Records/)
+    if(cmd==='demo'){
+      const created=JSON.parse(await action('invoice',url,{action:'create',name:'Restart check'}))
+      invoiceId=created.invoice.id
+      assert(invoiceId)
+    }
+    const reopened=JSON.parse(await action('view'))
+    assert.equal(reopened.invoice.id,invoiceId)
+    assert.equal(reopened.invoice.stage,'draft')
+    const denied=JSON.parse(await action('view',url,{key:randomBytes(32).toString('hex')}))
+    assert.deepEqual(denied,{locked:true})
   }finally{
     child.kill('SIGINT')
     await exit

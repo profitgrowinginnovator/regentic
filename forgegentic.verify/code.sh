@@ -8,3 +8,5 @@ node --check ui/studio.js
 node --check forgegentic.verify/browser.mjs
 node --check tools/stage.mjs
 node forgegentic.verify/distribution.mjs
+node --check ui/review.js
+node --check forgegentic.verify/review.mjs

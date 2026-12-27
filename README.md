@@ -1,5 +1,18 @@
 # Regentic Studio
 
+## Local invoice review in this development tree
+
+Run `cargo run --frozen --bin regentic -- serve` and open [Regentic Studio](http://127.0.0.1:4173/). Keep the process running. **Open Studio catalogue** leads to the existing policy and seven-record exercise.
+
+1. Create a project. Open **Control IDs and invoice evidence** to change the example values. Use non-sensitive test records.
+2. **Invite reviewer** uses a second local test credential on this device. To involve another person, choose **Invite on another device profile** and share the single-use invitation privately. In a separate browser profile on this computer, open **Project access**, enter the invitation and choose **Join review**. Use **Current task** to refresh after each handoff.
+3. Review the policy and evidence. Run checks, review the narrative and explain the decision. Choose **Revise limit**, repeat both approvals and record a fresh decision. For the sample invoice, raising the ceiling from £1,250 to £1,300 changes only the amount from Fail to Pass. Choose **Compare runs**, then **Replay originals** and preview either export. The report preview includes a download link.
+4. Use **Project access** to open another saved project. Keep browser storage and the private Studio directory safe. Losing the key can prevent access.
+
+For CLI access while Studio runs, set `REG_WORKSPACE` and `REG_TOKEN` privately from **Project access** in the relevant profile. Use `regentic invoice status`, `regentic invoice upload FILE` during evidence review, and `regentic invoice report` or `regentic invoice replay` after assessment. Upload a UTF-8 JSON object with invoice, subject, amount, consentSubject, consent and note. Use an integer amount and a boolean consent marker. Optional `consentValidUntil` is a Unix timestamp in seconds. Expired consent leaves that finding unresolved. The invoice and subject must match the submission. Redacted exports omit the note and rationale. Replay requires the authorized local originals.
+
+The [test matrix and limitations](STUDIO-TESTS.md) describe the development scope. This checkout has no signed development release.
+
 Review a policy, check evidence on your computer and export a report explaining each gap. Start with synthetic records. A pass covers only the reviewed control and evidence in scope. Studio provides no certification, legal advice, automatic legal interpretation or production integration.
 
 ![Studio overview with a synthetic project and review queue](docs/screenshots/overview.png)
