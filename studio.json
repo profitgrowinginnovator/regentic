@@ -8742,269 +8742,7 @@
         "title": "platform foundation",
         "description": "See attached zip file",
         "createdAt": "2026-12-26T18:07:34.627Z",
-        "discovery": {
-          "status": "passed",
-          "runId": "6ffa062f-6f29-4dab-a7b3-d62090cda54a",
-          "deadline": 1798309262243,
-          "result": {
-            "requirements": [
-              "R1 starts only after independent and owner acceptance of the Fastgentic proving mission and a qualified pinned runtime and SDK. Confirm clean revisions, locks, permissions, data rights and budgets. Obtain owner approval of a versioned solution contract with scope, journeys, constraints, dependencies, negative cases, security, performance and recovery gates.",
-              "Protect original inputs, master, contract, acceptance, harness and independent oracle outside builder control. Freeze their hashes with candidate and artifacts. Scope or gate changes require a new approved version. Keep R1 local and independent of R2–R5. No production access, destructive overwrite, external disclosure or publication without explicit consent.",
-              "Deliver a thin end-to-end journey first. Use one durable mission with checkpointed progress, scoped workers, bounded automatic repairs, retained failure history and consolidated escalation on repeated blockers. Agree compute, time, network and spend limits before work. Record elapsed time, interventions, attempts, usage and costs or explicit reasons for unknowns.",
-              "R1-01. Unify CLI and Studio behind the same typed services, validation, authorization and authoritative versioned store for projects, original sources, policy and control revisions, evidence, bindings, runs, findings, requests, decisions and audit history. Retire legacy paths only after migration and parity. Preserve stable identities across interfaces and restarts.",
-              "Reuse qualified Fastgentic application, SoRLa persistence, flow, identity, human tasks and signed component contracts. Document versions, digests, qualification tests, limitations and approved adapter removal criteria. Fix demonstrated generic gaps upstream. Keep domain rules in Regentic. Bundle a pinned host or qualified released crates without requiring cloud or separate server setup.",
-              "Use the qualified Fastgentic runtime world, host-issued context, async steps, bounded versioned schemas and generic dispatch. Verify WIT, bindings, toolchain and schema compatibility, nested dispatch, backpressure, cancellation, cleanup and isolation. Preserve the host ABI and binary when adding compatible signed extensions. No silent runtime or mock fallback.",
-              "Verify signed application and extension manifests, canonical payloads, provenance, permissions, dependency locks, resources, compatibility, signer and revocation before activation and on resume. Reject unsigned, modified, revoked, incompatible or unscoped components. Enforce intersected grants, opaque secret handles, sandboxed providers, path and network allowlists and audited effects. Treat imported content as untrusted.",
-              "Bind requests to trusted tenant, actor, execution, scope, stage, version, deadline, trace, idempotency key and artifact hashes. Bound recursion, queues and fanout. Persist checkpoints, leases, fencing, event cursors, effect journal and digests without live handles or guest stacks. Resume pinned versions, deduplicate delivery and reconcile uncertain effects before retry.",
-              "R1-02. Back up CLI project.json and Studio workspace.json, preview a deterministic migration map and conflicts, migrate atomically and idempotently, verify historical reports and offer rollback and restore. Preserve separate projects, original bytes and SHA-256, stable identities, timestamps, roles, approvals, decisions, findings and audit. Block incompatible items explicitly.",
-              "R1-03. Support arbitrary local policy authoring and import from either interface. Register deterministic typed comparisons, required fields, explicit existence, conjunction, manual checks and reviewed exclusions with schema validation and defined edge behavior. No hard-coded IDs, thresholds or code changes per policy. Retain the synthetic demo as regression coverage.",
-              "Evaluate invoice amounts against authorized limits, require consent proof for the matching subject and route narrative evidence to a qualified specialist. Validate reviewed applicability and evidence mappings. Distinguish proven violations from missing, invalid, unapproved, unknown or stale evidence. Missing proof must never pass.",
-              "Bind canonical revision digests to source, interpretation, rules, scope, subject, evaluator, approvals and evidence metadata and bytes. Changes including metadata-only edits require new revisions, stale indicators and renewed review of affected bindings. Preserve immutable historical conclusions.",
-              "R1-04. Guide a first-time policy owner through creating a private project, submitting policy and evidence, inviting qualified reviewers, assessing and resolving findings. Enforce separate roles and no self-approval on the service. Gate reports on reviewed policy. Provide accessible task status, evidence requests and responses, rationale and attributable per-finding human pass or fail decisions.",
-              "Expose PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and reviewed NOT_APPLICABLE. Separate technical error, unavailable, timeout and cancellation from findings. No implied pass. Show scoped limitations, source security constraints and the absence of legal advice, automatic interpretation or certification.",
-              "R1-05. Compare by stable control and case identities across reordered revisions. Show changes, freshness, requirement, precise subject, evidence and method digests, provenance, rationale, expiry, limitations and remediation. Link findings to audit and decisions. Validators cannot authorize their own release.",
-              "Provide authorized JSON and text exports, redact secrets and restricted content, explain redacted replay limits and verify report integrity. Replay original approved inputs, pinned methods and recorded decisions deterministically. Reject altered reports or evidence. Preserve archive access controls.",
-              "R1-06. Repair 0.1.1 packaging in a distinct signed preview with exact version, checksum, provenance and one-command native installation. Preserve prior tags and assets. Verify signed components, clean primary Apple Silicon macOS or approved alternative, reproducible clean Linux CI, startup, upgrade, restart and recovery. No hidden compilation or stable claims before authorized six-target R5 gates.",
-              "Preserve existing Studio hierarchy and baseline workflows. Support keyboard operation, visible focus, labeled fields, responsive navigation, empty states and actionable errors. Demonstrate an installed owner journey in 10–30 minutes with UI, CLI and API observations, audit inspection and measured timing. Record misses for owner decision.",
-              "Independently execute all seven mandatory cases and previous regressions against a read-only candidate with fresh unseen data and a protected oracle. Cover code, component, integration, user journey and operational gates including success, negative and restart paths. Missing, skipped, failed, blocked, flaky or mock-only mandatory evidence prevents readiness.",
-              "Supply immutable schema-valid evidence.json, traceability, checksums, logs, recordings, release receipts, clean source and CI references, security and rights review, limitations and repair lineage. Capture per-case requirements, commands, inputs, expected and observed assertions, units, thresholds, environment, tools, runner role, UTC timing, exit, attempt, errors and artifact references with sizes and digests. Verify retained bytes independently.",
-              "Hash the candidate revisions, artifact manifest, approved contract, acceptance and pre-decision evidence together excluding decisions. Independent verifier and owner separately record authority, outcome and rationale on that same subject. Block R2 until both approve. Preserve rejection or blocker records and reverify repairs on a new subject."
-            ],
-            "assumptions": [
-              "At d177679 the Rust CLI reads project.json and Studio reads workspace.json. Existing release and binstall receipts establish regression context only. They do not prove a working R1 installation.",
-              "Implementation is blocked pending evidence of the accepted Fastgentic mission and pinned compatible runtime and SDK. The supplied Regentic receipts do not establish that gate.",
-              "The prototype uses synthetic invoice INV-204 and simulated separate sessions, CLI receipts and replay. All state lasts only for this preview. No real approval, import, signing or assessment occurs.",
-              "The proposed second revision lowers the approved limit from 500 to 450. Unaffected approved evidence and the independent narrative decision retain their original scope."
-            ],
-            "questions": [
-              "Which immutable Fastgentic proving-mission acceptance record, runtime distribution and SDK lock should R1 use?",
-              "Which local identity provider and qualification records authorize policy, evidence and narrative reviewers, and when do those grants expire?",
-              "Should a reviewed consent record for another subject be treated as a proven mismatch or as missing proof for the requested subject?",
-              "Which legacy schema versions and sanitized snapshots must be supported, and who may resolve conflicting project identities?",
-              "Can the owner supply an Apple Silicon review host or designate an approved alternative, and what are the approved resource, repair and spending limits?"
-            ],
-            "acceptance": [
-              "R1-A01 · R1-01, R1-02 — Use test CLI and Studio snapshots with at least 2 revisions, distinct approvals and historic runs. Backup, dry-run, migrate twice, compare exported original byte digests and identities; attempt conflict then restore. 100% original source/evidence SHA-256 and historical findings retained or documented incompatible item blocks migration; no duplicate migrated records, 0 changes to backup, restore reopens old workspace; same new schema version across paths.",
-              "R1-A02 · R1-01, R1-04 — Create fresh non-demo project in UI, author policy using custom control IDs, approve separate role, upload evidence via CLI, assess via UI and retrieve report via CLI, restart and open same project. Same project/control/evidence/run IDs and digests across UI/CLI; one authoritative record per entity; owner self-approval denied; history persists after restart; zero fixture-only policy names required.",
-              "R1-A03 · R1-03 — Independent generator chooses new bound B and 6+ cases incl B-1, B, B+1, missing authorised limit, wrong type and missing deletion/consent proof; run declared predicates via live Studio and CLI twice. B-1/B pass, B+1 fails, missing/invalid evidence cannot PASS; outputs match independent oracle for 100% cases; 2 repeated deterministic runs yield identical canonical findings for same pinned inputs; no modifying evaluator Rust to add policy.",
-              "R1-A04 · R1-03, R1-04 — Approve a text/narrative control and evidence; initial MANUAL_REVIEW, independent qualified reviewer submits PASS/FAIL with rationale; try unauthorised reviewer, draft control and reviewed exclusion; change scope/interpretation with identical source bytes. Manual finding resolves to recorded human decision with provenance; draft/unknown/bad role blocked, explicit reviewed exclusion NOT_APPLICABLE; changed metadata invalidates old binding; no false PASS.",
-              "R1-A05 · R1-04, R1-05 — Run policy rev 1 then rev 2 with altered threshold and reordered controls/cases; compare first/latest in UI, export JSON/text and replay using authorised original inputs; tamper evidence and report. Each result matches stable identity, only intended verdict changes; original report remains immutable, stale eligibility marked; replay yields exact canonical conclusions for original inputs, rejects changed digest; sensitive raw text absent from redacted report.",
-              "R1-A06 · R1-02, R1-05 — Interrupt approved evidence save/assessment and restart; repeat same request; access other project/workspace without grant; run missing/stale policy input, attempt unauthorised exports and archival review; test rollback. No partial committed run reported PASS, retry idempotent; zero cross-scope disclosed fields or changes; audit and complete historical reports retained; backup restore passes.",
-              "R1-A07 · R1-06 — Clean install candidate, walkthrough customer project > actual assessment > manual decision > report; run legacy baseline seven-case demo, CLI/regulation/repository/security checks, regression and UI/API tests. Primary-platform install and start, restart and demonstrated path pass; 100% R1 mandatory and baseline regressions pass or explicitly blocked without promotion; target <=30 min owner walkthrough; package digest reproducible to source revision.",
-              "With only the keyboard at desktop and phone widths, create a project, reach review and export, and recover from an empty rationale. Focus stays visible, status is announced and no horizontal page scrolling is required.",
-              "Reject unsigned, altered, revoked, wrong-signer and incompatible extensions on activation or resume. A compatible signed extension leaves the host digest unchanged and cannot exceed granted scope.",
-              "Verify all referenced evidence bytes and independent assertions. A missing receipt or mismatched decision subject blocks progression to R2 even when CI is green."
-            ],
-            "screens": [
-              {
-                "title": "Create a project",
-                "detail": "A new local owner starts Invoice review or previews a safe migration.",
-                "fields": [
-                  "Project name"
-                ],
-                "actions": [
-                  {
-                    "label": "Create project",
-                    "next": 1
-                  },
-                  {
-                    "label": "Preview migration",
-                    "next": 7
-                  }
-                ]
-              },
-              {
-                "title": "Review invoice policy",
-                "detail": "Import the local invoice policy with a 500 limit, matching consent and a narrative check. Invite a qualified reviewer.",
-                "fields": [
-                  "Authorized limit"
-                ],
-                "actions": [
-                  {
-                    "label": "Invite reviewer",
-                    "next": 2
-                  }
-                ]
-              },
-              {
-                "title": "Policy approval",
-                "detail": "A separate policy reviewer checks the scope and mappings before approving the revision.",
-                "fields": [],
-                "actions": [
-                  {
-                    "label": "Approve policy",
-                    "next": 3
-                  },
-                  {
-                    "label": "Return for changes",
-                    "next": 1
-                  }
-                ]
-              },
-              {
-                "title": "Evidence review",
-                "detail": "Inspect the CLI receipt for invoice INV-204 and approve the mapped evidence or request missing proof.",
-                "fields": [],
-                "actions": [
-                  {
-                    "label": "Approve evidence",
-                    "next": 4
-                  },
-                  {
-                    "label": "Request proof",
-                    "next": 3
-                  }
-                ]
-              },
-              {
-                "title": "Run assessment",
-                "detail": "Check the reviewed invoice and route the open narrative finding to a specialist.",
-                "fields": [],
-                "actions": [
-                  {
-                    "label": "Run checks",
-                    "next": 4
-                  },
-                  {
-                    "label": "Review narrative",
-                    "next": 5
-                  },
-                  {
-                    "label": "Compare runs",
-                    "next": 6
-                  }
-                ]
-              },
-              {
-                "title": "Review narrative",
-                "detail": "A qualified specialist records a reason and resolves the finding.",
-                "fields": [
-                  "Decision",
-                  "Rationale"
-                ],
-                "actions": [
-                  {
-                    "label": "Record decision",
-                    "next": 6
-                  }
-                ]
-              },
-              {
-                "title": "Assessment report",
-                "detail": "Inspect the audit history, propose a lower limit, compare runs and replay or export the report.",
-                "fields": [],
-                "actions": [
-                  {
-                    "label": "Propose limit of 450",
-                    "next": 2
-                  },
-                  {
-                    "label": "Replay original",
-                    "next": 6
-                  },
-                  {
-                    "label": "Export JSON",
-                    "next": 6
-                  },
-                  {
-                    "label": "Export text",
-                    "next": 6
-                  }
-                ]
-              },
-              {
-                "title": "Preview migration",
-                "detail": "Inspect a backup and dry run for two legacy projects, verify the migration or restore the backup.",
-                "fields": [],
-                "actions": [
-                  {
-                    "label": "Migrate copies",
-                    "next": 7
-                  },
-                  {
-                    "label": "Restore backup",
-                    "next": 7
-                  },
-                  {
-                    "label": "New project",
-                    "next": 0
-                  }
-                ]
-              }
-            ],
-            "journey": [
-              {
-                "action": "Create project",
-                "expect": "Review invoice policy"
-              },
-              {
-                "action": "Invite reviewer",
-                "expect": "Policy approval"
-              },
-              {
-                "action": "Approve policy",
-                "expect": "Evidence review"
-              },
-              {
-                "action": "Approve evidence",
-                "expect": "Run assessment"
-              },
-              {
-                "action": "Run checks",
-                "expect": "Manual review"
-              },
-              {
-                "action": "Review narrative",
-                "expect": "Review narrative"
-              },
-              {
-                "action": "Record decision",
-                "expect": "Assessment report"
-              },
-              {
-                "action": "Propose limit of 450",
-                "expect": "Policy approval"
-              },
-              {
-                "action": "Approve policy",
-                "expect": "Evidence review"
-              },
-              {
-                "action": "Approve evidence",
-                "expect": "Run assessment"
-              },
-              {
-                "action": "Run checks",
-                "expect": "Limit exceeded"
-              },
-              {
-                "action": "Compare runs",
-                "expect": "Run 1 → Run 2"
-              },
-              {
-                "action": "Replay original",
-                "expect": "Original conclusions match"
-              },
-              {
-                "action": "Export JSON",
-                "expect": "Redacted JSON"
-              }
-            ],
-            "design": {
-              "kind": "generated",
-              "name": "Generated design",
-              "sha256": "ddb0c01afca0e4f2741c06147763868550cc2dbe51e81bde69f2b2fbd98a4e3f"
-            }
-          }
-        },
         "featureId": "4c6aba71-b66c-416c-8aa8-55f8ede6ba6d",
-        "answers": [
-          "Use the latest accepted Forgegentic 1.0.0 integration baseline at commit cbf4c496ad9ebbe7e6f8de075ce698fe33a8479b9a241fc1b5e7444519588d29.\n\nReuse the Fastgentic v0.5.4 distribution and exact dependency digests specified in Forgegentic's engine/sdlc/runtime-lock.json.\n\nVerify the signatures, compatibility and qualification evidence before implementation. Obtain the existing FG-A01–FG-A09 acceptance records from Forgegentic's mission history. Do not rerun or rebuild successfully qualified components unnecessarily.\n\nDiscovery and planning may proceed while outstanding prerequisite evidence is collected, but implementation requiring unqualified capabilities must remain blocked.",
-          "Reuse Fastgentic's existing qualified local identity provider, role-based permissions and human work capabilities. Do not introduce a separate Regentic authentication or approval system.\n\nSupport these distinct roles:\n- Project owner.\n- Policy author.\n- Policy reviewer.\n- Evidence reviewer.\n- Specialist assessor.\n- Independent auditor.\nThe same person may hold multiple roles, but cannot approve their own submission where independent approval is required.\n\nFor R1, use separate local test identities and explicitly configured test qualifications. Production qualifications must be verified independently.\n\nGrants must be scoped to the project, operation and reviewer role, with expiry and revocation support. Recheck permissions when a suspended operation resumes.",
-          "Treat it as invalid evidence for the requested subject and return INSUFFICIENT_EVIDENCE unless separate reliable evidence establishes an actual violation.\nEvidence\tOutcome\nValid consent for the correct subject\tPASS\nConsent for another subject\tINSUFFICIENT_EVIDENCE\nMissing consent record\tINSUFFICIENT_EVIDENCE\nExplicit evidence that required consent was refused or absent\tFAIL\nUnapproved or stale evidence\tBLOCKED or INSUFFICIENT_EVIDENCE, according to the approved policy\nPreserve the mismatch as an explicit finding with its rationale. Never infer compliance from an unrelated record.",
-          "Support the actual formats used by the current Regentic v0.1.1 CLI and Studio, including project.json and workspace.json.\n\nAutomatically derive sanitized migration fixtures from the existing repository formats, covering:\n- Multiple projects.\n- Multiple policy revisions.\n- Evidence and approvals.\n- Historical assessment results.\n- Separate reviewer identities.\nDo not require the owner to manually prepare these fixtures.\n\nInspect older schemas and support them where this can be done safely without disproportionate effort.\n\nConflicting project identities must never be merged automatically. Generate a migration conflict report and allow the project owner to resolve the conflict. Preserve originals and provide verified backup and rollback.",
-          "Use Apple Silicon macOS as the primary owner-review platform and Linux CI for automated verification.\n\nQualify the existing native host and runtime before introducing infrastructure changes.\n\nI suggest the following initial limits:\nResource\tProposed limit\nConcurrent implementation workers\t2\nAutomatic repairs per distinct root cause\t3\nProduction access\tNone\nAdditional paid services\tRequire approval\nHuman status review\t15 minutes/day\nOwner acceptance walkthrough\t30 minutes\nUse existing authorised accounts, Codex access and local resources. Do not assume permission to introduce additional billable services.\n\nEscalate only persistent blockers, exhausted budgets or material architecture and security decisions."
-        ],
         "additionalInstructions": "The primary objective of R1 is to deliver a genuinely working end-to-end Regentic solution, not another prototype or collection of disconnected features.\n\nReuse qualified Fastgentic functionality wherever possible, particularly the runtime, persistence, deterministic flows, human work, identity, authorisation, events, signed WASM components and existing capability registry. Do not develop competing implementations.\n\nPrioritise a thin but complete working journey using previously unseen customer data. Studio and CLI must use the same authoritative services and data. The interactive prototype is a design reference only and does not constitute implementation or acceptance evidence.\n\nUse the existing Forgegentic verification and repair capabilities to work autonomously. Resolve routine engineering problems without asking the owner. Consolidate significant decisions and persistent blockers into a single request.\n\nPreserve all existing working functionality and historical data. Do not weaken, remove or reinterpret mandatory acceptance criteria to achieve a passing result.\n\nVerify every mandatory acceptance case against the actual installed application, including negative cases, restart, migration, real approval workflows and independently generated evidence.\n\nAt completion, provide an installable development release, exact Git revisions, independent test results, artifact digests, a short reproducible walkthrough and a clear list of limitations.\n\nStop for independent and owner acceptance before beginning R2.",
         "inputAudit": [
           {
@@ -9512,287 +9250,653 @@
             "at": "2026-12-26T19:54:51.656Z"
           }
         ],
-        "prototype": {
-          "id": "cfcd278f-3c10-45ba-9254-975502a469b4",
-          "revision": 1,
-          "source": "6ffa062f-6f29-4dab-a7b3-d62090cda54a",
-          "title": "platform foundation",
-          "brief": "See attached zip file",
-          "sourcePin": "dd85fcb35730a5e82d62c710488fe24569e5246196020ad45e19545df53c0e77",
-          "steps": [
-            "R1 starts only after independent and owner acceptance of the Fastgentic proving mission and a qualified pinned runtime and SDK. Confirm clean revisions, locks, permissions, data rights and budgets. Obtain owner approval of a versioned solution contract with scope, journeys, constraints, dependencies, negative cases, security, performance and recovery gates.",
-            "Protect original inputs, master, contract, acceptance, harness and independent oracle outside builder control. Freeze their hashes with candidate and artifacts. Scope or gate changes require a new approved version. Keep R1 local and independent of R2–R5. No production access, destructive overwrite, external disclosure or publication without explicit consent.",
-            "Deliver a thin end-to-end journey first. Use one durable mission with checkpointed progress, scoped workers, bounded automatic repairs, retained failure history and consolidated escalation on repeated blockers. Agree compute, time, network and spend limits before work. Record elapsed time, interventions, attempts, usage and costs or explicit reasons for unknowns.",
-            "R1-01. Unify CLI and Studio behind the same typed services, validation, authorization and authoritative versioned store for projects, original sources, policy and control revisions, evidence, bindings, runs, findings, requests, decisions and audit history. Retire legacy paths only after migration and parity. Preserve stable identities across interfaces and restarts.",
-            "Reuse qualified Fastgentic application, SoRLa persistence, flow, identity, human tasks and signed component contracts. Document versions, digests, qualification tests, limitations and approved adapter removal criteria. Fix demonstrated generic gaps upstream. Keep domain rules in Regentic. Bundle a pinned host or qualified released crates without requiring cloud or separate server setup.",
-            "Use the qualified Fastgentic runtime world, host-issued context, async steps, bounded versioned schemas and generic dispatch. Verify WIT, bindings, toolchain and schema compatibility, nested dispatch, backpressure, cancellation, cleanup and isolation. Preserve the host ABI and binary when adding compatible signed extensions. No silent runtime or mock fallback.",
-            "Verify signed application and extension manifests, canonical payloads, provenance, permissions, dependency locks, resources, compatibility, signer and revocation before activation and on resume. Reject unsigned, modified, revoked, incompatible or unscoped components. Enforce intersected grants, opaque secret handles, sandboxed providers, path and network allowlists and audited effects. Treat imported content as untrusted.",
-            "Bind requests to trusted tenant, actor, execution, scope, stage, version, deadline, trace, idempotency key and artifact hashes. Bound recursion, queues and fanout. Persist checkpoints, leases, fencing, event cursors, effect journal and digests without live handles or guest stacks. Resume pinned versions, deduplicate delivery and reconcile uncertain effects before retry.",
-            "R1-02. Back up CLI project.json and Studio workspace.json, preview a deterministic migration map and conflicts, migrate atomically and idempotently, verify historical reports and offer rollback and restore. Preserve separate projects, original bytes and SHA-256, stable identities, timestamps, roles, approvals, decisions, findings and audit. Block incompatible items explicitly.",
-            "R1-03. Support arbitrary local policy authoring and import from either interface. Register deterministic typed comparisons, required fields, explicit existence, conjunction, manual checks and reviewed exclusions with schema validation and defined edge behavior. No hard-coded IDs, thresholds or code changes per policy. Retain the synthetic demo as regression coverage.",
-            "Evaluate invoice amounts against authorized limits, require consent proof for the matching subject and route narrative evidence to a qualified specialist. Validate reviewed applicability and evidence mappings. Distinguish proven violations from missing, invalid, unapproved, unknown or stale evidence. Missing proof must never pass.",
-            "Bind canonical revision digests to source, interpretation, rules, scope, subject, evaluator, approvals and evidence metadata and bytes. Changes including metadata-only edits require new revisions, stale indicators and renewed review of affected bindings. Preserve immutable historical conclusions.",
-            "R1-04. Guide a first-time policy owner through creating a private project, submitting policy and evidence, inviting qualified reviewers, assessing and resolving findings. Enforce separate roles and no self-approval on the service. Gate reports on reviewed policy. Provide accessible task status, evidence requests and responses, rationale and attributable per-finding human pass or fail decisions.",
-            "Expose PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and reviewed NOT_APPLICABLE. Separate technical error, unavailable, timeout and cancellation from findings. No implied pass. Show scoped limitations, source security constraints and the absence of legal advice, automatic interpretation or certification.",
-            "R1-05. Compare by stable control and case identities across reordered revisions. Show changes, freshness, requirement, precise subject, evidence and method digests, provenance, rationale, expiry, limitations and remediation. Link findings to audit and decisions. Validators cannot authorize their own release.",
-            "Provide authorized JSON and text exports, redact secrets and restricted content, explain redacted replay limits and verify report integrity. Replay original approved inputs, pinned methods and recorded decisions deterministically. Reject altered reports or evidence. Preserve archive access controls.",
-            "R1-06. Repair 0.1.1 packaging in a distinct signed preview with exact version, checksum, provenance and one-command native installation. Preserve prior tags and assets. Verify signed components, clean primary Apple Silicon macOS or approved alternative, reproducible clean Linux CI, startup, upgrade, restart and recovery. No hidden compilation or stable claims before authorized six-target R5 gates.",
-            "Preserve existing Studio hierarchy and baseline workflows. Support keyboard operation, visible focus, labeled fields, responsive navigation, empty states and actionable errors. Demonstrate an installed owner journey in 10–30 minutes with UI, CLI and API observations, audit inspection and measured timing. Record misses for owner decision.",
-            "Independently execute all seven mandatory cases and previous regressions against a read-only candidate with fresh unseen data and a protected oracle. Cover code, component, integration, user journey and operational gates including success, negative and restart paths. Missing, skipped, failed, blocked, flaky or mock-only mandatory evidence prevents readiness.",
-            "Supply immutable schema-valid evidence.json, traceability, checksums, logs, recordings, release receipts, clean source and CI references, security and rights review, limitations and repair lineage. Capture per-case requirements, commands, inputs, expected and observed assertions, units, thresholds, environment, tools, runner role, UTC timing, exit, attempt, errors and artifact references with sizes and digests. Verify retained bytes independently.",
-            "Hash the candidate revisions, artifact manifest, approved contract, acceptance and pre-decision evidence together excluding decisions. Independent verifier and owner separately record authority, outcome and rationale on that same subject. Block R2 until both approve. Preserve rejection or blocker records and reverify repairs on a new subject."
-          ],
-          "journey": [
-            {
-              "action": "Create project",
-              "expect": "Review invoice policy"
-            },
-            {
-              "action": "Invite reviewer",
-              "expect": "Policy approval"
-            },
-            {
-              "action": "Approve policy",
-              "expect": "Evidence review"
-            },
-            {
-              "action": "Approve evidence",
-              "expect": "Run assessment"
-            },
-            {
-              "action": "Run checks",
-              "expect": "Manual review"
-            },
-            {
-              "action": "Review narrative",
-              "expect": "Review narrative"
-            },
-            {
-              "action": "Record decision",
-              "expect": "Assessment report"
-            },
-            {
-              "action": "Propose limit of 450",
-              "expect": "Policy approval"
-            },
-            {
-              "action": "Approve policy",
-              "expect": "Evidence review"
-            },
-            {
-              "action": "Approve evidence",
-              "expect": "Run assessment"
-            },
-            {
-              "action": "Run checks",
-              "expect": "Limit exceeded"
-            },
-            {
-              "action": "Compare runs",
-              "expect": "Run 1 → Run 2"
-            },
-            {
-              "action": "Replay original",
-              "expect": "Original conclusions match"
-            },
-            {
-              "action": "Export JSON",
-              "expect": "Redacted JSON"
-            }
-          ],
-          "design": {
-            "kind": "generated",
-            "name": "Generated design",
-            "sha256": "ddb0c01afca0e4f2741c06147763868550cc2dbe51e81bde69f2b2fbd98a4e3f"
-          },
-          "acceptance": [
-            "R1-A01 · R1-01, R1-02 — Use test CLI and Studio snapshots with at least 2 revisions, distinct approvals and historic runs. Backup, dry-run, migrate twice, compare exported original byte digests and identities; attempt conflict then restore. 100% original source/evidence SHA-256 and historical findings retained or documented incompatible item blocks migration; no duplicate migrated records, 0 changes to backup, restore reopens old workspace; same new schema version across paths.",
-            "R1-A02 · R1-01, R1-04 — Create fresh non-demo project in UI, author policy using custom control IDs, approve separate role, upload evidence via CLI, assess via UI and retrieve report via CLI, restart and open same project. Same project/control/evidence/run IDs and digests across UI/CLI; one authoritative record per entity; owner self-approval denied; history persists after restart; zero fixture-only policy names required.",
-            "R1-A03 · R1-03 — Independent generator chooses new bound B and 6+ cases incl B-1, B, B+1, missing authorised limit, wrong type and missing deletion/consent proof; run declared predicates via live Studio and CLI twice. B-1/B pass, B+1 fails, missing/invalid evidence cannot PASS; outputs match independent oracle for 100% cases; 2 repeated deterministic runs yield identical canonical findings for same pinned inputs; no modifying evaluator Rust to add policy.",
-            "R1-A04 · R1-03, R1-04 — Approve a text/narrative control and evidence; initial MANUAL_REVIEW, independent qualified reviewer submits PASS/FAIL with rationale; try unauthorised reviewer, draft control and reviewed exclusion; change scope/interpretation with identical source bytes. Manual finding resolves to recorded human decision with provenance; draft/unknown/bad role blocked, explicit reviewed exclusion NOT_APPLICABLE; changed metadata invalidates old binding; no false PASS.",
-            "R1-A05 · R1-04, R1-05 — Run policy rev 1 then rev 2 with altered threshold and reordered controls/cases; compare first/latest in UI, export JSON/text and replay using authorised original inputs; tamper evidence and report. Each result matches stable identity, only intended verdict changes; original report remains immutable, stale eligibility marked; replay yields exact canonical conclusions for original inputs, rejects changed digest; sensitive raw text absent from redacted report.",
-            "R1-A06 · R1-02, R1-05 — Interrupt approved evidence save/assessment and restart; repeat same request; access other project/workspace without grant; run missing/stale policy input, attempt unauthorised exports and archival review; test rollback. No partial committed run reported PASS, retry idempotent; zero cross-scope disclosed fields or changes; audit and complete historical reports retained; backup restore passes.",
-            "R1-A07 · R1-06 — Clean install candidate, walkthrough customer project > actual assessment > manual decision > report; run legacy baseline seven-case demo, CLI/regulation/repository/security checks, regression and UI/API tests. Primary-platform install and start, restart and demonstrated path pass; 100% R1 mandatory and baseline regressions pass or explicitly blocked without promotion; target <=30 min owner walkthrough; package digest reproducible to source revision.",
-            "With only the keyboard at desktop and phone widths, create a project, reach review and export, and recover from an empty rationale. Focus stays visible, status is announced and no horizontal page scrolling is required.",
-            "Reject unsigned, altered, revoked, wrong-signer and incompatible extensions on activation or resume. A compatible signed extension leaves the host digest unchanged and cannot exceed granted scope.",
-            "Verify all referenced evidence bytes and independent assertions. A missing receipt or mismatched decision subject blocks progression to R2 even when CI is green."
-          ],
-          "screens": [
-            {
-              "title": "Create a project",
-              "detail": "A new local owner starts Invoice review or previews a safe migration.",
-              "fields": [
-                "Project name"
-              ],
-              "actions": [
-                {
-                  "label": "Create project",
-                  "next": 1
-                },
-                {
-                  "label": "Preview migration",
-                  "next": 7
+        "history": [
+          {
+            "sources": [
+              {
+                "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+                "name": "Regentic-01-Platform-Foundation.zip",
+                "submission": "421d0466-59d5-45d8-a171-ec1a819bbd78",
+                "index": 0,
+                "version": 1,
+                "size": 26127,
+                "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449",
+                "documents": [
+                  {
+                    "name": "ACCEPTANCE.md",
+                    "slot": "0-0",
+                    "size": 5299,
+                    "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e"
+                  },
+                  {
+                    "name": "CHECKPOINT.md",
+                    "slot": "0-1",
+                    "size": 2344,
+                    "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f"
+                  },
+                  {
+                    "name": "EVIDENCE-CONTRACT.md",
+                    "slot": "0-2",
+                    "size": 3490,
+                    "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+                  },
+                  {
+                    "name": "IDEA.md",
+                    "slot": "0-3",
+                    "size": 3192,
+                    "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7"
+                  },
+                  {
+                    "name": "MASTER-ARCHITECTURE.md",
+                    "slot": "0-4",
+                    "size": 23539,
+                    "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+                  },
+                  {
+                    "name": "README.md",
+                    "slot": "0-5",
+                    "size": 708,
+                    "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432"
+                  },
+                  {
+                    "name": "REQUIREMENTS.md",
+                    "slot": "0-6",
+                    "size": 3166,
+                    "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3"
+                  },
+                  {
+                    "name": "START.md",
+                    "slot": "0-7",
+                    "size": 1448,
+                    "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c"
+                  },
+                  {
+                    "name": "acceptance.json",
+                    "slot": "0-8",
+                    "size": 6012,
+                    "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f"
+                  },
+                  {
+                    "name": "attachment-manifest.json",
+                    "slot": "0-9",
+                    "size": 1830,
+                    "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd"
+                  },
+                  {
+                    "name": "evidence.schema.json",
+                    "slot": "0-10",
+                    "size": 6526,
+                    "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+                  },
+                  {
+                    "name": "idea.json",
+                    "slot": "0-11",
+                    "size": 802,
+                    "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918"
+                  },
+                  {
+                    "name": "validate_evidence.py",
+                    "slot": "0-12",
+                    "size": 3051,
+                    "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+                  }
+                ],
+                "approvedAt": "2026-12-26T18:07:33.958Z"
+              }
+            ],
+            "description": "See attached zip file",
+            "discovery": {
+              "status": "passed",
+              "runId": "6ffa062f-6f29-4dab-a7b3-d62090cda54a",
+              "deadline": 1798309262243,
+              "result": {
+                "requirements": [
+                  "R1 starts only after independent and owner acceptance of the Fastgentic proving mission and a qualified pinned runtime and SDK. Confirm clean revisions, locks, permissions, data rights and budgets. Obtain owner approval of a versioned solution contract with scope, journeys, constraints, dependencies, negative cases, security, performance and recovery gates.",
+                  "Protect original inputs, master, contract, acceptance, harness and independent oracle outside builder control. Freeze their hashes with candidate and artifacts. Scope or gate changes require a new approved version. Keep R1 local and independent of R2–R5. No production access, destructive overwrite, external disclosure or publication without explicit consent.",
+                  "Deliver a thin end-to-end journey first. Use one durable mission with checkpointed progress, scoped workers, bounded automatic repairs, retained failure history and consolidated escalation on repeated blockers. Agree compute, time, network and spend limits before work. Record elapsed time, interventions, attempts, usage and costs or explicit reasons for unknowns.",
+                  "R1-01. Unify CLI and Studio behind the same typed services, validation, authorization and authoritative versioned store for projects, original sources, policy and control revisions, evidence, bindings, runs, findings, requests, decisions and audit history. Retire legacy paths only after migration and parity. Preserve stable identities across interfaces and restarts.",
+                  "Reuse qualified Fastgentic application, SoRLa persistence, flow, identity, human tasks and signed component contracts. Document versions, digests, qualification tests, limitations and approved adapter removal criteria. Fix demonstrated generic gaps upstream. Keep domain rules in Regentic. Bundle a pinned host or qualified released crates without requiring cloud or separate server setup.",
+                  "Use the qualified Fastgentic runtime world, host-issued context, async steps, bounded versioned schemas and generic dispatch. Verify WIT, bindings, toolchain and schema compatibility, nested dispatch, backpressure, cancellation, cleanup and isolation. Preserve the host ABI and binary when adding compatible signed extensions. No silent runtime or mock fallback.",
+                  "Verify signed application and extension manifests, canonical payloads, provenance, permissions, dependency locks, resources, compatibility, signer and revocation before activation and on resume. Reject unsigned, modified, revoked, incompatible or unscoped components. Enforce intersected grants, opaque secret handles, sandboxed providers, path and network allowlists and audited effects. Treat imported content as untrusted.",
+                  "Bind requests to trusted tenant, actor, execution, scope, stage, version, deadline, trace, idempotency key and artifact hashes. Bound recursion, queues and fanout. Persist checkpoints, leases, fencing, event cursors, effect journal and digests without live handles or guest stacks. Resume pinned versions, deduplicate delivery and reconcile uncertain effects before retry.",
+                  "R1-02. Back up CLI project.json and Studio workspace.json, preview a deterministic migration map and conflicts, migrate atomically and idempotently, verify historical reports and offer rollback and restore. Preserve separate projects, original bytes and SHA-256, stable identities, timestamps, roles, approvals, decisions, findings and audit. Block incompatible items explicitly.",
+                  "R1-03. Support arbitrary local policy authoring and import from either interface. Register deterministic typed comparisons, required fields, explicit existence, conjunction, manual checks and reviewed exclusions with schema validation and defined edge behavior. No hard-coded IDs, thresholds or code changes per policy. Retain the synthetic demo as regression coverage.",
+                  "Evaluate invoice amounts against authorized limits, require consent proof for the matching subject and route narrative evidence to a qualified specialist. Validate reviewed applicability and evidence mappings. Distinguish proven violations from missing, invalid, unapproved, unknown or stale evidence. Missing proof must never pass.",
+                  "Bind canonical revision digests to source, interpretation, rules, scope, subject, evaluator, approvals and evidence metadata and bytes. Changes including metadata-only edits require new revisions, stale indicators and renewed review of affected bindings. Preserve immutable historical conclusions.",
+                  "R1-04. Guide a first-time policy owner through creating a private project, submitting policy and evidence, inviting qualified reviewers, assessing and resolving findings. Enforce separate roles and no self-approval on the service. Gate reports on reviewed policy. Provide accessible task status, evidence requests and responses, rationale and attributable per-finding human pass or fail decisions.",
+                  "Expose PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and reviewed NOT_APPLICABLE. Separate technical error, unavailable, timeout and cancellation from findings. No implied pass. Show scoped limitations, source security constraints and the absence of legal advice, automatic interpretation or certification.",
+                  "R1-05. Compare by stable control and case identities across reordered revisions. Show changes, freshness, requirement, precise subject, evidence and method digests, provenance, rationale, expiry, limitations and remediation. Link findings to audit and decisions. Validators cannot authorize their own release.",
+                  "Provide authorized JSON and text exports, redact secrets and restricted content, explain redacted replay limits and verify report integrity. Replay original approved inputs, pinned methods and recorded decisions deterministically. Reject altered reports or evidence. Preserve archive access controls.",
+                  "R1-06. Repair 0.1.1 packaging in a distinct signed preview with exact version, checksum, provenance and one-command native installation. Preserve prior tags and assets. Verify signed components, clean primary Apple Silicon macOS or approved alternative, reproducible clean Linux CI, startup, upgrade, restart and recovery. No hidden compilation or stable claims before authorized six-target R5 gates.",
+                  "Preserve existing Studio hierarchy and baseline workflows. Support keyboard operation, visible focus, labeled fields, responsive navigation, empty states and actionable errors. Demonstrate an installed owner journey in 10–30 minutes with UI, CLI and API observations, audit inspection and measured timing. Record misses for owner decision.",
+                  "Independently execute all seven mandatory cases and previous regressions against a read-only candidate with fresh unseen data and a protected oracle. Cover code, component, integration, user journey and operational gates including success, negative and restart paths. Missing, skipped, failed, blocked, flaky or mock-only mandatory evidence prevents readiness.",
+                  "Supply immutable schema-valid evidence.json, traceability, checksums, logs, recordings, release receipts, clean source and CI references, security and rights review, limitations and repair lineage. Capture per-case requirements, commands, inputs, expected and observed assertions, units, thresholds, environment, tools, runner role, UTC timing, exit, attempt, errors and artifact references with sizes and digests. Verify retained bytes independently.",
+                  "Hash the candidate revisions, artifact manifest, approved contract, acceptance and pre-decision evidence together excluding decisions. Independent verifier and owner separately record authority, outcome and rationale on that same subject. Block R2 until both approve. Preserve rejection or blocker records and reverify repairs on a new subject."
+                ],
+                "assumptions": [
+                  "At d177679 the Rust CLI reads project.json and Studio reads workspace.json. Existing release and binstall receipts establish regression context only. They do not prove a working R1 installation.",
+                  "Implementation is blocked pending evidence of the accepted Fastgentic mission and pinned compatible runtime and SDK. The supplied Regentic receipts do not establish that gate.",
+                  "The prototype uses synthetic invoice INV-204 and simulated separate sessions, CLI receipts and replay. All state lasts only for this preview. No real approval, import, signing or assessment occurs.",
+                  "The proposed second revision lowers the approved limit from 500 to 450. Unaffected approved evidence and the independent narrative decision retain their original scope."
+                ],
+                "questions": [
+                  "Which immutable Fastgentic proving-mission acceptance record, runtime distribution and SDK lock should R1 use?",
+                  "Which local identity provider and qualification records authorize policy, evidence and narrative reviewers, and when do those grants expire?",
+                  "Should a reviewed consent record for another subject be treated as a proven mismatch or as missing proof for the requested subject?",
+                  "Which legacy schema versions and sanitized snapshots must be supported, and who may resolve conflicting project identities?",
+                  "Can the owner supply an Apple Silicon review host or designate an approved alternative, and what are the approved resource, repair and spending limits?"
+                ],
+                "acceptance": [
+                  "R1-A01 · R1-01, R1-02 — Use test CLI and Studio snapshots with at least 2 revisions, distinct approvals and historic runs. Backup, dry-run, migrate twice, compare exported original byte digests and identities; attempt conflict then restore. 100% original source/evidence SHA-256 and historical findings retained or documented incompatible item blocks migration; no duplicate migrated records, 0 changes to backup, restore reopens old workspace; same new schema version across paths.",
+                  "R1-A02 · R1-01, R1-04 — Create fresh non-demo project in UI, author policy using custom control IDs, approve separate role, upload evidence via CLI, assess via UI and retrieve report via CLI, restart and open same project. Same project/control/evidence/run IDs and digests across UI/CLI; one authoritative record per entity; owner self-approval denied; history persists after restart; zero fixture-only policy names required.",
+                  "R1-A03 · R1-03 — Independent generator chooses new bound B and 6+ cases incl B-1, B, B+1, missing authorised limit, wrong type and missing deletion/consent proof; run declared predicates via live Studio and CLI twice. B-1/B pass, B+1 fails, missing/invalid evidence cannot PASS; outputs match independent oracle for 100% cases; 2 repeated deterministic runs yield identical canonical findings for same pinned inputs; no modifying evaluator Rust to add policy.",
+                  "R1-A04 · R1-03, R1-04 — Approve a text/narrative control and evidence; initial MANUAL_REVIEW, independent qualified reviewer submits PASS/FAIL with rationale; try unauthorised reviewer, draft control and reviewed exclusion; change scope/interpretation with identical source bytes. Manual finding resolves to recorded human decision with provenance; draft/unknown/bad role blocked, explicit reviewed exclusion NOT_APPLICABLE; changed metadata invalidates old binding; no false PASS.",
+                  "R1-A05 · R1-04, R1-05 — Run policy rev 1 then rev 2 with altered threshold and reordered controls/cases; compare first/latest in UI, export JSON/text and replay using authorised original inputs; tamper evidence and report. Each result matches stable identity, only intended verdict changes; original report remains immutable, stale eligibility marked; replay yields exact canonical conclusions for original inputs, rejects changed digest; sensitive raw text absent from redacted report.",
+                  "R1-A06 · R1-02, R1-05 — Interrupt approved evidence save/assessment and restart; repeat same request; access other project/workspace without grant; run missing/stale policy input, attempt unauthorised exports and archival review; test rollback. No partial committed run reported PASS, retry idempotent; zero cross-scope disclosed fields or changes; audit and complete historical reports retained; backup restore passes.",
+                  "R1-A07 · R1-06 — Clean install candidate, walkthrough customer project > actual assessment > manual decision > report; run legacy baseline seven-case demo, CLI/regulation/repository/security checks, regression and UI/API tests. Primary-platform install and start, restart and demonstrated path pass; 100% R1 mandatory and baseline regressions pass or explicitly blocked without promotion; target <=30 min owner walkthrough; package digest reproducible to source revision.",
+                  "With only the keyboard at desktop and phone widths, create a project, reach review and export, and recover from an empty rationale. Focus stays visible, status is announced and no horizontal page scrolling is required.",
+                  "Reject unsigned, altered, revoked, wrong-signer and incompatible extensions on activation or resume. A compatible signed extension leaves the host digest unchanged and cannot exceed granted scope.",
+                  "Verify all referenced evidence bytes and independent assertions. A missing receipt or mismatched decision subject blocks progression to R2 even when CI is green."
+                ],
+                "screens": [
+                  {
+                    "title": "Create a project",
+                    "detail": "A new local owner starts Invoice review or previews a safe migration.",
+                    "fields": [
+                      "Project name"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Create project",
+                        "next": 1
+                      },
+                      {
+                        "label": "Preview migration",
+                        "next": 7
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review invoice policy",
+                    "detail": "Import the local invoice policy with a 500 limit, matching consent and a narrative check. Invite a qualified reviewer.",
+                    "fields": [
+                      "Authorized limit"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Invite reviewer",
+                        "next": 2
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Policy approval",
+                    "detail": "A separate policy reviewer checks the scope and mappings before approving the revision.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Approve policy",
+                        "next": 3
+                      },
+                      {
+                        "label": "Return for changes",
+                        "next": 1
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Evidence review",
+                    "detail": "Inspect the CLI receipt for invoice INV-204 and approve the mapped evidence or request missing proof.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Approve evidence",
+                        "next": 4
+                      },
+                      {
+                        "label": "Request proof",
+                        "next": 3
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Run assessment",
+                    "detail": "Check the reviewed invoice and route the open narrative finding to a specialist.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Run checks",
+                        "next": 4
+                      },
+                      {
+                        "label": "Review narrative",
+                        "next": 5
+                      },
+                      {
+                        "label": "Compare runs",
+                        "next": 6
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review narrative",
+                    "detail": "A qualified specialist records a reason and resolves the finding.",
+                    "fields": [
+                      "Decision",
+                      "Rationale"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Record decision",
+                        "next": 6
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Assessment report",
+                    "detail": "Inspect the audit history, propose a lower limit, compare runs and replay or export the report.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Propose limit of 450",
+                        "next": 2
+                      },
+                      {
+                        "label": "Replay original",
+                        "next": 6
+                      },
+                      {
+                        "label": "Export JSON",
+                        "next": 6
+                      },
+                      {
+                        "label": "Export text",
+                        "next": 6
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Preview migration",
+                    "detail": "Inspect a backup and dry run for two legacy projects, verify the migration or restore the backup.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Migrate copies",
+                        "next": 7
+                      },
+                      {
+                        "label": "Restore backup",
+                        "next": 7
+                      },
+                      {
+                        "label": "New project",
+                        "next": 0
+                      }
+                    ]
+                  }
+                ],
+                "journey": [
+                  {
+                    "action": "Create project",
+                    "expect": "Review invoice policy"
+                  },
+                  {
+                    "action": "Invite reviewer",
+                    "expect": "Policy approval"
+                  },
+                  {
+                    "action": "Approve policy",
+                    "expect": "Evidence review"
+                  },
+                  {
+                    "action": "Approve evidence",
+                    "expect": "Run assessment"
+                  },
+                  {
+                    "action": "Run checks",
+                    "expect": "Manual review"
+                  },
+                  {
+                    "action": "Review narrative",
+                    "expect": "Review narrative"
+                  },
+                  {
+                    "action": "Record decision",
+                    "expect": "Assessment report"
+                  },
+                  {
+                    "action": "Propose limit of 450",
+                    "expect": "Policy approval"
+                  },
+                  {
+                    "action": "Approve policy",
+                    "expect": "Evidence review"
+                  },
+                  {
+                    "action": "Approve evidence",
+                    "expect": "Run assessment"
+                  },
+                  {
+                    "action": "Run checks",
+                    "expect": "Limit exceeded"
+                  },
+                  {
+                    "action": "Compare runs",
+                    "expect": "Run 1 → Run 2"
+                  },
+                  {
+                    "action": "Replay original",
+                    "expect": "Original conclusions match"
+                  },
+                  {
+                    "action": "Export JSON",
+                    "expect": "Redacted JSON"
+                  }
+                ],
+                "design": {
+                  "kind": "generated",
+                  "name": "Generated design",
+                  "sha256": "ddb0c01afca0e4f2741c06147763868550cc2dbe51e81bde69f2b2fbd98a4e3f"
                 }
-              ]
+              }
             },
-            {
-              "title": "Review invoice policy",
-              "detail": "Import the local invoice policy with a 500 limit, matching consent and a narrative check. Invite a qualified reviewer.",
-              "fields": [
-                "Authorized limit"
-              ],
-              "actions": [
-                {
-                  "label": "Invite reviewer",
-                  "next": 2
-                }
-              ]
-            },
-            {
-              "title": "Policy approval",
-              "detail": "A separate policy reviewer checks the scope and mappings before approving the revision.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Approve policy",
-                  "next": 3
-                },
-                {
-                  "label": "Return for changes",
-                  "next": 1
-                }
-              ]
-            },
-            {
-              "title": "Evidence review",
-              "detail": "Inspect the CLI receipt for invoice INV-204 and approve the mapped evidence or request missing proof.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Approve evidence",
-                  "next": 4
-                },
-                {
-                  "label": "Request proof",
-                  "next": 3
-                }
-              ]
-            },
-            {
-              "title": "Run assessment",
-              "detail": "Check the reviewed invoice and route the open narrative finding to a specialist.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Run checks",
-                  "next": 4
-                },
-                {
-                  "label": "Review narrative",
-                  "next": 5
-                },
-                {
-                  "label": "Compare runs",
-                  "next": 6
-                }
-              ]
-            },
-            {
-              "title": "Review narrative",
-              "detail": "A qualified specialist records a reason and resolves the finding.",
-              "fields": [
-                "Decision",
-                "Rationale"
-              ],
-              "actions": [
-                {
-                  "label": "Record decision",
-                  "next": 6
-                }
-              ]
-            },
-            {
-              "title": "Assessment report",
-              "detail": "Inspect the audit history, propose a lower limit, compare runs and replay or export the report.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Propose limit of 450",
-                  "next": 2
-                },
-                {
-                  "label": "Replay original",
-                  "next": 6
-                },
-                {
-                  "label": "Export JSON",
-                  "next": 6
-                },
-                {
-                  "label": "Export text",
-                  "next": 6
-                }
-              ]
-            },
-            {
-              "title": "Preview migration",
-              "detail": "Inspect a backup and dry run for two legacy projects, verify the migration or restore the backup.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Migrate copies",
-                  "next": 7
-                },
-                {
-                  "label": "Restore backup",
-                  "next": 7
-                },
-                {
-                  "label": "New project",
-                  "next": 0
-                }
-              ]
-            }
-          ],
-          "additionalInstructions": "The primary objective of R1 is to deliver a genuinely working end-to-end Regentic solution, not another prototype or collection of disconnected features.\n\nReuse qualified Fastgentic functionality wherever possible, particularly the runtime, persistence, deterministic flows, human work, identity, authorisation, events, signed WASM components and existing capability registry. Do not develop competing implementations.\n\nPrioritise a thin but complete working journey using previously unseen customer data. Studio and CLI must use the same authoritative services and data. The interactive prototype is a design reference only and does not constitute implementation or acceptance evidence.\n\nUse the existing Forgegentic verification and repair capabilities to work autonomously. Resolve routine engineering problems without asking the owner. Consolidate significant decisions and persistent blockers into a single request.\n\nPreserve all existing working functionality and historical data. Do not weaken, remove or reinterpret mandatory acceptance criteria to achieve a passing result.\n\nVerify every mandatory acceptance case against the actual installed application, including negative cases, restart, migration, real approval workflows and independently generated evidence.\n\nAt completion, provide an installable development release, exact Git revisions, independent test results, artifact digests, a short reproducible walkthrough and a clear list of limitations.\n\nStop for independent and owner acceptance before beginning R2.",
-          "priorRounds": [],
-          "clarifications": [
-            {
-              "question": "Which immutable Fastgentic proving-mission acceptance record, runtime distribution and SDK lock should R1 use?",
-              "answer": "Use the latest accepted Forgegentic 1.0.0 integration baseline at commit cbf4c496ad9ebbe7e6f8de075ce698fe33a8479b9a241fc1b5e7444519588d29.\n\nReuse the Fastgentic v0.5.4 distribution and exact dependency digests specified in Forgegentic's engine/sdlc/runtime-lock.json.\n\nVerify the signatures, compatibility and qualification evidence before implementation. Obtain the existing FG-A01–FG-A09 acceptance records from Forgegentic's mission history. Do not rerun or rebuild successfully qualified components unnecessarily.\n\nDiscovery and planning may proceed while outstanding prerequisite evidence is collected, but implementation requiring unqualified capabilities must remain blocked."
-            },
-            {
-              "question": "Which local identity provider and qualification records authorize policy, evidence and narrative reviewers, and when do those grants expire?",
-              "answer": "Reuse Fastgentic's existing qualified local identity provider, role-based permissions and human work capabilities. Do not introduce a separate Regentic authentication or approval system.\n\nSupport these distinct roles:\n- Project owner.\n- Policy author.\n- Policy reviewer.\n- Evidence reviewer.\n- Specialist assessor.\n- Independent auditor.\nThe same person may hold multiple roles, but cannot approve their own submission where independent approval is required.\n\nFor R1, use separate local test identities and explicitly configured test qualifications. Production qualifications must be verified independently.\n\nGrants must be scoped to the project, operation and reviewer role, with expiry and revocation support. Recheck permissions when a suspended operation resumes."
-            },
-            {
-              "question": "Should a reviewed consent record for another subject be treated as a proven mismatch or as missing proof for the requested subject?",
-              "answer": "Treat it as invalid evidence for the requested subject and return INSUFFICIENT_EVIDENCE unless separate reliable evidence establishes an actual violation.\nEvidence\tOutcome\nValid consent for the correct subject\tPASS\nConsent for another subject\tINSUFFICIENT_EVIDENCE\nMissing consent record\tINSUFFICIENT_EVIDENCE\nExplicit evidence that required consent was refused or absent\tFAIL\nUnapproved or stale evidence\tBLOCKED or INSUFFICIENT_EVIDENCE, according to the approved policy\nPreserve the mismatch as an explicit finding with its rationale. Never infer compliance from an unrelated record."
-            },
-            {
-              "question": "Which legacy schema versions and sanitized snapshots must be supported, and who may resolve conflicting project identities?",
-              "answer": "Support the actual formats used by the current Regentic v0.1.1 CLI and Studio, including project.json and workspace.json.\n\nAutomatically derive sanitized migration fixtures from the existing repository formats, covering:\n- Multiple projects.\n- Multiple policy revisions.\n- Evidence and approvals.\n- Historical assessment results.\n- Separate reviewer identities.\nDo not require the owner to manually prepare these fixtures.\n\nInspect older schemas and support them where this can be done safely without disproportionate effort.\n\nConflicting project identities must never be merged automatically. Generate a migration conflict report and allow the project owner to resolve the conflict. Preserve originals and provide verified backup and rollback."
-            },
-            {
-              "question": "Can the owner supply an Apple Silicon review host or designate an approved alternative, and what are the approved resource, repair and spending limits?",
-              "answer": "Use Apple Silicon macOS as the primary owner-review platform and Linux CI for automated verification.\n\nQualify the existing native host and runtime before introducing infrastructure changes.\n\nI suggest the following initial limits:\nResource\tProposed limit\nConcurrent implementation workers\t2\nAutomatic repairs per distinct root cause\t3\nProduction access\tNone\nAdditional paid services\tRequire approval\nHuman status review\t15 minutes/day\nOwner acceptance walkthrough\t30 minutes\nUse existing authorised accounts, Codex access and local resources. Do not assume permission to introduce additional billable services.\n\nEscalate only persistent blockers, exhausted budgets or material architecture and security decisions."
-            }
-          ],
-          "createdAt": "2026-12-26T19:54:51.656Z",
-          "artifact": {
-            "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
-            "revision": 1,
-            "specSha256": "a9f95fd8452dcce7826abeec2fdf3b217f84bec4ae12eddfec22847f5c173573",
-            "kind": "design",
-            "digest": "07a050850752e2ee6d364aae6b2ed40b0ed2b65f8d06c78fae0d515f4b8ea8e1",
-            "designSha256": "ddb0c01afca0e4f2741c06147763868550cc2dbe51e81bde69f2b2fbd98a4e3f"
-          },
-          "digest": "07a050850752e2ee6d364aae6b2ed40b0ed2b65f8d06c78fae0d515f4b8ea8e1",
-          "decision": {
-            "status": "approved",
-            "at": "2026-12-26T19:55:44.669Z"
+            "additionalInstructions": "The primary objective of R1 is to deliver a genuinely working end-to-end Regentic solution, not another prototype or collection of disconnected features.\n\nReuse qualified Fastgentic functionality wherever possible, particularly the runtime, persistence, deterministic flows, human work, identity, authorisation, events, signed WASM components and existing capability registry. Do not develop competing implementations.\n\nPrioritise a thin but complete working journey using previously unseen customer data. Studio and CLI must use the same authoritative services and data. The interactive prototype is a design reference only and does not constitute implementation or acceptance evidence.\n\nUse the existing Forgegentic verification and repair capabilities to work autonomously. Resolve routine engineering problems without asking the owner. Consolidate significant decisions and persistent blockers into a single request.\n\nPreserve all existing working functionality and historical data. Do not weaken, remove or reinterpret mandatory acceptance criteria to achieve a passing result.\n\nVerify every mandatory acceptance case against the actual installed application, including negative cases, restart, migration, real approval workflows and independently generated evidence.\n\nAt completion, provide an installable development release, exact Git revisions, independent test results, artifact digests, a short reproducible walkthrough and a clear list of limitations.\n\nStop for independent and owner acceptance before beginning R2.",
+            "answers": [
+              "Use the latest accepted Forgegentic 1.0.0 integration baseline at commit cbf4c496ad9ebbe7e6f8de075ce698fe33a8479b9a241fc1b5e7444519588d29.\n\nReuse the Fastgentic v0.5.4 distribution and exact dependency digests specified in Forgegentic's engine/sdlc/runtime-lock.json.\n\nVerify the signatures, compatibility and qualification evidence before implementation. Obtain the existing FG-A01–FG-A09 acceptance records from Forgegentic's mission history. Do not rerun or rebuild successfully qualified components unnecessarily.\n\nDiscovery and planning may proceed while outstanding prerequisite evidence is collected, but implementation requiring unqualified capabilities must remain blocked.",
+              "Reuse Fastgentic's existing qualified local identity provider, role-based permissions and human work capabilities. Do not introduce a separate Regentic authentication or approval system.\n\nSupport these distinct roles:\n- Project owner.\n- Policy author.\n- Policy reviewer.\n- Evidence reviewer.\n- Specialist assessor.\n- Independent auditor.\nThe same person may hold multiple roles, but cannot approve their own submission where independent approval is required.\n\nFor R1, use separate local test identities and explicitly configured test qualifications. Production qualifications must be verified independently.\n\nGrants must be scoped to the project, operation and reviewer role, with expiry and revocation support. Recheck permissions when a suspended operation resumes.",
+              "Treat it as invalid evidence for the requested subject and return INSUFFICIENT_EVIDENCE unless separate reliable evidence establishes an actual violation.\nEvidence\tOutcome\nValid consent for the correct subject\tPASS\nConsent for another subject\tINSUFFICIENT_EVIDENCE\nMissing consent record\tINSUFFICIENT_EVIDENCE\nExplicit evidence that required consent was refused or absent\tFAIL\nUnapproved or stale evidence\tBLOCKED or INSUFFICIENT_EVIDENCE, according to the approved policy\nPreserve the mismatch as an explicit finding with its rationale. Never infer compliance from an unrelated record.",
+              "Support the actual formats used by the current Regentic v0.1.1 CLI and Studio, including project.json and workspace.json.\n\nAutomatically derive sanitized migration fixtures from the existing repository formats, covering:\n- Multiple projects.\n- Multiple policy revisions.\n- Evidence and approvals.\n- Historical assessment results.\n- Separate reviewer identities.\nDo not require the owner to manually prepare these fixtures.\n\nInspect older schemas and support them where this can be done safely without disproportionate effort.\n\nConflicting project identities must never be merged automatically. Generate a migration conflict report and allow the project owner to resolve the conflict. Preserve originals and provide verified backup and rollback.",
+              "Use Apple Silicon macOS as the primary owner-review platform and Linux CI for automated verification.\n\nQualify the existing native host and runtime before introducing infrastructure changes.\n\nI suggest the following initial limits:\nResource\tProposed limit\nConcurrent implementation workers\t2\nAutomatic repairs per distinct root cause\t3\nProduction access\tNone\nAdditional paid services\tRequire approval\nHuman status review\t15 minutes/day\nOwner acceptance walkthrough\t30 minutes\nUse existing authorised accounts, Codex access and local resources. Do not assume permission to introduce additional billable services.\n\nEscalate only persistent blockers, exhausted budgets or material architecture and security decisions."
+            ],
+            "reason": "Fix the verifier storage exhaustion in forgegentic.verify/common.sh. Each verification phase currently creates a separate Fastgentic cache using HOME=\"$tmp\", exhausting the container's 1 GiB temporary storage.\n\nUse HOME=/tmp/fastgentic-home for Fastgentic invocations so all verification phases reuse the same cache within the isolated container. Keep application test data isolated. Preserve all existing security checks, runtime digest verification and acceptance criteria. Rerun the complete verif",
+            "recordedAt": "2026-12-27T10:09:33.297Z"
           }
-        }
+        ],
+        "lifecycle": "rework",
+        "reason": "Fix the verifier storage exhaustion in forgegentic.verify/common.sh. Each verification phase currently creates a separate Fastgentic cache using HOME=\"$tmp\", exhausting the container's 1 GiB temporary storage.\n\nUse HOME=/tmp/fastgentic-home for Fastgentic invocations so all verification phases reuse the same cache within the isolated container. Keep application test data isolated. Preserve all existing security checks, runtime digest verification and acceptance criteria. Rerun the complete verif",
+        "prototypeHistory": [
+          {
+            "id": "cfcd278f-3c10-45ba-9254-975502a469b4",
+            "revision": 1,
+            "source": "6ffa062f-6f29-4dab-a7b3-d62090cda54a",
+            "title": "platform foundation",
+            "brief": "See attached zip file",
+            "sourcePin": "dd85fcb35730a5e82d62c710488fe24569e5246196020ad45e19545df53c0e77",
+            "steps": [
+              "R1 starts only after independent and owner acceptance of the Fastgentic proving mission and a qualified pinned runtime and SDK. Confirm clean revisions, locks, permissions, data rights and budgets. Obtain owner approval of a versioned solution contract with scope, journeys, constraints, dependencies, negative cases, security, performance and recovery gates.",
+              "Protect original inputs, master, contract, acceptance, harness and independent oracle outside builder control. Freeze their hashes with candidate and artifacts. Scope or gate changes require a new approved version. Keep R1 local and independent of R2–R5. No production access, destructive overwrite, external disclosure or publication without explicit consent.",
+              "Deliver a thin end-to-end journey first. Use one durable mission with checkpointed progress, scoped workers, bounded automatic repairs, retained failure history and consolidated escalation on repeated blockers. Agree compute, time, network and spend limits before work. Record elapsed time, interventions, attempts, usage and costs or explicit reasons for unknowns.",
+              "R1-01. Unify CLI and Studio behind the same typed services, validation, authorization and authoritative versioned store for projects, original sources, policy and control revisions, evidence, bindings, runs, findings, requests, decisions and audit history. Retire legacy paths only after migration and parity. Preserve stable identities across interfaces and restarts.",
+              "Reuse qualified Fastgentic application, SoRLa persistence, flow, identity, human tasks and signed component contracts. Document versions, digests, qualification tests, limitations and approved adapter removal criteria. Fix demonstrated generic gaps upstream. Keep domain rules in Regentic. Bundle a pinned host or qualified released crates without requiring cloud or separate server setup.",
+              "Use the qualified Fastgentic runtime world, host-issued context, async steps, bounded versioned schemas and generic dispatch. Verify WIT, bindings, toolchain and schema compatibility, nested dispatch, backpressure, cancellation, cleanup and isolation. Preserve the host ABI and binary when adding compatible signed extensions. No silent runtime or mock fallback.",
+              "Verify signed application and extension manifests, canonical payloads, provenance, permissions, dependency locks, resources, compatibility, signer and revocation before activation and on resume. Reject unsigned, modified, revoked, incompatible or unscoped components. Enforce intersected grants, opaque secret handles, sandboxed providers, path and network allowlists and audited effects. Treat imported content as untrusted.",
+              "Bind requests to trusted tenant, actor, execution, scope, stage, version, deadline, trace, idempotency key and artifact hashes. Bound recursion, queues and fanout. Persist checkpoints, leases, fencing, event cursors, effect journal and digests without live handles or guest stacks. Resume pinned versions, deduplicate delivery and reconcile uncertain effects before retry.",
+              "R1-02. Back up CLI project.json and Studio workspace.json, preview a deterministic migration map and conflicts, migrate atomically and idempotently, verify historical reports and offer rollback and restore. Preserve separate projects, original bytes and SHA-256, stable identities, timestamps, roles, approvals, decisions, findings and audit. Block incompatible items explicitly.",
+              "R1-03. Support arbitrary local policy authoring and import from either interface. Register deterministic typed comparisons, required fields, explicit existence, conjunction, manual checks and reviewed exclusions with schema validation and defined edge behavior. No hard-coded IDs, thresholds or code changes per policy. Retain the synthetic demo as regression coverage.",
+              "Evaluate invoice amounts against authorized limits, require consent proof for the matching subject and route narrative evidence to a qualified specialist. Validate reviewed applicability and evidence mappings. Distinguish proven violations from missing, invalid, unapproved, unknown or stale evidence. Missing proof must never pass.",
+              "Bind canonical revision digests to source, interpretation, rules, scope, subject, evaluator, approvals and evidence metadata and bytes. Changes including metadata-only edits require new revisions, stale indicators and renewed review of affected bindings. Preserve immutable historical conclusions.",
+              "R1-04. Guide a first-time policy owner through creating a private project, submitting policy and evidence, inviting qualified reviewers, assessing and resolving findings. Enforce separate roles and no self-approval on the service. Gate reports on reviewed policy. Provide accessible task status, evidence requests and responses, rationale and attributable per-finding human pass or fail decisions.",
+              "Expose PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED and reviewed NOT_APPLICABLE. Separate technical error, unavailable, timeout and cancellation from findings. No implied pass. Show scoped limitations, source security constraints and the absence of legal advice, automatic interpretation or certification.",
+              "R1-05. Compare by stable control and case identities across reordered revisions. Show changes, freshness, requirement, precise subject, evidence and method digests, provenance, rationale, expiry, limitations and remediation. Link findings to audit and decisions. Validators cannot authorize their own release.",
+              "Provide authorized JSON and text exports, redact secrets and restricted content, explain redacted replay limits and verify report integrity. Replay original approved inputs, pinned methods and recorded decisions deterministically. Reject altered reports or evidence. Preserve archive access controls.",
+              "R1-06. Repair 0.1.1 packaging in a distinct signed preview with exact version, checksum, provenance and one-command native installation. Preserve prior tags and assets. Verify signed components, clean primary Apple Silicon macOS or approved alternative, reproducible clean Linux CI, startup, upgrade, restart and recovery. No hidden compilation or stable claims before authorized six-target R5 gates.",
+              "Preserve existing Studio hierarchy and baseline workflows. Support keyboard operation, visible focus, labeled fields, responsive navigation, empty states and actionable errors. Demonstrate an installed owner journey in 10–30 minutes with UI, CLI and API observations, audit inspection and measured timing. Record misses for owner decision.",
+              "Independently execute all seven mandatory cases and previous regressions against a read-only candidate with fresh unseen data and a protected oracle. Cover code, component, integration, user journey and operational gates including success, negative and restart paths. Missing, skipped, failed, blocked, flaky or mock-only mandatory evidence prevents readiness.",
+              "Supply immutable schema-valid evidence.json, traceability, checksums, logs, recordings, release receipts, clean source and CI references, security and rights review, limitations and repair lineage. Capture per-case requirements, commands, inputs, expected and observed assertions, units, thresholds, environment, tools, runner role, UTC timing, exit, attempt, errors and artifact references with sizes and digests. Verify retained bytes independently.",
+              "Hash the candidate revisions, artifact manifest, approved contract, acceptance and pre-decision evidence together excluding decisions. Independent verifier and owner separately record authority, outcome and rationale on that same subject. Block R2 until both approve. Preserve rejection or blocker records and reverify repairs on a new subject."
+            ],
+            "journey": [
+              {
+                "action": "Create project",
+                "expect": "Review invoice policy"
+              },
+              {
+                "action": "Invite reviewer",
+                "expect": "Policy approval"
+              },
+              {
+                "action": "Approve policy",
+                "expect": "Evidence review"
+              },
+              {
+                "action": "Approve evidence",
+                "expect": "Run assessment"
+              },
+              {
+                "action": "Run checks",
+                "expect": "Manual review"
+              },
+              {
+                "action": "Review narrative",
+                "expect": "Review narrative"
+              },
+              {
+                "action": "Record decision",
+                "expect": "Assessment report"
+              },
+              {
+                "action": "Propose limit of 450",
+                "expect": "Policy approval"
+              },
+              {
+                "action": "Approve policy",
+                "expect": "Evidence review"
+              },
+              {
+                "action": "Approve evidence",
+                "expect": "Run assessment"
+              },
+              {
+                "action": "Run checks",
+                "expect": "Limit exceeded"
+              },
+              {
+                "action": "Compare runs",
+                "expect": "Run 1 → Run 2"
+              },
+              {
+                "action": "Replay original",
+                "expect": "Original conclusions match"
+              },
+              {
+                "action": "Export JSON",
+                "expect": "Redacted JSON"
+              }
+            ],
+            "design": {
+              "kind": "generated",
+              "name": "Generated design",
+              "sha256": "ddb0c01afca0e4f2741c06147763868550cc2dbe51e81bde69f2b2fbd98a4e3f"
+            },
+            "acceptance": [
+              "R1-A01 · R1-01, R1-02 — Use test CLI and Studio snapshots with at least 2 revisions, distinct approvals and historic runs. Backup, dry-run, migrate twice, compare exported original byte digests and identities; attempt conflict then restore. 100% original source/evidence SHA-256 and historical findings retained or documented incompatible item blocks migration; no duplicate migrated records, 0 changes to backup, restore reopens old workspace; same new schema version across paths.",
+              "R1-A02 · R1-01, R1-04 — Create fresh non-demo project in UI, author policy using custom control IDs, approve separate role, upload evidence via CLI, assess via UI and retrieve report via CLI, restart and open same project. Same project/control/evidence/run IDs and digests across UI/CLI; one authoritative record per entity; owner self-approval denied; history persists after restart; zero fixture-only policy names required.",
+              "R1-A03 · R1-03 — Independent generator chooses new bound B and 6+ cases incl B-1, B, B+1, missing authorised limit, wrong type and missing deletion/consent proof; run declared predicates via live Studio and CLI twice. B-1/B pass, B+1 fails, missing/invalid evidence cannot PASS; outputs match independent oracle for 100% cases; 2 repeated deterministic runs yield identical canonical findings for same pinned inputs; no modifying evaluator Rust to add policy.",
+              "R1-A04 · R1-03, R1-04 — Approve a text/narrative control and evidence; initial MANUAL_REVIEW, independent qualified reviewer submits PASS/FAIL with rationale; try unauthorised reviewer, draft control and reviewed exclusion; change scope/interpretation with identical source bytes. Manual finding resolves to recorded human decision with provenance; draft/unknown/bad role blocked, explicit reviewed exclusion NOT_APPLICABLE; changed metadata invalidates old binding; no false PASS.",
+              "R1-A05 · R1-04, R1-05 — Run policy rev 1 then rev 2 with altered threshold and reordered controls/cases; compare first/latest in UI, export JSON/text and replay using authorised original inputs; tamper evidence and report. Each result matches stable identity, only intended verdict changes; original report remains immutable, stale eligibility marked; replay yields exact canonical conclusions for original inputs, rejects changed digest; sensitive raw text absent from redacted report.",
+              "R1-A06 · R1-02, R1-05 — Interrupt approved evidence save/assessment and restart; repeat same request; access other project/workspace without grant; run missing/stale policy input, attempt unauthorised exports and archival review; test rollback. No partial committed run reported PASS, retry idempotent; zero cross-scope disclosed fields or changes; audit and complete historical reports retained; backup restore passes.",
+              "R1-A07 · R1-06 — Clean install candidate, walkthrough customer project > actual assessment > manual decision > report; run legacy baseline seven-case demo, CLI/regulation/repository/security checks, regression and UI/API tests. Primary-platform install and start, restart and demonstrated path pass; 100% R1 mandatory and baseline regressions pass or explicitly blocked without promotion; target <=30 min owner walkthrough; package digest reproducible to source revision.",
+              "With only the keyboard at desktop and phone widths, create a project, reach review and export, and recover from an empty rationale. Focus stays visible, status is announced and no horizontal page scrolling is required.",
+              "Reject unsigned, altered, revoked, wrong-signer and incompatible extensions on activation or resume. A compatible signed extension leaves the host digest unchanged and cannot exceed granted scope.",
+              "Verify all referenced evidence bytes and independent assertions. A missing receipt or mismatched decision subject blocks progression to R2 even when CI is green."
+            ],
+            "screens": [
+              {
+                "title": "Create a project",
+                "detail": "A new local owner starts Invoice review or previews a safe migration.",
+                "fields": [
+                  "Project name"
+                ],
+                "actions": [
+                  {
+                    "label": "Create project",
+                    "next": 1
+                  },
+                  {
+                    "label": "Preview migration",
+                    "next": 7
+                  }
+                ]
+              },
+              {
+                "title": "Review invoice policy",
+                "detail": "Import the local invoice policy with a 500 limit, matching consent and a narrative check. Invite a qualified reviewer.",
+                "fields": [
+                  "Authorized limit"
+                ],
+                "actions": [
+                  {
+                    "label": "Invite reviewer",
+                    "next": 2
+                  }
+                ]
+              },
+              {
+                "title": "Policy approval",
+                "detail": "A separate policy reviewer checks the scope and mappings before approving the revision.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "Approve policy",
+                    "next": 3
+                  },
+                  {
+                    "label": "Return for changes",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "title": "Evidence review",
+                "detail": "Inspect the CLI receipt for invoice INV-204 and approve the mapped evidence or request missing proof.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "Approve evidence",
+                    "next": 4
+                  },
+                  {
+                    "label": "Request proof",
+                    "next": 3
+                  }
+                ]
+              },
+              {
+                "title": "Run assessment",
+                "detail": "Check the reviewed invoice and route the open narrative finding to a specialist.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "Run checks",
+                    "next": 4
+                  },
+                  {
+                    "label": "Review narrative",
+                    "next": 5
+                  },
+                  {
+                    "label": "Compare runs",
+                    "next": 6
+                  }
+                ]
+              },
+              {
+                "title": "Review narrative",
+                "detail": "A qualified specialist records a reason and resolves the finding.",
+                "fields": [
+                  "Decision",
+                  "Rationale"
+                ],
+                "actions": [
+                  {
+                    "label": "Record decision",
+                    "next": 6
+                  }
+                ]
+              },
+              {
+                "title": "Assessment report",
+                "detail": "Inspect the audit history, propose a lower limit, compare runs and replay or export the report.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "Propose limit of 450",
+                    "next": 2
+                  },
+                  {
+                    "label": "Replay original",
+                    "next": 6
+                  },
+                  {
+                    "label": "Export JSON",
+                    "next": 6
+                  },
+                  {
+                    "label": "Export text",
+                    "next": 6
+                  }
+                ]
+              },
+              {
+                "title": "Preview migration",
+                "detail": "Inspect a backup and dry run for two legacy projects, verify the migration or restore the backup.",
+                "fields": [],
+                "actions": [
+                  {
+                    "label": "Migrate copies",
+                    "next": 7
+                  },
+                  {
+                    "label": "Restore backup",
+                    "next": 7
+                  },
+                  {
+                    "label": "New project",
+                    "next": 0
+                  }
+                ]
+              }
+            ],
+            "additionalInstructions": "The primary objective of R1 is to deliver a genuinely working end-to-end Regentic solution, not another prototype or collection of disconnected features.\n\nReuse qualified Fastgentic functionality wherever possible, particularly the runtime, persistence, deterministic flows, human work, identity, authorisation, events, signed WASM components and existing capability registry. Do not develop competing implementations.\n\nPrioritise a thin but complete working journey using previously unseen customer data. Studio and CLI must use the same authoritative services and data. The interactive prototype is a design reference only and does not constitute implementation or acceptance evidence.\n\nUse the existing Forgegentic verification and repair capabilities to work autonomously. Resolve routine engineering problems without asking the owner. Consolidate significant decisions and persistent blockers into a single request.\n\nPreserve all existing working functionality and historical data. Do not weaken, remove or reinterpret mandatory acceptance criteria to achieve a passing result.\n\nVerify every mandatory acceptance case against the actual installed application, including negative cases, restart, migration, real approval workflows and independently generated evidence.\n\nAt completion, provide an installable development release, exact Git revisions, independent test results, artifact digests, a short reproducible walkthrough and a clear list of limitations.\n\nStop for independent and owner acceptance before beginning R2.",
+            "priorRounds": [],
+            "clarifications": [
+              {
+                "question": "Which immutable Fastgentic proving-mission acceptance record, runtime distribution and SDK lock should R1 use?",
+                "answer": "Use the latest accepted Forgegentic 1.0.0 integration baseline at commit cbf4c496ad9ebbe7e6f8de075ce698fe33a8479b9a241fc1b5e7444519588d29.\n\nReuse the Fastgentic v0.5.4 distribution and exact dependency digests specified in Forgegentic's engine/sdlc/runtime-lock.json.\n\nVerify the signatures, compatibility and qualification evidence before implementation. Obtain the existing FG-A01–FG-A09 acceptance records from Forgegentic's mission history. Do not rerun or rebuild successfully qualified components unnecessarily.\n\nDiscovery and planning may proceed while outstanding prerequisite evidence is collected, but implementation requiring unqualified capabilities must remain blocked."
+              },
+              {
+                "question": "Which local identity provider and qualification records authorize policy, evidence and narrative reviewers, and when do those grants expire?",
+                "answer": "Reuse Fastgentic's existing qualified local identity provider, role-based permissions and human work capabilities. Do not introduce a separate Regentic authentication or approval system.\n\nSupport these distinct roles:\n- Project owner.\n- Policy author.\n- Policy reviewer.\n- Evidence reviewer.\n- Specialist assessor.\n- Independent auditor.\nThe same person may hold multiple roles, but cannot approve their own submission where independent approval is required.\n\nFor R1, use separate local test identities and explicitly configured test qualifications. Production qualifications must be verified independently.\n\nGrants must be scoped to the project, operation and reviewer role, with expiry and revocation support. Recheck permissions when a suspended operation resumes."
+              },
+              {
+                "question": "Should a reviewed consent record for another subject be treated as a proven mismatch or as missing proof for the requested subject?",
+                "answer": "Treat it as invalid evidence for the requested subject and return INSUFFICIENT_EVIDENCE unless separate reliable evidence establishes an actual violation.\nEvidence\tOutcome\nValid consent for the correct subject\tPASS\nConsent for another subject\tINSUFFICIENT_EVIDENCE\nMissing consent record\tINSUFFICIENT_EVIDENCE\nExplicit evidence that required consent was refused or absent\tFAIL\nUnapproved or stale evidence\tBLOCKED or INSUFFICIENT_EVIDENCE, according to the approved policy\nPreserve the mismatch as an explicit finding with its rationale. Never infer compliance from an unrelated record."
+              },
+              {
+                "question": "Which legacy schema versions and sanitized snapshots must be supported, and who may resolve conflicting project identities?",
+                "answer": "Support the actual formats used by the current Regentic v0.1.1 CLI and Studio, including project.json and workspace.json.\n\nAutomatically derive sanitized migration fixtures from the existing repository formats, covering:\n- Multiple projects.\n- Multiple policy revisions.\n- Evidence and approvals.\n- Historical assessment results.\n- Separate reviewer identities.\nDo not require the owner to manually prepare these fixtures.\n\nInspect older schemas and support them where this can be done safely without disproportionate effort.\n\nConflicting project identities must never be merged automatically. Generate a migration conflict report and allow the project owner to resolve the conflict. Preserve originals and provide verified backup and rollback."
+              },
+              {
+                "question": "Can the owner supply an Apple Silicon review host or designate an approved alternative, and what are the approved resource, repair and spending limits?",
+                "answer": "Use Apple Silicon macOS as the primary owner-review platform and Linux CI for automated verification.\n\nQualify the existing native host and runtime before introducing infrastructure changes.\n\nI suggest the following initial limits:\nResource\tProposed limit\nConcurrent implementation workers\t2\nAutomatic repairs per distinct root cause\t3\nProduction access\tNone\nAdditional paid services\tRequire approval\nHuman status review\t15 minutes/day\nOwner acceptance walkthrough\t30 minutes\nUse existing authorised accounts, Codex access and local resources. Do not assume permission to introduce additional billable services.\n\nEscalate only persistent blockers, exhausted budgets or material architecture and security decisions."
+              }
+            ],
+            "createdAt": "2026-12-26T19:54:51.656Z",
+            "artifact": {
+              "ideaId": "62842c5e-04be-4ebf-ba5b-3c3ad061a35f",
+              "revision": 1,
+              "specSha256": "a9f95fd8452dcce7826abeec2fdf3b217f84bec4ae12eddfec22847f5c173573",
+              "kind": "design",
+              "digest": "07a050850752e2ee6d364aae6b2ed40b0ed2b65f8d06c78fae0d515f4b8ea8e1",
+              "designSha256": "ddb0c01afca0e4f2741c06147763868550cc2dbe51e81bde69f2b2fbd98a4e3f"
+            },
+            "digest": "07a050850752e2ee6d364aae6b2ed40b0ed2b65f8d06c78fae0d515f4b8ea8e1",
+            "decision": {
+              "status": "approved",
+              "at": "2026-12-26T19:55:44.669Z"
+            }
+          }
+        ]
       },
       {
         "priority": "High",
