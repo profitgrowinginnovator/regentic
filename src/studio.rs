@@ -1,4 +1,5 @@
 use super::*;
+mod invoice;
 use std::{
     io::{BufRead, BufReader},
     net::{TcpListener, TcpStream},
@@ -11,6 +12,7 @@ pub fn command() -> Option<Result<()>> {
     let cmd = env::args().nth(1)?;
     match cmd.as_str() {
         "serve" | "demo" => Some(serve()),
+        "invoice" => Some(invoice::cli()),
         "--help" | "help" | "-h" | "--version" | "version" | "doctor" => {
             println!(
                 "Regentic {} • regentic serve or regentic demo • http://{ADDRESS} • Ctrl+C stops Studio. Legacy commands: regentic PROJECT init OWNER, import, catalogue, assess, export. See README.",
@@ -93,7 +95,10 @@ fn request(s: &mut TcpStream, path: &Path) -> Result<()> {
         return Err("Use the local address".into());
     }
     let (mime, data) = match headers.lines().next().unwrap_or("") {
-        "GET / HTTP/1.1" => ("text/html", include_str!("../ui/index.html")),
+        "GET / HTTP/1.1" => ("text/html", include_str!("../ui/review.html")),
+        "GET /review.css HTTP/1.1" => ("text/css", include_str!("../ui/review.css")),
+        "GET /review.js HTTP/1.1" => ("text/javascript", include_str!("../ui/review.js")),
+        "GET /catalogue HTTP/1.1" => ("text/html", include_str!("../ui/index.html")),
         "GET /studio.css HTTP/1.1" => ("text/css", include_str!("../ui/studio.css")),
         "GET /studio.js HTTP/1.1" => {
             static SCRIPT: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
@@ -282,6 +287,15 @@ fn action(path: &Path, q: V) -> Result<V> {
     if !owner && db["reviewer"] != credential {
         return Ok(json!({"locked":true}));
     }
+    if !owner && !db["invoice"].is_null() {
+        let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
+        require(
+            db["invoice"]["expires"]
+                .as_u64()
+                .is_some_and(|expiry| expiry > now),
+            "Reviewer access expired. Ask the owner to renew access.",
+        )?;
+    }
     let i = q["project"].as_u64().unwrap_or(0) as usize;
     let j = q["index"].as_u64().unwrap_or(0) as usize;
     let role = if owner {
@@ -338,6 +352,10 @@ fn action(path: &Path, q: V) -> Result<V> {
             return Ok(json!({"verified":true}));
         }
         "view" | "join" => {}
+        "archive" if owner => invoice::archive(&mut db["archive"], &q)?,
+        "invoice" => {
+            extra = invoice::apply(&mut db["invoice"], &q, owner, &credential)?;
+        }
         "invite" if owner => {
             let invite = token()?;
             db["invite"] = json!(hash(invite.as_bytes()));
@@ -524,7 +542,7 @@ fn action(path: &Path, q: V) -> Result<V> {
         fs::rename(tmp, path)?
     }
     Ok(
-        json!({"projects":db["projects"],"events":db["events"],"proposals":db["proposals"],"requests":db["requests"],"role":role,"owner":owner,"selected":selected,"invite":extra}),
+        json!({"projects":db["projects"],"events":db["events"],"proposals":db["proposals"],"requests":db["requests"],"role":role,"owner":owner,"selected":selected,"invoice":db["invoice"],"archive":if owner{db["archive"].clone()}else{V::Null},"hasReviewer":!db["reviewer"].is_null(),"report":if op=="invoice"{extra.clone()}else{V::Null},"invite":if op=="invoice"{V::Null}else{extra}}),
     )
 }
 

@@ -55,3 +55,14 @@ assessment_setup() {
 bind_target() {
   REG_TOKEN="$reviewer" run review-target "$policy" "$@" "$snapshot" v1 sam "synthetic benchmark only"
 }
+if [ "$(uname -s)" = Linux ]; then
+  mkdir -p -m 700 /tmp/fastgentic-home
+  if [ -d /tmp/fastgentic-home/.cache/fastgentic ]; then
+    sha256sum --quiet -c /opt/cache.sha256
+  fi
+  HOME=/tmp/fastgentic-home fastgentic doctor --json > "$tmp/doctor.json"
+  sha256sum --quiet -c /opt/cache.sha256
+  jq -e --slurpfile pins /opt/runtime.json '.tools as $tools |
+    ["fastgentic-host","fastgentic-compiler","sqlite.wasm","local.wasm"] |
+    all(.[]; ($tools[.] | type) == "string" and $tools[.] == $pins[0][.])' "$tmp/doctor.json"
+fi

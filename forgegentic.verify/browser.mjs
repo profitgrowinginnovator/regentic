@@ -7,7 +7,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/bin/chromium",
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
-const url = "http://127.0.0.1:4173/";
+const url = "http://127.0.0.1:4173/catalogue";
 const width = Number(process.argv[2] || 390);
 const errors = [];
 async function session() {

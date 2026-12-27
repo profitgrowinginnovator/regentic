@@ -11,3 +11,4 @@ kill -0 "$studio_pid"
 for width in 390 1440; do
  node forgegentic.verify/browser.mjs "$width"
 done
+node forgegentic.verify/review.mjs

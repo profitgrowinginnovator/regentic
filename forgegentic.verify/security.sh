@@ -37,3 +37,14 @@ echo "R2-E passed"
 . forgegentic.verify/repository.sh
 cargo test --frozen --bin regentic studio_permissions
 node forgegentic.verify/distribution.mjs
+cargo test --frozen --bin regentic invoice_permissions_and_replay
+if [ "$(uname -s)" = Linux ]; then
+  # Corrupt a private copy, never the shared runtime.
+  component=$(awk '/\/libexec\/fastgentic\/sqlite.wasm$/ {print $2;exit}' /opt/cache.sha256)
+  cp "$component" "$tmp/component"
+  printf '%s  %s\n' "$(jq -er '.["sqlite.wasm"]' /opt/runtime.json)" "$tmp/component" >"$tmp/check"
+  sha256sum -c "$tmp/check"
+  printf x >>"$tmp/component"
+  if sha256sum -c "$tmp/check"; then exit 1; fi
+  echo "Modified runtime component rejected"
+fi
