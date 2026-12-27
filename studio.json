@@ -12337,7 +12337,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "03 Real Evidence and Verification",
         "description": "See attached zip file",
-        "createdAt": "2026-12-27T08:24:10.539Z"
+        "createdAt": "2026-12-27T08:24:10.539Z",
+        "discovery": {
+          "status": "running",
+          "runId": "42bb5715-d37e-4c25-a04c-13608c3de8ec",
+          "deadline": 1798404040937
+        }
       },
       {
         "priority": "High",
