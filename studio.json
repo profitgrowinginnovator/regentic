@@ -12136,7 +12136,11 @@
             "digest": "464bbcd877fc788051e935b8d99d07820486eb194d38ec3c48e9838d2b778b5f",
             "designSha256": "832c90160c7ecacadc85b79324cc8b97760f621727937c4e1df01d6c5d09b9b4"
           },
-          "digest": "464bbcd877fc788051e935b8d99d07820486eb194d38ec3c48e9838d2b778b5f"
+          "digest": "464bbcd877fc788051e935b8d99d07820486eb194d38ec3c48e9838d2b778b5f",
+          "decision": {
+            "status": "approved",
+            "at": "2026-12-27T11:23:04.167Z"
+          }
         }
       },
       {
