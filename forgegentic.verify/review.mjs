@@ -63,7 +63,7 @@ try {
           mimeType: "application/json",
           buffer: Buffer.from(
             JSON.stringify({
-              projects: [{ id: "legacy", policies: [], runs: [] }],
+              projects: [{ id: "legacy", name: "December", policies: [{revision:1},{revision:2}], runs: [{rows:[{case:"prior-31", verdict:"FAIL"}]}] }],
             }),
           ),
         });
@@ -72,7 +72,13 @@ try {
       await click("Migrate copies");
       await click("Restore backup");
       await visible("Backup restored");
+      await visible("Originals restored");
       await click("Back to workspace");
+      await page.reload();
+      await page.getByText("studio/legacy · December").press("Enter");
+      await page.getByText("Historical run 1", {exact:true}).press("Enter");
+      await visible("prior-31");
+      await visible("FAIL");
       const name = page.getByLabel("Project name");
       await name.fill(" ");
       await click("Create project");

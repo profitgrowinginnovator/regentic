@@ -306,6 +306,10 @@ fn index_archive(name: &str, data: &V) -> Result<V> {
         array(&data["projects"])?.as_slice()
     };
     for project in projects {
+        require(
+            project["runs"].is_null() || project["runs"].is_array(),
+            "Invalid run history. Choose an intact backup.",
+        )?;
         let id = project["id"]
             .as_str()
             .or(project["name"].as_str())
@@ -335,6 +339,53 @@ fn index_archive(name: &str, data: &V) -> Result<V> {
         entries.push(json!({"id":format!("{name}/{id}"),"revisions":policies.len(),"runs":project["runs"].as_array().map_or(0,Vec::len),"digest":digest(project)}));
     }
     Ok(json!(entries))
+}
+
+fn verified_copies(a: &V) -> Result<Vec<V>> {
+    let mut copies = Vec::new();
+    for f in array(&a["files"])? {
+        require(
+            hash(text(&f["raw"])?.as_bytes()) == f["digest"],
+            "Backup integrity check failed.",
+        )?;
+        let original: V = serde_json::from_str(text(&f["raw"])?)?;
+        require(
+            index_archive(text(&f["name"])?, &original)? == f["projects"],
+            "Migration map changed.",
+        )?;
+        copies.push(json!({"digest":f["digest"],"records":original,"projects":f["projects"]}));
+    }
+
+    Ok(copies)
+}
+
+// Only mount originals in the owner's response. The writable project table
+// and the destination's credentials and grants never include imported data.
+pub(super) fn reopen(db: &mut V) -> Result<()> {
+    if db["archive"]["restored"] != true {
+        return Ok(());
+    }
+    for copy in verified_copies(&db["archive"])? {
+        for (i, entry) in array(&copy["projects"])?.iter().enumerate() {
+            let id = text(&entry["id"])?;
+            let records = &copy["records"];
+            let mut project = if id.starts_with("studio/") {
+                records["projects"][i].clone()
+            } else {
+                json!({"policies":records["sources"],"runs":records["runs"],"targets":records["targets"],"mappings":records["mappings"]})
+            };
+            project["recoveredFrom"] = json!(id);
+            if !project["name"].is_string() {
+                project["name"] = json!(id);
+            }
+            if project["runs"].is_null() {
+                project["runs"] = json!([]);
+            }
+            array(&project["runs"])?;
+            push(&mut db["projects"], project)?;
+        }
+    }
+    Ok(())
 }
 
 pub(super) fn archive(a: &mut V, q: &V) -> Result<()> {
@@ -380,24 +431,11 @@ pub(super) fn archive(a: &mut V, q: &V) -> Result<()> {
                 a["conflicts"].as_array().is_none_or(Vec::is_empty) || a["separate"] == true,
                 "Identity conflict. Keep projects separate before migrating.",
             )?;
-            let mut copies = Vec::new();
-            for f in array(&a["files"])? {
-                require(
-                    hash(text(&f["raw"])?.as_bytes()) == f["digest"],
-                    "Backup integrity check failed.",
-                )?;
-                let original: V = serde_json::from_str(text(&f["raw"])?)?;
-                require(
-                    index_archive(text(&f["name"])?, &original)? == f["projects"],
-                    "Migration map changed.",
-                )?;
-                copies.push(
-                    json!({"digest":f["digest"],"records":original,"projects":f["projects"]}),
-                );
-            }
+            let copies = verified_copies(a)?;
             let active = q["action"] == "migrate";
             a["copies"] = if active { json!(copies) } else { V::Null };
             a["active"] = json!(active);
+            a["restored"] = json!(!active);
         }
         _ => return Err("Check the backup before continuing.".into()),
     }

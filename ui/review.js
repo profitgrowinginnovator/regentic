@@ -462,11 +462,27 @@ function projects() {
     "</details>"
   );
 }
+function recoveredProjects() {
+  if (!db.archive?.restored) return "";
+  const history = db.projects.filter(project => project.recoveredFrom);
+  return '<article><h2>Restored projects</h2><p>Owner only · Read-only history. Open a project to inspect its revisions and findings.</p>' +
+    history.map(project => {
+      const section = (label, items) => items.map((item, i) =>
+        '<details><summary>' + label + ' ' + (i + 1) + '</summary><pre>' +
+        escapeText(JSON.stringify(item, null, 2)) + '</pre></details>').join("");
+      return '<details><summary>' + escapeText(project.recoveredFrom) + ' · ' +
+        escapeText(project.name) + '</summary>' +
+        row("Revisions", project.policies.length) + row("Historical runs", project.runs.length) +
+        section("Policy revision", project.policies) + section("Historical run", project.runs) +
+        section("Evidence", [project.evidence, ...(Array.isArray(project.archive) ? project.archive : [])].filter(Boolean)) +
+        '</details>';
+    }).join("") + '</article>';
+}
 function stats() {
   const counts = [
     [
       "Projects",
-      Object.keys(JSON.parse(localStorage.invoiceIndex || "{}")).length,
+      Object.keys(JSON.parse(localStorage.invoiceIndex || "{}")).length + db.projects.filter(project => project.recoveredFrom).length,
       "Local workspace",
     ],
     ["Reports", p?.history.length || 0, "Completed runs"],
@@ -542,6 +558,7 @@ function render(target = p?.stage || "new") {
     '<div class="grid">' +
     content() +
     "</div>" +
+    (["new", "migration"].includes(target) ? recoveredProjects() : "") +
     projects();
   $("#workspace").textContent = p?.name || "My workspace";
   menu(false);
@@ -556,7 +573,7 @@ function migration() {
     "<article><h2>" +
     (a?.active
       ? "Migration verified"
-      : a
+      : a?.restored ? "Originals restored" : a
         ? "Dry run · Backup ready"
         : "Dry run · Choose original files") +
     "</h2><p>Schema 2 · Originals kept separately. Reviewed history stays read-only.</p>" +
