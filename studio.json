@@ -12556,9 +12556,10 @@
           }
         ],
         "discovery": {
-          "status": "running",
+          "status": "failed",
           "runId": "b86ef3da-df08-4490-a450-87583d8f255a",
-          "deadline": 1798489626473
+          "deadline": 1798489626473,
+          "error": "Discovery failed independent acceptance. See the run logs."
         }
       },
       {
