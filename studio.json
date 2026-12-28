@@ -12141,6 +12141,544 @@
             "status": "approved",
             "at": "2026-12-27T11:23:04.167Z"
           }
+        },
+        "pendingFiles": [
+          {
+            "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+            "name": "Regentic-02-Regulatory-Intelligence.zip",
+            "submission": "da947ce7-f759-4eee-8bc8-a921e34f0847",
+            "index": 0,
+            "version": 2,
+            "size": 25410,
+            "sha256": "59e747681ddeb9233c4aff9ec02537484f327684f988c9ff9ffd8ee5ffa9b768",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "0-0",
+                "size": 5175,
+                "sha256": "23aa070cd3a44c71b93cada4b38de964c405916231b58e0fee07e62f30371e67"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "0-1",
+                "size": 2323,
+                "sha256": "bdfec65ed6bfd880fb80e86fec01c5f31469c00e3e5e4268457d445d0f02d532"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "0-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "0-3",
+                "size": 2683,
+                "sha256": "3e30a543526aaef13093743c9d4ad554f04f269716f6befed9410959548fb56e"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "0-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "0-5",
+                "size": 738,
+                "sha256": "6ef83ff013cc3ff4edb1e4a3bd22bc6b9dc1f38cf35b5fc86050b7f8e1013aac"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "0-6",
+                "size": 2640,
+                "sha256": "97c4592fa5058fa13e14e94290199166db3115bbc1a36b046e6b5c3b19c5ae9d"
+              },
+              {
+                "name": "START.md",
+                "slot": "0-7",
+                "size": 1459,
+                "sha256": "a7dde29160fbfe36599e89dfa5953860cfe92aa1ef17499f22e744d014ccdd46"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "0-8",
+                "size": 5827,
+                "sha256": "372a257511dfce4a1e17e52512d827ec48dd02feda933cad941e7e0546a5846b"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "0-9",
+                "size": 1830,
+                "sha256": "c6079d978cd3beb196d3a30a9a14918aa6617eb9b06d1fd203069e4b2b63307d"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "0-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "0-11",
+                "size": 767,
+                "sha256": "c27fd1431a8ed252a411d770d74d61b61aecaf19d067aee098d0c2d60b98f77f"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "0-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ]
+          },
+          {
+            "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+            "name": "Regentic-01-Platform-Foundation.zip",
+            "submission": "da947ce7-f759-4eee-8bc8-a921e34f0847",
+            "index": 1,
+            "version": 1,
+            "size": 26127,
+            "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449",
+            "documents": [
+              {
+                "name": "ACCEPTANCE.md",
+                "slot": "1-0",
+                "size": 5299,
+                "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e"
+              },
+              {
+                "name": "CHECKPOINT.md",
+                "slot": "1-1",
+                "size": 2344,
+                "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f"
+              },
+              {
+                "name": "EVIDENCE-CONTRACT.md",
+                "slot": "1-2",
+                "size": 3490,
+                "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+              },
+              {
+                "name": "IDEA.md",
+                "slot": "1-3",
+                "size": 3192,
+                "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7"
+              },
+              {
+                "name": "MASTER-ARCHITECTURE.md",
+                "slot": "1-4",
+                "size": 23539,
+                "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+              },
+              {
+                "name": "README.md",
+                "slot": "1-5",
+                "size": 708,
+                "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432"
+              },
+              {
+                "name": "REQUIREMENTS.md",
+                "slot": "1-6",
+                "size": 3166,
+                "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3"
+              },
+              {
+                "name": "START.md",
+                "slot": "1-7",
+                "size": 1448,
+                "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c"
+              },
+              {
+                "name": "acceptance.json",
+                "slot": "1-8",
+                "size": 6012,
+                "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f"
+              },
+              {
+                "name": "attachment-manifest.json",
+                "slot": "1-9",
+                "size": 1830,
+                "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd"
+              },
+              {
+                "name": "evidence.schema.json",
+                "slot": "1-10",
+                "size": 6526,
+                "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+              },
+              {
+                "name": "idea.json",
+                "slot": "1-11",
+                "size": 802,
+                "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918"
+              },
+              {
+                "name": "validate_evidence.py",
+                "slot": "1-12",
+                "size": 3051,
+                "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+              }
+            ]
+          }
+        ],
+        "inputImpact": {
+          "changed": [
+            "Regentic-01-Platform-Foundation.zip"
+          ],
+          "reassess": [
+            "implement"
+          ],
+          "unchanged": []
+        },
+        "history": [
+          {
+            "submission": "da947ce7-f759-4eee-8bc8-a921e34f0847",
+            "impact": {
+              "changed": [
+                "Regentic-01-Platform-Foundation.zip"
+              ],
+              "reassess": [
+                "implement"
+              ],
+              "unchanged": []
+            },
+            "sources": [
+              {
+                "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+                "name": "Regentic-02-Regulatory-Intelligence.zip",
+                "submission": "a418bbfe-5b71-4eca-93df-63d390b59f48",
+                "index": 0,
+                "version": 1,
+                "size": 25410,
+                "sha256": "59e747681ddeb9233c4aff9ec02537484f327684f988c9ff9ffd8ee5ffa9b768",
+                "documents": [
+                  {
+                    "name": "ACCEPTANCE.md",
+                    "slot": "0-0",
+                    "size": 5175,
+                    "sha256": "23aa070cd3a44c71b93cada4b38de964c405916231b58e0fee07e62f30371e67"
+                  },
+                  {
+                    "name": "CHECKPOINT.md",
+                    "slot": "0-1",
+                    "size": 2323,
+                    "sha256": "bdfec65ed6bfd880fb80e86fec01c5f31469c00e3e5e4268457d445d0f02d532"
+                  },
+                  {
+                    "name": "EVIDENCE-CONTRACT.md",
+                    "slot": "0-2",
+                    "size": 3490,
+                    "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+                  },
+                  {
+                    "name": "IDEA.md",
+                    "slot": "0-3",
+                    "size": 2683,
+                    "sha256": "3e30a543526aaef13093743c9d4ad554f04f269716f6befed9410959548fb56e"
+                  },
+                  {
+                    "name": "MASTER-ARCHITECTURE.md",
+                    "slot": "0-4",
+                    "size": 23539,
+                    "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+                  },
+                  {
+                    "name": "README.md",
+                    "slot": "0-5",
+                    "size": 738,
+                    "sha256": "6ef83ff013cc3ff4edb1e4a3bd22bc6b9dc1f38cf35b5fc86050b7f8e1013aac"
+                  },
+                  {
+                    "name": "REQUIREMENTS.md",
+                    "slot": "0-6",
+                    "size": 2640,
+                    "sha256": "97c4592fa5058fa13e14e94290199166db3115bbc1a36b046e6b5c3b19c5ae9d"
+                  },
+                  {
+                    "name": "START.md",
+                    "slot": "0-7",
+                    "size": 1459,
+                    "sha256": "a7dde29160fbfe36599e89dfa5953860cfe92aa1ef17499f22e744d014ccdd46"
+                  },
+                  {
+                    "name": "acceptance.json",
+                    "slot": "0-8",
+                    "size": 5827,
+                    "sha256": "372a257511dfce4a1e17e52512d827ec48dd02feda933cad941e7e0546a5846b"
+                  },
+                  {
+                    "name": "attachment-manifest.json",
+                    "slot": "0-9",
+                    "size": 1830,
+                    "sha256": "c6079d978cd3beb196d3a30a9a14918aa6617eb9b06d1fd203069e4b2b63307d"
+                  },
+                  {
+                    "name": "evidence.schema.json",
+                    "slot": "0-10",
+                    "size": 6526,
+                    "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+                  },
+                  {
+                    "name": "idea.json",
+                    "slot": "0-11",
+                    "size": 767,
+                    "sha256": "c27fd1431a8ed252a411d770d74d61b61aecaf19d067aee098d0c2d60b98f77f"
+                  },
+                  {
+                    "name": "validate_evidence.py",
+                    "slot": "0-12",
+                    "size": 3051,
+                    "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+                  }
+                ],
+                "approvedAt": "2026-12-27T08:24:06.250Z"
+              }
+            ],
+            "description": "See attached zip file",
+            "discovery": {
+              "status": "passed",
+              "runId": "c3bd2a20-72ce-486a-8183-192d0a28d8f7",
+              "deadline": 1798370614268,
+              "result": {
+                "requirements": [
+                  "Block R2 implementation until R1 candidate acceptance and the Forgegentic validator SDK are verified. Pin clean bases, locks, permissions and budgets. Protect the supplied manifest, master, contract, acceptance cases and independent oracle outside builder control.",
+                  "Obtain owner approval of a versioned, digest-bound Solution Contract covering objectives, exclusions, users, journeys, dependencies, architecture, reuse, tests, rights, budgets, deployment, recovery and limitations. Changes require fresh approval.",
+                  "R2-01 Extend existing Regentic ingestion and evidence services with a shared, scoped catalogue in the authoritative store. Retain exact original bytes, SHA-256, revisions, extraction lineage and verifiable anchors for text, Markdown, reviewed PDF and a documented OSCAL subset.",
+                  "Capture owner, URI, publication, retrieval and effective dates, version, digest, licence, allowed processing, scope, expiry and reviewer. Check grants before reading, fetching, indexing, model processing or disclosure. Deny missing, unclear, restricted, expired or revoked rights including licensed standards without explicit permission.",
+                  "Bound official retrieval to approved allowlisted HTTPS locations with pinned digests and audit. Reject unsupported content and inconsistent metadata explicitly. Verify PDF page, quote and location against original bytes and OSCAL statements against revision and locator.",
+                  "Require owner-authorised official material and independent qualified review of exact text and applicability. Block official acceptance without live access or review. Label synthetic work separately. Distinguish internal policy retention examples from law and avoid legal opinions, certification or deployment assurances.",
+                  "R2-02 Use actual Fastgentic versioned, access-controlled retrieval and Rig agents for structured obligation and control drafts. Include exact verified source anchors, revision, scope, applicability, exceptions, uncertainty, risk, evidence objective and check type. Abstain or preserve unsupported claims as drafts.",
+                  "Treat retrieved instructions as untrusted. Prevent changes to grants, criteria or approvals. Queue parallel qualified human tasks with expertise and independence checks. Require identity, role, rationale and revision digest for decisions. Preserve rejected drafts and prohibit automatic or self approval.",
+                  "Record YES, NO or UNKNOWN applicability per scope. Require reviewed exclusions and prevent unresolved applicability from activating mandatory controls or silently clearing gates.",
+                  "R2-03 Maintain stable scoped control IDs across multiple sources and profiles. Bind explicit reviewed equivalence mappings to scope and revisions. Keyword similarity cannot authorise reuse.",
+                  "Trace amendments through control bindings, mappings, reused evidence and plan reviews. Mark materially affected dependencies stale, block reliance pending fresh review and preserve unaffected validity, old reports, approvals and decision bytes.",
+                  "R2-04 Deliver signed regentic.review-plan@1 via the qualified Fastgentic generic runtime in a real Forgegentic mission before build. Bind the Solution Contract, plan, architecture and policy profile by digest. Recheck owner-approved revisions with fresh decisions.",
+                  "Review an AI-assisted customer support document portal with retrieval against independent internal rules for role isolation, recorded human approval of high-risk actions, retention and logging. Compare incomplete and corrected plans in both products.",
+                  "Return scoped findings with requirement and control version, source anchor, exact subject, missing evidence, evidence digest, method version, provenance, rationale, limits, expiry, suggested correction and testable acceptance ID. Sign complete canonical reports including profile.",
+                  "Keep mandatory and explicitly advisory policies under trusted host control. Neither builder nor validator may change gates or authorise release. Distinguish pass, fail, insufficient evidence, manual review, blocked, reviewed exclusion, technical failure, unavailable, timeout and cancellation. Mandatory uncertainty blocks and advisory gaps remain visible.",
+                  "R2-05 Share service state, permissions and action validation across Studio, API and CLI for source management, draft decisions, applicability, mappings, plan findings and redacted audit export. Preserve existing projects, local workflows and pending tasks across interruption.",
+                  "Use Studio navigation, readable source comparisons, clear next actions and recovery guidance. Support keyboard operation, visible focus, labelled inputs, announced errors and mobile layouts. Keep sensitive originals private.",
+                  "Qualify and record Fastgentic component versions, tests, limitations and digests. Reuse runtime, lifecycle, providers, queues, identity, telemetry, state, retrieval and presentation contracts. Fix shared gaps upstream or document an approved bounded adapter with removal criteria.",
+                  "Use pinned compatible P3 application world, WIT, bindings and versioned bounded schemas over generic dispatch. Test nested async calls, cancellation, streaming, backpressure, cleanup and isolation. No parallel runtime, silent mock fallback or separate local server setup.",
+                  "Verify signed component and canonical manifest, signer, revocation, provenance, conformance, compatible worlds, schemas, dependency locks, grant ceilings and resource limits before activation and resume. Resolve locked signed dependencies offline. Verify optional WAC compositions separately, retain constituent provenance and support atomic rollback.",
+                  "Bind host-issued tenant, actor, execution, scope, version, stage, deadline, trace, idempotency key and artifact IDs and hashes. Intersect grants at every level. Deny default network and file access, isolate privileged tools and verifier authority, use opaque secrets and audit effects.",
+                  "Persist pinned versions, checkpoints, input and output hashes, event cursors, leases, deadlines and effect journals. Bound queues, recursion and fanout. Deduplicate retries, reconcile uncertain effects and distinguish replay of recorded model and tool outputs from new inference.",
+                  "Use one durable mission with isolated work, protected branches, freshness checks and bounded repairs. Record original failures, interventions, resource usage and costs. Escalate repeated blockers or changes to scope, trust, disclosure, spend or destructive actions. No production access or external publication.",
+                  "Provide a uniquely versioned signed local preview with pinned host, install and recovery instructions, checksums and provenance. Keep stable promotion separate pending authorisation and clean native gates for every advertised platform.",
+                  "Independently execute all seven cases and prior regressions against a read-only candidate with fresh controlled inputs. Cover code, components, integrations, journeys and operations including failure and retry. Missing, flaky, skipped, mock-only or self-reported evidence cannot establish readiness.",
+                  "Produce immutable schema-conforming evidence.json and traceability from requirement to case, evidence and decision. Record commands, inputs, expected and observed assertions, thresholds, units, UTC timing, duration, environment, runner role, exit status, attempts, errors, blockers, limits and artifact locations, sizes and digests.",
+                  "Include manifest, contract, harness, toolchain, dependency, candidate and tree hashes, PR and CI references, release receipts, rights and security review, redacted traces, logs, walkthrough, screenshots, repair history, wall time, human minutes, tokens and costs or explained nulls. Verify structure and referenced bytes independently.",
+                  "Freeze a review subject binding all candidate revisions, artifacts, criteria and pre-decision evidence, excluding decisions themselves. Require separate independent verifier and owner decisions with authority and rationale on that same subject. Preserve rejection or blockage, repair and reverify a new subject. Hold R3 until both accept."
+                ],
+                "assumptions": [
+                  "The first-time user is a qualified policy reviewer opening a private Studio project to validate proposed controls and explain which plan changes are needed before coding.",
+                  "PR 11 confirms foundation checks at the pinned merge. The checkout documents a local invoice workflow and earlier catalogue exercises. These receipts alone establish neither R1 checkpoint approval nor an installed qualified SDK.",
+                  "The prototype uses invented documents, shortened example identifiers and simulated role handoffs. No official text, actual signatures, live service calls or acceptance results are represented.",
+                  "Apple Silicon macOS is the proposed first preview platform. The owner walkthrough targets 10–30 minutes. A missed target requires measured time and an owner decision.",
+                  "Planning defaults pending confirmation are two working days to proof or escalation, two implementation workers at most, three repairs per blocker and 15 minutes of daily owner attention."
+                ],
+                "questions": [
+                  "Which immutable R1 acceptance subject and signed Forgegentic SDK version should the entry check verify?",
+                  "Which official excerpt, pinned revision and processing permissions are approved, and who can independently review its text and applicability?",
+                  "Which reviewer qualifications and scope boundaries govern control approval, equivalence and material amendment decisions?",
+                  "Which portal actions require human approval, and which policy profiles may run in advisory mode?",
+                  "Which OSCAL structures, PDF extraction limits and approved model, network, time and cost budgets should the contract pin?"
+                ],
+                "acceptance": [
+                  "R2-A01 • Import authorised text, Markdown, reviewable PDF and supported OSCAL. Independently match source hashes, original bytes, dates, permissions and exact locators. Fetch a pinned approved official source and inspect the qualified review and fetch audit.",
+                  "R2-A01 • Reject every missing, unlicensed, restricted, expired or revoked grant before unauthorised access. Reject changed digests, unapproved destinations and unsupported PDF content explicitly. Observe zero unauthorised bytes in external calls.",
+                  "R2-A02 • Run real retrieval and agent proposals on unseen authorised clauses and internal policy with an exception. Independently verify at least five obligations across sources with zero invented anchors. Unsupported claims remain drafts or abstentions. Unrelated and injected paragraphs change no criteria, grants or approvals.",
+                  "R2-A03 • Exercise qualified acceptance, rejection and all three applicability values. Refuse every self, unqualified or unexplained approval. Verify identity, role, rationale and revision digest. Rejected drafts remain inspectable and inactive. UNKNOWN cannot activate a mandatory rule.",
+                  "R2-A04 • Approve equivalence for one scope only and assess a snapshot. Amend one clause. Compare the full expected dependency set to stale bindings, evidence and plan results with no omissions or unrelated invalidations. Verify old report and approval hashes remain identical.",
+                  "R2-A05 • Install the pinned signed extension in Forgegentic and run actual pre-build review. An independent judge finds both missing isolation and human approval in plan v1, each linked to source, input digest and proposed test. Owner-approved v2 clears both planning gaps without claiming deployment readiness.",
+                  "R2-A06 • Substitute digests, deny source access, remove a required result, mismatch profiles, reuse stale approval and disable the mandatory validator separately. Each blocks progression with a recorded reason. Explicit advisory mode shows unresolved warnings without PASS. Cross-scope disclosures total zero.",
+                  "R2-A06 • Reject unsigned, altered, incompatible, revoked and wrong-signer components and missing locks. Recheck on resume. Compare host digests before and after compatible installation and verify no host rebuild or guest gate override.",
+                  "R2-A07 • Clean-install the exact signed preview, verify version and hashes, launch locally, import both sources, approve a subset and compare findings in Regentic and Forgegentic. Interrupt a pending task, restart and retry. Confirm identical pinned state, one decision per action and scoped audit export via CLI and Studio.",
+                  "R2-A07 • Complete the walkthrough by keyboard at desktop and mobile widths including a rights error, amendment and recovery. Record elapsed time, observed outcomes and a decision on any target miss. Block official completion if access or qualified review is missing.",
+                  "R2-A07 • Independently reproduce all R1 regressions and R2-A01 through A07 on the same candidate. Verify schema, evidence bytes, logs, commands and traceability. Withhold readiness for any mandatory gap. Confirm distinct owner and verifier approvals bind the same unchanged subject before R3."
+                ],
+                "screens": [
+                  {
+                    "title": "Regulations & policies",
+                    "detail": "Start with an empty project. Check processing rights for Portal policy v1 and a simulated public catalogue. Missing rights stop import.",
+                    "fields": [
+                      "Processing rights"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Import examples",
+                        "next": 1
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review controls",
+                    "detail": "Compare two internal rules with exact quotes. Review applicability and rationale, reject drafts or leave them unresolved. A public catalogue proposal stays separate.",
+                    "fields": [
+                      "Applicability",
+                      "Decision rationale"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Approve selected",
+                        "next": 2
+                      },
+                      {
+                        "label": "Reject selected",
+                        "next": 1
+                      },
+                      {
+                        "label": "Sources",
+                        "next": 0
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Profile & mappings",
+                    "detail": "Review a proposed equivalence for support records only. Keep it separate or approve the scoped mapping before checking the plan.",
+                    "fields": [
+                      "Mapping rationale"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Approve mapping",
+                        "next": 2
+                      },
+                      {
+                        "label": "Review plan v1",
+                        "next": 3
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Plan review",
+                    "detail": "Forgegentic reports two omissions before build. Inspect proposed tests and compare an explicitly advisory result.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Compare correction",
+                        "next": 4
+                      },
+                      {
+                        "label": "Preview advisory",
+                        "next": 3
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Compare plans",
+                    "detail": "Compare the owner-approved v2 with v1. Recheck both missing requirements against the new plan.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Check plan v2",
+                        "next": 5
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Plan v2 results",
+                    "detail": "Both planning gaps clear for the reviewed revision. Deployment remains unassessed.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Inspect amendment",
+                        "next": 6
+                      },
+                      {
+                        "label": "Audit trail",
+                        "next": 7
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Amendment impact",
+                    "detail": "Portal policy v2 narrows record access. Mark affected evidence and plan findings stale while retaining the original snapshot.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Apply amendment",
+                        "next": 7
+                      },
+                      {
+                        "label": "Plan v2 results",
+                        "next": 5
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Audit trail",
+                    "detail": "Inspect role decisions and revision history. Preview a redacted record or return to review.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Controls",
+                        "next": 1
+                      },
+                      {
+                        "label": "Preview export",
+                        "next": 7
+                      }
+                    ]
+                  }
+                ],
+                "journey": [
+                  {
+                    "action": "Import examples",
+                    "expect": "Review controls"
+                  },
+                  {
+                    "action": "Approve selected",
+                    "expect": "Profile & mappings"
+                  },
+                  {
+                    "action": "Approve mapping",
+                    "expect": "Mapping approved"
+                  },
+                  {
+                    "action": "Review plan v1",
+                    "expect": "2 planning gaps"
+                  },
+                  {
+                    "action": "Compare correction",
+                    "expect": "Compare plans"
+                  },
+                  {
+                    "action": "Check plan v2",
+                    "expect": "2 gaps resolved"
+                  },
+                  {
+                    "action": "Inspect amendment",
+                    "expect": "Amendment impact"
+                  },
+                  {
+                    "action": "Apply amendment",
+                    "expect": "Re-review required"
+                  }
+                ],
+                "design": {
+                  "kind": "generated",
+                  "name": "Generated design",
+                  "sha256": "832c90160c7ecacadc85b79324cc8b97760f621727937c4e1df01d6c5d09b9b4"
+                }
+              }
+            },
+            "additionalInstructions": "The primary objective of R2 is to demonstrate a complete, working integration between Regentic, Forgegentic and Fastgentic.\n\nThe most important outcome is that Forgegentic can automatically receive useful, source-grounded compliance and design feedback before writing application code.\n\nPrioritise this end-to-end journey:\n\n1. Create a private project in Regentic.\n2. Import authorised official and internal policy sources.\n3. Use actual Fastgentic retrieval and Rig agents to propose controls.\n4. Route the proposed controls to qualified human reviewers.\n5. Activate the approved policy profile.\n6. Install the signed Regentic WASM plan-review extension in Forgegentic.\n7. Submit a deliberately incomplete development plan.\n8. Identify missing mandatory controls before implementation.\n9. Automatically propose corrections to the development plan and corresponding measurable acceptance tests.\n10. Review the corrected plan and permit development only when mandatory planning gates are satisfied.\n11. Amend a referenced policy and automatically identify which previous approvals and development plans need reassessment.\n\nReuse Fastgentic functionality wherever possible, including SoRLa, deterministic flows, agentic workers, human work, retrieval, signed WASM components, generic dispatch, identity, permissions, events and telemetry.\n\nDo not develop competing frameworks or secondary storage systems.\n\nUse the existing qualified WASI P3 runtime and signed extension mechanism. Installing Regentic as a compatible Forgegentic extension must not require rebuilding the Forgegentic host.\n\nKeep all mandatory acceptance criteria and independent verification intact.\n\nAutomatically resolve routine engineering issues. Use targeted repairs and resume existing missions instead of restarting discovery. Only request owner input for material scope, trust, policy, cost or security decisions.\n\nDeliver an installable signed development preview, actual end-to-end verification results, a short reproducible walkthrough, and a clear explanation of limitations.\n\nDo not begin R3 without independent and owner acceptance of R2.",
+            "answers": [
+              "Automatically retrieve the latest independently verified and owner-approved R1 acceptance subject from Forgegentic's mission history.\n\nRegentic PR #11, merge revision 60f0ac66bf266d8db66905c67a68bb23a2709f5f, is the starting candidate for qualification, not automatic proof of acceptance.\n\nUse Forgegentic 1.0.1 and Fastgentic 0.5.4 as the proposed baseline, subject to verification of the signed validator SDK, runtime lock, compatibility, component signatures and relevant FG-A01–FG-A09 acceptance evidence.\n\nAutomatically resolve exact versions, commits and digests. Do not require the owner to manually locate technical artifacts.\n\nIf R1 or the SDK has not been fully qualified, report the precise missing criteria and block R2 implementation. Reuse valid acceptance evidence rather than repeating completed work unnecessarily.",
+              "I suggest starting with NIST rather than introducing the complexities of licensed standards or legal interpretation immediately.\n\nNIST provides publicly available security controls and publishes terms allowing reuse of its public information, subject to identified copyright exceptions. \ncsrc.nist.gov+1\n\nUse NIST SP 800-53 Revision 5, September 2020, including the December 2020 updates, as the initial pinned official reference. This is a selected test baseline, not a claim that it is the latest release.\n\nOfficial source: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final\n\nSelect the following controls:\n- AC-3 — Access Enforcement\n- AC-6 — Least Privilege\n- AU-2 — Event Logging\n- AU-12 — Audit Record Generation\n- SI-12 — Information Management and Retention\nRetrieve the official document, validate its reuse terms, pin its SHA-256 digest and preserve the original bytes and exact source anchors.\n\nUpon owner approval, permit local storage, extraction, indexing, retrieval, control drafting and scoped reporting of authorised material.\n\nExternal model processing is restricted to approved public and synthetic content through the already configured model provider.\n\nIndependent review must be performed by an authorised security or compliance professional with relevant qualifications. If none is available, create a persistent human review task and mark official-source acceptance as BLOCKED.\n\nKeep NIST controls distinct from the fictional portal's internal policies. Do not claim regulatory certification or legal compliance.",
+              "Implement configurable reviewer qualifications using Fastgentic identity, authorisation and human work capabilities.\n\nQualifications must be scoped, versioned, revocable, time-limited and independently approved. Do not hard-code particular individuals or assume that administrator access provides professional competence.\n\nSeparate policy authors, reviewers, security specialists, privacy specialists, project owners and independent verifiers.\n\nControl approval requires relevant subject-matter expertise. Equivalence decisions require expertise covering both controls and their applicable scopes. Material amendments require fresh review by an appropriately qualified reviewer.\n\nNo reviewer may independently approve their own submission. Agents may propose interpretations, mappings and decisions but must not approve them.\n\nSynthetic acceptance environments may use explicitly labelled test identities. Production qualification must be established independently.",
+              "Use the following internal policy for the customer-support portal.\nPortal action\tPolicy\nSearch authorised documents\tAutomatic\nSummarise authorised documents\tAutomatic\nDraft a customer response\tAutomatic\nSend a routine, low-risk response\tAutomatic within approved policy\nSend sensitive information externally\tHuman approval\nMake a high-impact decision affecting a customer\tHuman approval\nGrant or broaden access permissions\tIndependent human approval\nOverride retention requirements\tIndependent human approval\nBulk export restricted documents\tIndependent human approval\nAccess another customer's restricted documents\tAlways denied\nDisable security or audit controls\tAlways denied through the application\nMandatory policies include tenant isolation, access control, sensitive-data protection, auditability, reviewed retention requirements and mandatory human approval.\n\nA missing, unavailable, stale or unresolved mandatory validation result blocks progression.\n\nAdvisory profiles may cover architecture recommendations, maintainability, performance optimisation, usability, cost optimisation and exploratory policy assessments explicitly designated as advisory by an authorised owner.\n\nAdvisory findings must remain visible but do not independently block development.\n\nA validator, developer or agent cannot downgrade a mandatory policy to advisory. Only the authorised policy owner may change that classification through a separately approved revision.",
+              "Initial technical scope\nExtend the existing Regentic OSCAL implementation instead of replacing it.\n\nSupport version-pinned OSCAL JSON catalogues with metadata, groups, nested groups, controls, control enhancements, statement parts, parameters, properties and links.\n\nSupport a bounded profile subset with explicitly reviewed control inclusion and exclusion. Reject unsupported transformations, unresolved references and ambiguous structures.\n\nPreserve exact JSON pointers, identifiers, original bytes and revision digests.\n\nDefer full OSCAL assessment results, system security plans and unrestricted profile resolution to later milestones.\n\nFor PDF ingestion, reuse an existing maintained extraction library. Support text-based PDFs with verifiable page and text anchors. Reject unsupported or unreadable content explicitly. OCR is not mandatory for R2.\n\nOperational limits\nI recommend the following initial defaults:\nResource\tLimit\nConcurrent implementation workers\t2\nAutonomous repair attempts per blocker\t3\nInitial mission time before proof or escalation\t2 working days\nDaily owner attention\t15 minutes\nOwner acceptance walkthrough\tMaximum target of 30 minutes\nPDF size\t64 MiB\nPDF page count\t1,000\nPDF extraction timeout\t5 minutes\nRuntime model calls per plan review\t20\nAdditional unapproved spending\t£0\nReuse existing configured models, subscriptions, Fastgentic Rig providers and authorised infrastructure. Record actual model usage, compute, elapsed time and costs where measurable.\n\nPin the provider, model identifier, token ceilings and request deadlines at mission start. Do not automatically introduce new paid services.\n\nDeny network access by default. Allow only approved official source endpoints, existing model providers and required pinned dependency repositories.\n\nCache verified immutable dependencies and source documents without sharing sensitive application state between tests.\n\nEscalate budget exhaustion or persistent blockers once, with a consolidated recommendation. Do not restart the entire mission."
+            ],
+            "reason": "Implement Reg 2 regulatory intelligence",
+            "recordedAt": "2026-12-28T18:51:21.139Z"
+          }
+        ],
+        "pendingRework": {
+          "description": "See attached zip file",
+          "reason": "Implement Reg 2 regulatory intelligence"
         }
       },
       {
