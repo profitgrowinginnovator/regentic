@@ -12280,7 +12280,6 @@
           }
         ],
         "reason": "Implement Reg 2 regulatory intelligence",
-        "lifecycle": "rework",
         "prototypeHistory": [
           {
             "id": "6d4f339f-012d-45d8-977d-3fdf9d39ed26",
@@ -12535,7 +12534,12 @@
               "at": "2026-12-27T11:23:04.167Z"
             }
           }
-        ]
+        ],
+        "discovery": {
+          "status": "running",
+          "runId": "8832dd67-462e-4772-a8a5-3d27fac17ce8",
+          "deadline": 1798484795890
+        }
       },
       {
         "priority": "High",
