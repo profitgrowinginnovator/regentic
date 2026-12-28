@@ -97,3 +97,11 @@ Run `sh forgegentic.verify/suite.sh` once in a fresh offline Linux arm64 verifie
 Only Fastgentic 0.5.4 receives the shared HOME. Check all cached files against the image manifest before reuse and after doctor. The security phase changes a private copy of sqlite.wasm and requires rejection. Each phase creates fresh project storage. Browser profiles and the server data directory are separate from the runtime cache. The launch test verifies the same invoice project ID after restart and restore and rejects an unrelated key.
 
 The invoice browser test verifies both report exports, Escape on mobile, an altered replay input, matching proof requests and explicit separation of conflicting legacy IDs. The Rust boundary test checks consent expiry at the recorded assessment time. A stale consent record must leave the amount and specialist check unchanged. The independent browser entry point is `sh forgegentic.verify/ux.sh`.
+
+### Review and access regressions
+
+| User story | Required result | Test |
+| --- | --- | --- |
+| A reviewer changes scope or interpretation without replacing the source. | Approved revisions supersede the old target. Current assessment blocks, other controls remain usable and the original report still verifies against its snapshot. | `sh forgegentic.verify/functional.sh` runs `web.mjs`. |
+| An owner compares revised invoices. | Swapping rule IDs is rejected before review. Restore the original IDs and raise the limit. Only the amount changes. The browser also exercises the comparison function with reversed findings and reordered cases. | `sh forgegentic.verify/functional.sh` runs `review.mjs` at both widths. |
+| A project member reads a legacy project. | An unrelated token gets a nonzero exit and empty stdout for export, use, assessment and historical replay. A designated reviewer can assess. | `sh forgegentic.verify/security.sh` |

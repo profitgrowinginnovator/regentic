@@ -144,18 +144,7 @@ pub fn ingest(db: &mut V, file: &str, input: &str) -> Result<()> {
         })
         .map(|(pin, _)| pin.clone())
         .collect::<Vec<_>>();
-    for (pin, b) in db["targets"].as_object().into_iter().flatten() {
-        if b["mapped_from"]
-            .as_array()
-            .is_some_and(|pins| pins.iter().any(|p| stale.iter().any(|s| p == s.as_str())))
-            && !stale.contains(pin)
-        {
-            stale.push(pin.clone())
-        }
-    }
-    for pin in &stale {
-        db["stale"][pin] = json!(rev);
-    }
+    assessment::mark_stale(db, &mut stale, rev);
     push(
         &mut db["sources"],
         json!({"policy_id":id,"revision":rev,"original":raw,"sha256":m["sha256"],"rights":m["rights"],"manifest":m,"controls":[c],"approvals":[],"impacts":impacts,"stale_targets":stale}),

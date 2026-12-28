@@ -38,7 +38,7 @@ function action({op,token='',rev,name,records,id,repository}){
   const source=sources.find(s=>s.revision===rev)
   const draft=state.drafts.find(d=>d.id===id)
   const report=state.history.find(r=>r.id===id)
-  const stale=r=>sources.some(s=>Number(s.revision)>Number(r.revision))||state.history.at(-1).snapshot!==r.snapshot
+  const stale=r=>r.findings.some(f=>db.stale?.[f.pin]!=null)||sources.some(s=>Number(s.revision)>Number(r.revision))||state.history.at(-1).snapshot!==r.snapshot
   const path=root+'/snapshot-'+sha(records||'')
   switch(op){
     case 'view':

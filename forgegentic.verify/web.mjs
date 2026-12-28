@@ -79,5 +79,21 @@ assert.deepEqual(pass.counts,{PASS:2})
 fs.writeFileSync(tmp+'/proof',proof)
 fs.writeFileSync(tmp+'/report.json',JSON.stringify(pass))
 execFileSync(process.execPath,['replay.mjs',tmp+'/web',tmp+'/report.json',tmp+'/proof'])
+// Keep original bytes and source revision while changing reviewed metadata.
+const cli=(token,...args)=>execFileSync(process.env.REG_BIN,[tmp+'/web',...args],
+ {env:{...process.env,REG_TOKEN:token},encoding:'utf8',stdio:'pipe'})
+const policy='SYNTHETIC-POLICY'
+const pin=pass.findings[0].pin
+for(const revision of [2,3]){
+ cli(owner,'revise',policy,'1','SYN-RET@'+(revision-1),'changed-scope','team','manual',revision===2?'first':'updated','timestamps')
+ cli(sam,'approve',policy,'1','SYN-RET@'+revision,'sam','reviewed','confirmed')
+ const result=JSON.parse(cli(owner,'assess',pin,tmp+'/proof'))
+ assert.equal(result.verdict,'BLOCKED')
+ assert.match(result.basis,/STALE/)
+ assert.equal(result.results,undefined)
+ assert.throws(()=>cli(sam,'review-target',policy,'1','SYN-RET@1','retention','retention-days',tmp+'/proof','v1','sam','again'))
+ assert.equal(JSON.parse(cli(owner,'assess',pass.findings[1].pin,tmp+'/proof')).results[0].verdict,'PASS')
+ execFileSync(process.execPath,['replay.mjs',tmp+'/web',tmp+'/report.json',tmp+'/proof'])
+}
 const {exercise}=await import('./signed.mjs')
 exercise(tmp,pass,r)

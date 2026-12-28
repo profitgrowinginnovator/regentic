@@ -5,3 +5,4 @@ Keep staged archives immutable and compare installed executable hashes. Public d
 Keep the native staging list in sync with Cargo Binstall archive formats. Check both root binaries and rehearse missing archives in an empty prefix.
 Keep native release promotion separate from source verification. Require independent review of the candidate before approving the release environment.
 Verify architecture-specific Fastgentic executable and signature digests before running offline doctor with a shared runtime-only home inside each isolated verifier. Verify cached files before reuse and keep application state separate.
+Keep historical replay separate from current eligibility. Compare findings by project, policy, invoice, subject and control ID. Preserve each ID’s rule across revisions.

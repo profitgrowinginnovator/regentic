@@ -123,6 +123,15 @@ try {
       );
       await click("Revise limit");
       await visible("Invoice policy");
+      await page.getByText("Control IDs and invoice evidence").click();
+      const controls = ["Amount", "Consent", "Delivery note"].map(
+        (name) => page.getByLabel(name + " control ID"),
+      );
+      const ids = await Promise.all(controls.map((c) => c.inputValue()));
+      for (let i = 0; i < 3; i++) await controls[i].fill(ids[(i + 2) % 3]);
+      await click("Invite reviewer");
+      await visible("Control ID already belongs to another rule");
+      for (let i = 0; i < 3; i++) await controls[i].fill(ids[i]);
       await click("Invite reviewer");
       await visible("Previous approval is stale");
       await click("Approve policy");
@@ -134,6 +143,19 @@ try {
       await click("Compare runs");
       await visible("Run 1 → Run 2");
       await visible("Amount changed from Fail to Pass");
+      await visible("Consent unchanged");
+      await visible("Delivery note unchanged");
+      const changes = await page.evaluate(() => {
+        const a = p.history[0], b = p.history[1];
+        const other = structuredClone(a);
+        other.evidence.invoice += "-other";
+        const reordered = structuredClone(b);
+        reordered.findings.reverse();
+        return compareCases([a, other], [other, reordered])
+          .filter(({ finding, before }) => finding.result !== before?.result)
+          .map(({ kind }) => kind);
+      });
+      assert.deepEqual(changes, [0]);
       await click("Try altered input");
       await visible("Evidence digest mismatch");
       await click("Replay originals");

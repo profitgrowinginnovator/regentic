@@ -79,11 +79,69 @@ fn prior(_: &V, r: &V, now: u64) -> Option<bool> {
 pub(super) const CHECKS: &[(&str, Check)] =
     &[("retention-days", retention), ("prior-human", prior)];
 
-fn approved(db: &mut V, id: &str, rev: &str, key: &str) -> Result<(V, V)> {
+pub fn superseded(list: &[V], control: &V) -> bool {
+    list.iter().any(|other| {
+        other["rule"]["id"] == control["rule"]["id"]
+            && other["state"] == "APPROVED"
+            && other["revision"].as_u64() > control["revision"].as_u64()
+    })
+}
+
+// Derive eligibility on load too, so older projects need no destructive migration.
+pub fn refresh_stale(db: &mut V) -> Result<()> {
+    let mut obsolete = HashSet::new();
+    for source in array(&db["sources"])? {
+        let list = array(&source["controls"])?;
+        for c in list.iter().filter(|c| superseded(list, c)) {
+            obsolete.insert((
+                source["policy_id"].clone(),
+                source["revision"].clone(),
+                json!(format!(
+                    "{}@{}",
+                    c["rule"]["id"].as_str().ok_or("invalid control")?,
+                    c["revision"]
+                )),
+            ));
+        }
+    }
+    let mut stale = Vec::new();
+    for (pin, b) in db["targets"].as_object().into_iter().flatten() {
+        if obsolete.contains(&(
+            b["policy"].clone(),
+            b["revision"].clone(),
+            b["control"].clone(),
+        )) {
+            stale.push(pin.clone());
+        }
+    }
+    mark_stale(db, &mut stale, "control superseded");
+    Ok(())
+}
+
+pub fn mark_stale(db: &mut V, stale: &mut Vec<String>, reason: &str) {
+    // Mappings can only reference original targets.
+    for (pin, b) in db["targets"].as_object().into_iter().flatten() {
+        if b["mapped_from"]
+            .as_array()
+            .is_some_and(|pins| pins.iter().any(|p| stale.iter().any(|s| p == s.as_str())))
+            && !stale.contains(pin)
+        {
+            stale.push(pin.clone())
+        }
+    }
+    for pin in stale.iter() {
+        if db["stale"][pin].is_null() {
+            db["stale"][pin] = json!(reason);
+        }
+    }
+}
+
+fn approved(db: &mut V, id: &str, rev: &str, key: &str, historical: bool) -> Result<(V, V)> {
     let s = controls(db, id, rev)?;
     let list = array(&s["controls"])?;
     let c = &list[select(list, key)?];
-    if c["state"] != "APPROVED"
+    if (!historical && superseded(list, c))
+        || c["state"] != "APPROVED"
         || s["sha256"] != hash(s["original"].as_str().ok_or("missing source")?.as_bytes())
         || !array(&s["approvals"])?.iter().any(|a| {
             a["sha256"] == s["sha256"]
@@ -106,7 +164,7 @@ pub fn map(
     name: &str,
     reason: &str,
 ) -> Result<()> {
-    let (_, c) = approved(db, id, rev, key)?;
+    let (_, c) = approved(db, id, rev, key, false)?;
     let b = &db["targets"][pin];
     if b.is_null()
         || digest(b) != pin
@@ -139,7 +197,7 @@ pub fn review(
     name: &str,
     reason: &str,
 ) -> Result<String> {
-    let (source, c) = approved(db, id, rev, key)?;
+    let (source, c) = approved(db, id, rev, key, false)?;
     if !c["review_required"].is_null()
         && !((c["applicability"] == "YES" && method == "manual")
             || (c["applicability"] == "NO" && method == "exclude"))
@@ -154,6 +212,7 @@ pub fn review(
             && b["snapshot_sha256"] == snapshot
             && b["group"] == group
             && b["mapped_from"].is_null()
+            && db["stale"][pin].is_null()
         {
             dependencies.push(pin.clone());
             if !db["mappings"]
@@ -209,11 +268,11 @@ pub fn review(
     Ok(pin)
 }
 
-pub fn assess(db: &mut V, pin: &str, file: &str) -> V {
+pub fn assess(db: &mut V, pin: &str, file: &str, historical: bool) -> V {
     let b = db["targets"][pin].clone();
     let blocked = |reason: &str| json!({"schema":"regentic.assessment.v1","pin":pin,"binding":b,"verdict":"BLOCKED","basis":reason});
-    if !db["stale"][pin].is_null() {
-        return blocked("STALE: source amended");
+    if !historical && !db["stale"][pin].is_null() {
+        return blocked("STALE: source or control superseded");
     }
     if b.is_null() || digest(&b) != pin {
         return blocked("target unavailable or unapproved");
@@ -223,6 +282,7 @@ pub fn assess(db: &mut V, pin: &str, file: &str) -> V {
         b["policy"].as_str().unwrap_or_default(),
         b["revision"].as_str().unwrap_or_default(),
         b["control"].as_str().unwrap_or_default(),
+        historical,
     ) else {
         return blocked("control unavailable or unapproved");
     };

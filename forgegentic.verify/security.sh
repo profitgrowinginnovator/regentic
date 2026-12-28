@@ -20,6 +20,17 @@ echo "R1-D and authorisation checks passed"
 assessment_setup
 reject review-target "$policy" 1 SYN-RET@1 retention retention-days "$snapshot" v1 sam forged
 pin=$(bind_target 1 SYN-RET@1 retention retention-days)
+for op in export assess replay-target use; do
+  case "$op" in
+    export) set -- ;;
+    use) set -- "$policy" 1 SYN-RET@1 ;;
+    *) set -- "$pin" "$snapshot" ;;
+  esac
+  REG_TOKEN=unrelated reject "$op" "$@"
+  test ! -s "$tmp/out"
+  grep -qx unauthorised "$tmp/error"
+done
+REG_TOKEN="$reviewer" run assess "$pin" "$snapshot" | jq -e '.results[0].verdict=="PASS"'
 blocked() {
   run assess "$@" >"$tmp/result"
   jq -e '.verdict=="BLOCKED" and (has("results")|not)' "$tmp/result"
