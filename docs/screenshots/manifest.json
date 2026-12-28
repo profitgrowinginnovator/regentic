@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "base": "b2c97a7073ce5ff2d052084372c64d637b8c3b27",
   "build": "uncommitted release rehearsal, aarch64-apple-darwin, Binstall 1.25.3",
   "binary": "b8a9275377e889f4fe50ffbd466107083850e71a1cb3ff6bd169060423e733ee",
@@ -14,8 +14,8 @@
     844
   ],
   "sha256": {
-    "Cargo.toml": "9bb9f787fdc921ee98fe1bc3e4af222754d2c167949ab3d3c5fa8b27c486e641",
-    "Cargo.lock": "aa4499e76315caf88165b0bca94a0ef24b2e069386d783c9a307f47affa1a17d",
+    "Cargo.toml": "998cb31adcbcd5f71ed6cbb99accefa7c119a67e803b35dd092e07971e2f7c50",
+    "Cargo.lock": "2a6128c6cee909e7e61859255fdace8813ac977921f98e72606281fb76a43c23",
     "fixtures/seven.json": "7ecfafe018c687a16f2d7bc3581c6ff455d563ccde8301916260a1c5c306da53",
     "fixtures/policy.json": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
     "fixtures/policy-v2.json": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811",
@@ -44,5 +44,6 @@
     "docs/screenshots/mobile-findings.png": "72e222341bca7043548ef18ff4bc2d2dbe97611964d18b7d1d0a9b7109fdb270",
     "docs/screenshots/mobile-menu.png": "720486e7e28318d3706b0d8af13abe294a1e5d71219129557f2c137298b96caf"
   },
-  "captureCargoSha256": "1537a513bd772c24d101b6a422d78ad632e78505c9d63611ee613e4c00504596"
+  "captureCargoSha256": "1537a513bd772c24d101b6a422d78ad632e78505c9d63611ee613e4c00504596",
+  "captureVersion": "0.1.1"
 }
