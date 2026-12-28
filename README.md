@@ -63,3 +63,9 @@ Choose **Create project**, then **Regulations & policies**. Author a requirement
 Follow the [review, assessment and recovery guide](docs/tasks.md) or browse the [illustrated walkthrough](docs/views.md). Before updating, stop Studio and back up the workspace. Compare Settings & help with `regentic --version` and the approved release.
 
 [Development and contributions](DEVELOPER.md) · [Test cases](STUDIO-TESTS.md) · [Release status](docs/release.md) · [Licensing inventory](NOTICE.md). Regentic is licensed under [MIT](LICENSE). See [third-party notices](THIRD-PARTY.txt).
+
+### Revising controls and reading legacy projects
+
+Keep each control ID with its original rule. If Studio flags a reassignment, expand **Control IDs and invoice evidence**, restore the previous IDs and invite the reviewer again. A new ID represents a new control. Comparison pairs findings only within the same project, policy, invoice and subject.
+
+For legacy project commands, set `REG_TOKEN` privately to the project owner's or a designated reviewer's token. Keep the project directory private. CLI checks cannot protect files that another user can open directly. Once a replacement control revision is approved, review its evidence again before assessing. To verify an earlier report with its approved snapshot, run `node replay.mjs PROJECT REPORT SNAPSHOT` after building. Historical replay gives no current approval.

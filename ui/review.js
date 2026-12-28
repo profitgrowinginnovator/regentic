@@ -192,11 +192,27 @@ document.addEventListener("change", async (event) => {
     busy = false;
   }
 });
+// IDs belong to a policy and rule. Never pair a reused ID with a different case.
+function compareCases(previous, current) {
+  return current.flatMap((run) => {
+    const prior = previous.find((r) =>
+      r.project === run.project && r.policy.id === run.policy.id &&
+      r.evidence.invoice === run.evidence.invoice &&
+      r.evidence.subject === run.evidence.subject
+    );
+    return run.findings.map((finding) => {
+      const kind = run.policy.ids.indexOf(finding.id);
+      const before = prior?.policy.ids[kind] === finding.id
+        ? prior.findings.find((f) => f.id === finding.id)
+        : undefined;
+      return { finding, kind, before };
+    });
+  });
+}
 function findings(run, previous) {
   const { policy, evidence: e } = run;
-  return run.findings
-    .map(({ id, result, reason }, i) => {
-      const prior = previous?.findings.find((f) => f.id === id);
+  return compareCases(previous ? [previous] : [], [run])
+    .map(({ finding: { id, result, reason }, kind: i, before: prior }) => {
       const detail = [
         `Amount ${money(e.amount)} against ${money(policy.limit)}`,
         reason === "EXPIRED_EVIDENCE"
@@ -744,9 +760,8 @@ async function act(action) {
     case "compare": {
       const first = p.history[0],
         last = p.history.at(-1);
-      $("#output").innerHTML = last.findings
-        .map((f, i) => {
-          const before = first.findings.find((x) => x.id === f.id);
+      $("#output").innerHTML = compareCases([first], [last])
+        .map(({ finding: f, kind: i, before }) => {
           return row(
             ["Amount", "Consent", "Delivery note"][i] +
               (!before

@@ -143,9 +143,24 @@ fn run() -> Result<()> {
     } else {
         serde_json::from_slice(&fs::read(&path)?)?
     };
+    if !init {
+        let key = hash(
+            env::var("REG_TOKEN")
+                .map_err(|_| "unauthorised")?
+                .as_bytes(),
+        );
+        if db["owner_key"] != key
+            && !db["keys"]
+                .as_object()
+                .is_some_and(|keys| keys.values().any(|v| v == &key))
+        {
+            return Err("unauthorised".into());
+        }
+    }
     if db["version"] != 1 {
         return Err("unsupported schema".into());
     }
+    assessment::refresh_stale(&mut db)?;
     match (*cmd, rest) {
         ("repo", args) => output = Some(repository::run(&mut db, args)?),
         ("init", [owner]) => {
@@ -218,15 +233,21 @@ fn run() -> Result<()> {
             )?;
             output = Some(pin);
         }
-        ("assess", [pin, file]) => {
-            println!("{}", assessment::assess(&mut db, pin, file));
+        ("assess" | "replay-target", [pin, file]) => {
+            let historical = *cmd == "replay-target";
+            let mut result = assessment::assess(&mut db, pin, file, historical);
+            if historical {
+                result["historical_only"] = json!(true);
+                result["stale"] = json!(!db["stale"][pin].is_null());
+            }
+            println!("{result}");
             return Ok(());
         }
         ("use", [id, rev, key]) => {
             let s = controls(&mut db, id, rev)?;
             let list = array(&s["controls"])?;
             let c = &list[select(list, key)?];
-            if c["state"] != "APPROVED" {
+            if c["state"] != "APPROVED" || assessment::superseded(list, c) {
                 return Err("draft cannot be used".into());
             }
             println!(
@@ -266,6 +287,7 @@ fn run() -> Result<()> {
         }
         _ => return Err("invalid command or arguments (see README.md)".into()),
     }
+    assessment::refresh_stale(&mut db)?;
     let tmp = root.join(token()?);
     let mut file = File::create_new(&tmp)?;
     file.write_all(&serde_json::to_vec(&db)?)?;

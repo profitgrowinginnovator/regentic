@@ -20,7 +20,7 @@ assert.equal(pins.size, 2)
 const counts = {}
 let index = 0
 for (const pin of pins) {
-  const result = run('assess', pin, snapshot)
+  const result = run('replay-target', pin, snapshot)
   assert.equal(result.pin, pin)
   for (const {observed, ...row} of result.results) {
     const {record, applicability, limitations, pin: saved, ...expected} = report.findings[index++]

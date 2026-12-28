@@ -125,6 +125,15 @@ pub(super) fn apply(p: &mut V, q: &V, owner: bool, actor: &str) -> Result<V> {
             for id in ids {
                 valid_id(id)?
             }
+            for run in array(&p["history"])? {
+                let prior = array(&run["policy"]["ids"])?;
+                for (kind, id) in ids.iter().enumerate() {
+                    require(
+                        !prior.contains(id) || prior.get(kind) == Some(id),
+                        "Control ID already belongs to another rule. Restore its original mapping or choose a new ID.",
+                    )?;
+                }
+            }
             if let Some(id) = q.get("policyId") {
                 valid_id(id)?;
                 p["policy"]["id"] = id.clone();
