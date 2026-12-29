@@ -533,10 +533,18 @@ fn action(path: &Path, q: V) -> Result<V> {
             json!({"action":op,"role":role,"project":selected,"index":j,"time":SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs()}),
         )?
     }
-    if !path.exists() || op != "view" {
+    let persisted = if !path.exists() || op != "view" {
+        Some(serde_json::to_vec(&db)?)
+    } else {
+        None
+    };
+    if owner {
+        invoice::reopen(&mut db)?;
+    }
+    if let Some(bytes) = persisted {
         let tmp = path.with_extension(token()?);
         let mut f = File::create_new(&tmp)?;
-        f.write_all(&serde_json::to_vec(&db)?)?;
+        f.write_all(&bytes)?;
         f.sync_all()?;
         drop(f);
         fs::rename(tmp, path)?
@@ -548,6 +556,49 @@ fn action(path: &Path, q: V) -> Result<V> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn reopen_owner_history() -> Result<()> {
+        let root = env::temp_dir().join(token()?);
+        private_dir(&root)?;
+        let path = &root.join("workspace.json");
+        let owner = token()?;
+        let reviewer = token()?;
+        action(path, json!({"op":"view","key":owner}))?;
+        action(path, json!({"op":"create","key":owner,"name":"Existing"}))?;
+        let invite = action(path, json!({"op":"invite","key":owner}))?;
+        action(
+            path,
+            json!({"op":"join","key":reviewer,"invite":invite["invite"]}),
+        )?;
+        let original = demo()?;
+        let raw = json!({"projects":[original,{"name":"Existing","policies":[],"runs":[{"rows":["private finding"]}]}]}).to_string();
+        let backup = action(
+            path,
+            json!({"op":"archive","action":"backup","key":owner,"files":[{"name":"studio","raw":raw}]}),
+        )?;
+        for step in ["migrate", "migrate", "restore", "restore"] {
+            action(path, json!({"op":"archive","action":step,"key":owner}))?;
+        }
+        let view = action(path, json!({"op":"view","key":owner}))?;
+        assert_eq!(view["archive"]["files"], backup["archive"]["files"]);
+        assert_eq!(array(&view["projects"])?.len(), 3);
+        assert_eq!(view["projects"][0]["name"], "Existing");
+        assert_eq!(view["projects"][1]["policies"], original["policies"]);
+        assert_eq!(view["projects"][2]["runs"][0]["rows"][0], "private finding");
+        assert!(action(path, json!({"op":"save","key":owner,"project":2})).is_err());
+        let limited = action(path, json!({"op":"view","key":reviewer}))?;
+        assert_eq!(array(&limited["projects"])?.len(), 1);
+        assert!(!limited.to_string().contains("private finding"));
+        assert!(
+            action(
+                path,
+                json!({"op":"archive","action":"restore","key":reviewer})
+            )
+            .is_err()
+        );
+        fs::remove_dir_all(root)?;
+        Ok(())
+    }
     use super::*;
     #[test]
     fn studio_permissions() -> Result<()> {

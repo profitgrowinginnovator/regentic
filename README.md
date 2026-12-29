@@ -69,3 +69,7 @@ Follow the [review, assessment and recovery guide](docs/tasks.md) or browse the 
 Keep each control ID with its original rule. If Studio flags a reassignment, expand **Control IDs and invoice evidence**, restore the previous IDs and invite the reviewer again. A new ID represents a new control. Comparison pairs findings only within the same project, policy, invoice and subject.
 
 For legacy project commands, set `REG_TOKEN` privately to the project owner's or a designated reviewer's token. Keep the project directory private. CLI checks cannot protect files that another user can open directly. Once a replacement control revision is approved, review its evidence again before assessing. To verify an earlier report with its approved snapshot, run `node replay.mjs PROJECT REPORT SNAPSHOT` after building. Historical replay gives no current approval.
+
+### Reopen an earlier workspace
+
+Choose **Review migration**, select the original project or workspace files and choose **Preview files**. If identifiers overlap, choose **Keep projects separate**. After **Migrate copies**, choose **Restore backup**. Expand a project under **Restored projects** to inspect policy revisions and historical runs. The same list appears on Overview after restarting Studio with the same owner profile. History is read-only. Existing projects and access keys stay in place. Keep the original files for use with the legacy tools.

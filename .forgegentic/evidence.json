@@ -155,5 +155,11 @@
     "merge": "60f0ac66bf266d8db66905c67a68bb23a2709f5f",
     "checks": [],
     "githubChecks": []
+  },
+  {
+    "pr": "https://github.com/profitgrowinginnovator/regentic/pull/12",
+    "merge": "ff7fa57a66d434aa184961e0017c0b97e9d7ebea",
+    "checks": [],
+    "githubChecks": []
   }
 ]

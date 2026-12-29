@@ -88,7 +88,7 @@ Run `sh forgegentic.verify/code.sh` for the frozen build, unit and integration t
 
 ### Limits of these checks
 
-The new workflow uses the existing Studio access and file service. The local walkthrough keeps both test credentials in the same profile. Use distinct profiles to check handoff. Neither method establishes externally verified reviewer qualifications. Fastgentic runtime distribution verification does not establish signed application execution, durable flow recovery or SoRLa integration. Migration creates an indexed archive with downloadable originals. It does not activate legacy projects or convert every historical assessment into a new run. The invoice evaluator supports three mapped checks on one invoice per revision. Arbitrary policy compilation, protected replay against a hostile store, all seven independent acceptance cases and signed preview release qualification remain open.
+The new workflow uses the existing Studio access and file service. The local walkthrough keeps both test credentials in the same profile. Use distinct profiles to check handoff. Neither method establishes externally verified reviewer qualifications. Fastgentic runtime distribution verification does not establish signed application execution, durable flow recovery or SoRLa integration. Migration creates an indexed archive with downloadable originals. Restore reopens verified history read-only for the destination owner. It does not convert historical assessments into new runs. The invoice evaluator supports three mapped checks on one invoice per revision. Arbitrary policy compilation, protected replay against a hostile store, all seven independent acceptance cases and signed preview release qualification remain open.
 
 ### Offline storage and restart checks
 
@@ -105,3 +105,7 @@ The invoice browser test verifies both report exports, Escape on mobile, an alte
 | A reviewer changes scope or interpretation without replacing the source. | Approved revisions supersede the old target. Current assessment blocks, other controls remain usable and the original report still verifies against its snapshot. | `sh forgegentic.verify/functional.sh` runs `web.mjs`. |
 | An owner compares revised invoices. | Swapping rule IDs is rejected before review. Restore the original IDs and raise the limit. Only the amount changes. The browser also exercises the comparison function with reversed findings and reordered cases. | `sh forgegentic.verify/functional.sh` runs `review.mjs` at both widths. |
 | A project member reads a legacy project. | An unrelated token gets a nonzero exit and empty stdout for export, use, assessment and historical replay. A designated reviewer can assess. | `sh forgegentic.verify/security.sh` |
+
+### R1-A01 recovery
+
+As an owner I can reopen original projects after rollback without replacing files. Run `cargo test --frozen --bin regentic reopen_owner_history` to check that repeated restores preserve the backup and same-name destination project, reopen both original projects, reject writes and withhold history from the destination reviewer. Run `sh forgegentic.verify/functional.sh` to exercise keyboard recovery at 390 and 1440 pixels, reload and inspect the historical failure. The full offline command is `sh forgegentic.verify/suite.sh` with a dedicated 1 GiB temporary filesystem.
