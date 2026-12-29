@@ -15283,7 +15283,12 @@
         "productId": "06a487df-a0e3-4d86-b6d9-7508c8fe42a4",
         "title": "R2 regentic source intelligence",
         "description": "See the attached zip",
-        "createdAt": "2026-12-29T10:16:43.833Z"
+        "createdAt": "2026-12-29T10:16:43.833Z",
+        "discovery": {
+          "status": "running",
+          "runId": "c79ff034-37d3-4219-96a4-649cc7c5dc69",
+          "deadline": 1798540280623
+        }
       }
     ]
   }
