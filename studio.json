@@ -15285,11 +15285,21 @@
         "description": "See the attached zip",
         "createdAt": "2026-12-29T10:16:43.833Z",
         "discovery": {
-          "status": "failed",
-          "runId": "c79ff034-37d3-4219-96a4-649cc7c5dc69",
-          "deadline": 1798540280623,
-          "error": "Discovery reached its time budget."
-        }
+          "status": "running",
+          "runId": "d449d5bb-de0e-4770-bf85-500b7d30ee01",
+          "deadline": 1798544518660
+        },
+        "history": [
+          {
+            "discovery": {
+              "status": "failed",
+              "runId": "c79ff034-37d3-4219-96a4-649cc7c5dc69",
+              "deadline": 1798540280623,
+              "error": "Discovery reached its time budget."
+            },
+            "answers": []
+          }
+        ]
       }
     ]
   }
