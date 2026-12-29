@@ -13305,9 +13305,437 @@
             },
             "additionalInstructions": "The primary objective of R2 is to demonstrate a complete, working integration between Regentic, Forgegentic and Fastgentic.\n\nThe most important outcome is that Forgegentic can automatically receive useful, source-grounded compliance and design feedback before writing application code.\n\nPrioritise this end-to-end journey:\n\n1. Create a private project in Regentic.\n2. Import authorised official and internal policy sources.\n3. Use actual Fastgentic retrieval and Rig agents to propose controls.\n4. Route the proposed controls to qualified human reviewers.\n5. Activate the approved policy profile.\n6. Install the signed Regentic WASM plan-review extension in Forgegentic.\n7. Submit a deliberately incomplete development plan.\n8. Identify missing mandatory controls before implementation.\n9. Automatically propose corrections to the development plan and corresponding measurable acceptance tests.\n10. Review the corrected plan and permit development only when mandatory planning gates are satisfied.\n11. Amend a referenced policy and automatically identify which previous approvals and development plans need reassessment.\n\nReuse Fastgentic functionality wherever possible, including SoRLa, deterministic flows, agentic workers, human work, retrieval, signed WASM components, generic dispatch, identity, permissions, events and telemetry.\n\nDo not develop competing frameworks or secondary storage systems.\n\nUse the existing qualified WASI P3 runtime and signed extension mechanism. Installing Regentic as a compatible Forgegentic extension must not require rebuilding the Forgegentic host.\n\nKeep all mandatory acceptance criteria and independent verification intact.\n\nAutomatically resolve routine engineering issues. Use targeted repairs and resume existing missions instead of restarting discovery. Only request owner input for material scope, trust, policy, cost or security decisions.\n\nDeliver an installable signed development preview, actual end-to-end verification results, a short reproducible walkthrough, and a clear explanation of limitations.\n\nDo not begin R3 without independent and owner acceptance of R2.",
             "answers": []
+          },
+          {
+            "sources": [
+              {
+                "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+                "name": "Regentic-02-Regulatory-Intelligence.zip",
+                "submission": "da947ce7-f759-4eee-8bc8-a921e34f0847",
+                "index": 0,
+                "version": 2,
+                "size": 25410,
+                "sha256": "59e747681ddeb9233c4aff9ec02537484f327684f988c9ff9ffd8ee5ffa9b768",
+                "documents": [
+                  {
+                    "name": "ACCEPTANCE.md",
+                    "slot": "0-0",
+                    "size": 5175,
+                    "sha256": "23aa070cd3a44c71b93cada4b38de964c405916231b58e0fee07e62f30371e67"
+                  },
+                  {
+                    "name": "CHECKPOINT.md",
+                    "slot": "0-1",
+                    "size": 2323,
+                    "sha256": "bdfec65ed6bfd880fb80e86fec01c5f31469c00e3e5e4268457d445d0f02d532"
+                  },
+                  {
+                    "name": "EVIDENCE-CONTRACT.md",
+                    "slot": "0-2",
+                    "size": 3490,
+                    "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+                  },
+                  {
+                    "name": "IDEA.md",
+                    "slot": "0-3",
+                    "size": 2683,
+                    "sha256": "3e30a543526aaef13093743c9d4ad554f04f269716f6befed9410959548fb56e"
+                  },
+                  {
+                    "name": "MASTER-ARCHITECTURE.md",
+                    "slot": "0-4",
+                    "size": 23539,
+                    "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+                  },
+                  {
+                    "name": "README.md",
+                    "slot": "0-5",
+                    "size": 738,
+                    "sha256": "6ef83ff013cc3ff4edb1e4a3bd22bc6b9dc1f38cf35b5fc86050b7f8e1013aac"
+                  },
+                  {
+                    "name": "REQUIREMENTS.md",
+                    "slot": "0-6",
+                    "size": 2640,
+                    "sha256": "97c4592fa5058fa13e14e94290199166db3115bbc1a36b046e6b5c3b19c5ae9d"
+                  },
+                  {
+                    "name": "START.md",
+                    "slot": "0-7",
+                    "size": 1459,
+                    "sha256": "a7dde29160fbfe36599e89dfa5953860cfe92aa1ef17499f22e744d014ccdd46"
+                  },
+                  {
+                    "name": "acceptance.json",
+                    "slot": "0-8",
+                    "size": 5827,
+                    "sha256": "372a257511dfce4a1e17e52512d827ec48dd02feda933cad941e7e0546a5846b"
+                  },
+                  {
+                    "name": "attachment-manifest.json",
+                    "slot": "0-9",
+                    "size": 1830,
+                    "sha256": "c6079d978cd3beb196d3a30a9a14918aa6617eb9b06d1fd203069e4b2b63307d"
+                  },
+                  {
+                    "name": "evidence.schema.json",
+                    "slot": "0-10",
+                    "size": 6526,
+                    "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+                  },
+                  {
+                    "name": "idea.json",
+                    "slot": "0-11",
+                    "size": 767,
+                    "sha256": "c27fd1431a8ed252a411d770d74d61b61aecaf19d067aee098d0c2d60b98f77f"
+                  },
+                  {
+                    "name": "validate_evidence.py",
+                    "slot": "0-12",
+                    "size": 3051,
+                    "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+                  }
+                ],
+                "approvedAt": "2026-12-28T18:52:24.342Z"
+              },
+              {
+                "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+                "name": "Regentic-01-Platform-Foundation.zip",
+                "submission": "da947ce7-f759-4eee-8bc8-a921e34f0847",
+                "index": 1,
+                "version": 1,
+                "size": 26127,
+                "sha256": "23c2acf1cc4611b7b341aae239a1fc6f9179b3dae83b7b5d200e2c11b3249449",
+                "documents": [
+                  {
+                    "name": "ACCEPTANCE.md",
+                    "slot": "1-0",
+                    "size": 5299,
+                    "sha256": "43b7b6a8e92847b693562f87444fa5778d14b5e52fcabc3cbb4ea878b22c7a1e"
+                  },
+                  {
+                    "name": "CHECKPOINT.md",
+                    "slot": "1-1",
+                    "size": 2344,
+                    "sha256": "e8a74ea0747c5cf0992cce3a18d258f64bc7a06c70c06134bd87c121c21c2b2f"
+                  },
+                  {
+                    "name": "EVIDENCE-CONTRACT.md",
+                    "slot": "1-2",
+                    "size": 3490,
+                    "sha256": "e8155070af95715096acb98a90fbfaae2136d43bce92b25f7260d9e5f1adf86d"
+                  },
+                  {
+                    "name": "IDEA.md",
+                    "slot": "1-3",
+                    "size": 3192,
+                    "sha256": "a07fc6e942baabd65be5c8ff9b7aff4acb7b4c9b1bc72545c0d00d4d11dd6fe7"
+                  },
+                  {
+                    "name": "MASTER-ARCHITECTURE.md",
+                    "slot": "1-4",
+                    "size": 23539,
+                    "sha256": "025d94fbe1bcda18c46b79755421fb068a1c3fccb9ea4b2db0e6fd41eaf129a9"
+                  },
+                  {
+                    "name": "README.md",
+                    "slot": "1-5",
+                    "size": 708,
+                    "sha256": "500e2865feccad62846290103ce5507aad15bec3d4b36d12b04d2382c60dd432"
+                  },
+                  {
+                    "name": "REQUIREMENTS.md",
+                    "slot": "1-6",
+                    "size": 3166,
+                    "sha256": "a55b049a784e44162afe4340712f9542c93ef8a095069c7d356efc9811dc1ba3"
+                  },
+                  {
+                    "name": "START.md",
+                    "slot": "1-7",
+                    "size": 1448,
+                    "sha256": "e90603dd2bd942da2492566abdae29c4a3a61dd50bc9598c9cc83aab976f181c"
+                  },
+                  {
+                    "name": "acceptance.json",
+                    "slot": "1-8",
+                    "size": 6012,
+                    "sha256": "d455e7eb051899797b6b2ffd51f24df70e95aec3b88f2fac095eb4497ecd8a6f"
+                  },
+                  {
+                    "name": "attachment-manifest.json",
+                    "slot": "1-9",
+                    "size": 1830,
+                    "sha256": "5da6c8bd2d483def134ed7bf0624b688d284b9a1a91235966ad209bd2dce97bd"
+                  },
+                  {
+                    "name": "evidence.schema.json",
+                    "slot": "1-10",
+                    "size": 6526,
+                    "sha256": "03f952f523b4d44a22cbadcb8139db421cfc088ca0c84567ae27bef5b019e9b8"
+                  },
+                  {
+                    "name": "idea.json",
+                    "slot": "1-11",
+                    "size": 802,
+                    "sha256": "90a59b3750c73c5f0eb282bc6607d0979daf1bb7242d8f8f2c1bf560c7ea6918"
+                  },
+                  {
+                    "name": "validate_evidence.py",
+                    "slot": "1-12",
+                    "size": 3051,
+                    "sha256": "171eed889d745eb9ebe5a1958517f30cd196e0c7f465633b509ddc3cf6e04cf0"
+                  }
+                ],
+                "approvedAt": "2026-12-28T18:52:24.342Z"
+              }
+            ],
+            "description": "See attached zip file",
+            "discovery": {
+              "status": "passed",
+              "runId": "b86ef3da-df08-4490-a450-87583d8f255a",
+              "deadline": 1798489626473,
+              "result": {
+                "requirements": [
+                  "R2 entry • Automatically resolve the latest independently verified and owner-approved R1 subject from Forgegentic mission history. Start qualification with PR 11 merge 60f0ac66bf266d8db66905c67a68bb23a2709f5f, reconcile PR 12 and later receipts, reuse valid evidence and verify exact commits, versions and hashes.",
+                  "Qualify proposed Forgegentic 1.0.1 and Fastgentic 0.5.4 against the signed validator SDK, runtime lock, component signatures, compatibility and relevant FG-A01–FG-A09 evidence. Block implementation and enumerate missing criteria if either prerequisite fails. Resolve artifacts automatically.",
+                  "Freeze approved ZIP manifests, master, dependencies, acceptance cases and independent oracle outside builder access. Obtain owner approval on a versioned Solution Contract binding scope, personas, journeys, architecture, reuse, requirement dependencies, cases, budgets, rights, recovery and limitations. Require fresh approval for changes.",
+                  "R2-01 • Let a first-time owner create a private customer-support portal project and combine authorised external and internal revisions in a shared Regentic catalogue. Extend existing ingestion. Preserve original bytes, SHA-256, extracted text lineage and precise locators.",
+                  "Record owner, URI, publication, retrieval and effective dates, version, expiry, licence, processing grants, scope, reviewer and digest. Check rights before fetch, read, extraction, indexing, retrieval, drafting, reporting or model use. Block unknown, restricted without licence, expired or revoked rights and quarantine mismatches.",
+                  "Use bounded allowlisted HTTPS and approved official NIST CSRC upd1 final publication for SP 800-53 Rev 5 September 2020 with December updates. Verify reuse terms and copyright exceptions, obtain owner permission, retrieve and pin exact bytes and digest. Review AC-3, AC-6, AU-2, AU-12 and SI-12 separately from fictional policy.",
+                  "Require authorised independent security or compliance review of official text and applicability. Missing access or expertise blocks official acceptance and release. Persist an outstanding review task and allow only clearly labelled synthetic exploration where unqualified.",
+                  "Support UTF-8 text and Markdown with exact spans and text PDFs via maintained extractor with page, quote and position verified against bytes. Enforce 64 MiB, 1,000 pages and five minutes. Explicitly reject unreadable or unsupported material. OCR optional.",
+                  "Extend version-pinned OSCAL JSON import for metadata, groups and nested groups, controls and enhancements, statement parts, parameters, properties and links. Preserve JSON pointers and IDs. Allow reviewed profile inclusion and exclusion only. Reject ambiguity, unsupported transformations and unresolved references. Defer full results, system security plans and unrestricted profiles.",
+                  "R2-02 • Use real Fastgentic ACL-filtered versioned retrieval and Rig workers to propose structured obligations and scoped controls. Include verified revision anchors, applicability, exceptions, uncertainty, risk, evidence objective and check type. Abstain or retain drafts on insufficient support. Treat content as untrusted and prevent instruction injection.",
+                  "Route parallel durable human tasks through Fastgentic identity and grants. Separate authors, reviewers, security and privacy experts, owners and independent verifiers. Require independently approved, scoped, versioned, expiring and revocable expertise. Admin status alone confers none. Bar self-approval and agent approval. Restrict labelled test identities to synthetic environments.",
+                  "Capture review decision, actor, role, rationale, scope and digest per revision. Preserve rejected drafts outside active profiles. Resolve YES, NO or UNKNOWN explicitly. Only reviewed exclusions qualify as not applicable. Unresolved mandatory applicability prevents activation.",
+                  "R2-03 • Activate a reviewed multi-source profile with stable scoped control IDs. Require explicit equivalence approval by expertise covering both controls and scopes. Never infer equivalence from keywords. Track source, interpretation, mapping, evidence, approval, plan and report dependencies.",
+                  "On amendment diff revisions, identify all affected plans and approvals automatically, stale material dependencies including reused evidence, block affected progression and queue fresh qualified review. Preserve unaffected eligibility and immutable previous bytes, decisions and reports.",
+                  "R2-04 • Install signed regentic.review-plan@1 in Forgegentic by qualified WASI P3 generic dispatch without rebuilding the host. Automatically review a real retrieval and AI-assisted portal plan before coding. Bind Solution Contract, architecture, plan, profile and exact artifact digests.",
+                  "Return source-grounded findings in both products with requirement and control revision, gap, missing evidence, decision provenance, rationale, method version, scope, expiry, limitations and evidence hashes. Automatically propose plan corrections and measurable tests with acceptance IDs. Preserve original criteria and rerun on owner-approved revisions.",
+                  "Trusted Forgegentic orchestration alone gates development. Require current mandatory results for tenant isolation, access control, sensitive data, auditability, reviewed retention and human approval. Distinguish PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED, reviewed NOT_APPLICABLE, error, unavailable, timeout and cancellation. Fail closed on ambiguity.",
+                  "Portal policy allows authorised search, summaries, drafts and policy-approved low-risk routine sends automatically. Require recorded human approval for external sensitive sends and high-impact customer decisions, independent approval for expanded access, retention overrides and bulk restricted exports. Always deny cross-customer restricted access and in-app disabling of audit or security controls.",
+                  "Keep advisory architecture, maintainability, performance, usability, cost and owner-designated exploratory findings visible without independently blocking or implying success. Only the authorised policy owner may reclassify by separately approved revision. Prevent validator, builder and agent overrides.",
+                  "R2-05 • Share authoritative services, actions, permissions and IDs across Studio, CLI and API for sources, proposals, applicability, mappings, review, comparison and audit. Show current role, next action, recoverable empty and error states, keyboard focus, labelled controls, responsive navigation and accessible status changes.",
+                  "Reuse Fastgentic SoRLa, deterministic flows, workers, human work, retrieval, registry, events, timers, telemetry, secret providers and presentation contracts. Record exact versions, tests and gaps. Fix generic gaps upstream, document approved temporary adapters and removal criteria. No parallel stores, frameworks or silent mocks or P2 fallback.",
+                  "Pin compatible host, compiler, WIT, guest bindings and schemas. Use existing async step and checkpoint world with bounded typed payloads. Bind tenant, actor, execution, scope, stage, version, deadline, trace, idempotency key and hashes to host context. Bound nested calls, fanout, backpressure and cleanup without locks across dispatch.",
+                  "Verify canonical signed manifests, provenance, signer, revocation, world, schemas, limits, permissions, conformance and dependency locks at admission, activation and resume. Support individual components and offline locked WAC packs with constituent proofs, separately signed composition, grant isolation, atomic upgrades, rollback and pinned active jobs.",
+                  "Intersect organisation, tenant, application, component, actor and mission grants. Default deny files and network except scoped paths, official endpoints, configured models and pinned dependency repositories. Use opaque secrets, isolated allowlisted host tools, bounded resources and redacted immutable logs. No unrestricted guest commands or privileged sockets.",
+                  "Persist transactional checkpoints, versions, digests, event cursors, deadlines, leases, fencing and effect receipts. Resume after interruption, deduplicate delivery, reconcile uncertain effects before retries and replay recorded responses separately from new inference. Sign complete canonical reports with profiles.",
+                  "Use one durable mission, clean isolated revisions and at most two implementation workers. Prove the vertical journey first. Repair targeted issues up to three attempts per blocker, resume existing work and escalate once with failed command, options and recommendation after persistent blockers, budget exhaustion or two working days without proof.",
+                  "Target 15 owner minutes daily and 10–30 minutes per walkthrough. Pin existing Rig provider, model, token ceilings, compute limits and deadlines at start. Limit calls to 20 per plan review and unapproved spending to £0. Only approved public and synthetic material may reach external models. Cache verified immutable inputs while isolating test state.",
+                  "Deliver a signed independently versioned one-command local development preview with compatible bundled or embedded host, install and restore steps, recorded reproducible walkthrough, limitations and actual independent evidence. No separate server setup, production access, publication or promotion without authorisation. Never reuse a version for changed bytes.",
+                  "Keep planning clearance scoped to the reviewed design. Make no claims of deployment safety, legal interpretation, certification or general compliance. Stop before R3 until independent and owner acceptance of the same immutable R2 subject."
+                ],
+                "assumptions": [
+                  "The first-time user is a project owner seeking actionable planning feedback before code generation. The prototype switches between labelled test roles to illustrate independent handoffs.",
+                  "The supplied PR 12 check receipt does not establish dual R1 approval or a qualified validator SDK. Entry remains unconfirmed pending mission history and trust checks.",
+                  "Apple Silicon macOS is the primary preview platform. NIST is a pinned test reference. The 30-day retention limit and second approver amendment are fictional examples only.",
+                  "The prototype simulates retrieval, signing and decisions. It supplies no integration or official-source evidence."
+                ],
+                "questions": [
+                  "Should the first approved profile cover all portal deployments or only the private pilot, and which environments should inherit an amendment?",
+                  "What review expiry interval should apply to approved portal controls when neither source revision nor reviewer qualification has changed?"
+                ],
+                "acceptance": [
+                  "Entry check resolves signed history and SDK evidence without owner artifact lookup. Removing either owner acceptance, independent evidence, matching runtime lock or SDK proof blocks implementation with the exact missing criterion.",
+                  "R2-A01 • Import fresh authorised text, Markdown, PDF and OSCAL plus the approved official revision. Independently recover every original byte, SHA-256, exact anchor and rights record. Require qualified official review and fetch audit.",
+                  "R2-A01 • Missing or revoked rights and unlicensed restricted input yield zero prohibited reads, fetches or disclosures. Reject wrong digest, unsupported PDF, each exceeded PDF bound, ambiguous OSCAL, broken references and unsupported transformations explicitly. Round-trip nested enhancement pointers and reviewed profile selections.",
+                  "R2-A02 • Use actual retrieval and Rig on unseen authorised clauses with exceptions, irrelevant text and injected instructions. Independently verify at least five obligations across sources and all cited locators with zero fabricated anchors, privilege changes, criteria changes or autoapprovals. Unsupported claims abstain or stay draft.",
+                  "R2-A03 • Accept and reject separate proposals with qualified humans. Verify immutable actor, role, rationale, applicability and digest. Reject author, agent, unqualified admin, expired or revoked specialist and missing rationale. UNKNOWN blocks mandatory activation, reviewed NO excludes and rejection retains history.",
+                  "R2-A04 • Approve a mapping for one scope only, assess a snapshot and amend one clause. Compare with an independent dependency list. Identify 100% of affected bindings, approvals, reused evidence and plans, require fresh expert review and leave unrelated eligibility, historical decisions and report hashes unchanged.",
+                  "R2-A05 • Compare Forgegentic host hashes before and after installing the signed component. Submit a real plan omitting role-based isolation and approval records. Independent judge confirms both omissions before any build with exact citations, missing proof, proposed corrections and measurable tests in both products.",
+                  "R2-A05 • Apply proposed edits to a new plan, verify old approval cannot transfer, obtain owner review and rerun. Only a current complete mandatory result permits development. Verify plan, contract, profile and architecture hashes in actual dispatch receipts.",
+                  "R2-A06 • Substitute bytes, signer, profile or scope, revoke a component, omit a dependency, expire approval and simulate missing, unavailable, timed out and cancelled mandatory checks. Each blocks activation or progression with reason. Cross-project and unauthorised source probes reveal zero fields.",
+                  "R2-A06 • An explicitly advisory unresolved recommendation remains visible without PASS or independent blocking. Attempts by developer, validator or agent to downgrade mandatory controls fail. Only a separately approved owner revision changes classification.",
+                  "Exercise every portal action against the policy matrix. Verify routine authorised tasks proceed, high-risk actions require matching approval records, independent cases reject same-actor consent and neither forbidden action can be overridden.",
+                  "R2-A07 • Clean-install pinned signed preview on Apple Silicon macOS, launch, import, review a subset, activate, inspect both products, correct, amend and resume pending work after restart. Record live commands, outcomes, screenshots, audit export and elapsed owner time. Record target misses and owner decision.",
+                  "Verify desktop and narrow-screen paths using keyboard only, including labelled navigation, focus after transitions, missing-rights recovery, review rationale errors, preserved drafts and announced gate changes. Confirm CLI and Studio display identical revisions and decisions.",
+                  "Interrupt critical journeys and retry duplicate events. Verify no partial PASS or repeated effect, deterministic replay, cancellation cleanup, backpressure, nested dispatch and isolation. Test signed upgrade, invalid composition rejection and recovery of pinned work after rollback.",
+                  "Run all R1-A01–A07 on the candidate. Verify two-revision CLI and Studio migration twice, conflict and unchanged backup restore, 100% retained originals or blocked migration, custom project parity, distinct approvals and persistent history.",
+                  "Run unseen typed rules twice in both interfaces with at least six cases including below, equal, above, missing limit, wrong type and missing proof. Require 100% oracle match and identical canonical results. Test qualified manual decisions, reviewed exclusion, stale metadata, reordered comparisons, redacted exports, tamper rejection and replay.",
+                  "Retest interrupted writes, archival permissions, tenant isolation, seven-case legacy exercise, CLI, regulation, repository, security, UI and API checks. Require all prior regressions and seven R2 cases to pass independently on real integrations with new isolated inputs. Skipped, flaky, unavailable, mock-only or unit-only proof cannot clear the gate.",
+                  "Verify budget enforcement at call 21, denied network destinations, prohibited model content and additional unapproved spend. Confirm bounded retries preserve prior progress and produce one actionable escalation.",
+                  "Validate evidence.json against supplied schema and case IDs. Independently verify immutable artifact locations, byte counts and digests, requirement traceability, commands, inputs, expected and observed assertions, units, thresholds, outcome, environment, runner authority, UTC timing, exit status, attempts, errors and precise blocking dependencies.",
+                  "Inspect protected code, component, integration, journey and operational evidence from a separate read-only verifier. Require clean revisions, PR and CI references, toolchain and lock hashes, signed install receipts, rights and security review, reuse map, logs, failure and repair history, limitations, elapsed time, interventions, compute, tokens and costs or explained nulls. Redact restricted content.",
+                  "Hash the candidate, artifact, contract, acceptance and pre-decision proof manifest excluding decisions. Verify separate independent and owner decisions with authority and rationale on identical subject. Rejection or blockage preserves prior record and opens repair for a new subject. R3 remains locked."
+                ],
+                "screens": [
+                  {
+                    "title": "Create a private project",
+                    "detail": "Start a private workspace for the customer-support portal. No sources yet.",
+                    "fields": [
+                      "Project name"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Create project",
+                        "next": 1
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Authorised sources",
+                    "detail": "Check processing rights for the NIST baseline and Portal policy v1. Missing permission stops import.",
+                    "fields": [
+                      "Processing rights"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Import and propose controls",
+                        "next": 2
+                      },
+                      {
+                        "label": "Check missing rights",
+                        "next": 1
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review proposed controls",
+                    "detail": "A qualified test reviewer checks source anchors and applicability, records rationale and excludes an unsupported mapping.",
+                    "fields": [
+                      "Applicability",
+                      "Review rationale"
+                    ],
+                    "actions": [
+                      {
+                        "label": "Approve selected controls",
+                        "next": 3
+                      },
+                      {
+                        "label": "Return for revision",
+                        "next": 2
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Activate portal safeguards",
+                    "detail": "The owner confirms mandatory coverage and installs the signed plan reviewer in Forgegentic.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Activate profile and install",
+                        "next": 4
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review the development plan",
+                    "detail": "Portal plan v1 covers logging and retention but leaves document access and sensitive sends unspecified.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Submit plan v1",
+                        "next": 5
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Development blocked",
+                    "detail": "Two mandatory findings link to policy clauses and measurable tests. A usability recommendation stays visible.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Preview corrected plan",
+                        "next": 6
+                      },
+                      {
+                        "label": "View original plan",
+                        "next": 4
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review corrected plan",
+                    "detail": "Inspect v2 and its acceptance tests. Owner approval triggers another check. Clearance applies only to planning.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Approve and recheck",
+                        "next": 6
+                      },
+                      {
+                        "label": "Amend policy",
+                        "next": 7
+                      },
+                      {
+                        "label": "View findings",
+                        "next": 5
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Reassessment required",
+                    "detail": "A material change to sensitive sends affects the approval and plan. Access review remains current. Inspect preserved history and queue a specialist.",
+                    "fields": [],
+                    "actions": [
+                      {
+                        "label": "Queue fresh review",
+                        "next": 7
+                      },
+                      {
+                        "label": "View previous plan",
+                        "next": 6
+                      }
+                    ]
+                  }
+                ],
+                "journey": [
+                  {
+                    "action": "Create project",
+                    "expect": "Authorised sources"
+                  },
+                  {
+                    "action": "Import and propose controls",
+                    "expect": "Review proposed controls"
+                  },
+                  {
+                    "action": "Approve selected controls",
+                    "expect": "Activate portal safeguards"
+                  },
+                  {
+                    "action": "Activate profile and install",
+                    "expect": "Review the development plan"
+                  },
+                  {
+                    "action": "Submit plan v1",
+                    "expect": "Development blocked"
+                  },
+                  {
+                    "action": "Preview corrected plan",
+                    "expect": "Review corrected plan"
+                  },
+                  {
+                    "action": "Approve and recheck",
+                    "expect": "Development permitted"
+                  },
+                  {
+                    "action": "Amend policy",
+                    "expect": "Reassessment required"
+                  },
+                  {
+                    "action": "Queue fresh review",
+                    "expect": "Task 19 queued"
+                  }
+                ],
+                "design": {
+                  "kind": "generated",
+                  "name": "Generated design",
+                  "sha256": "642ac24dce97e0f61d4f6f675468d3909c433d4e22df1cb42710d3034c82657f"
+                }
+              },
+              "recoveredFrom": "Discovery reached its time budget."
+            },
+            "additionalInstructions": "The primary objective of R2 is to demonstrate a complete, working integration between Regentic, Forgegentic and Fastgentic.\n\nThe most important outcome is that Forgegentic can automatically receive useful, source-grounded compliance and design feedback before writing application code.\n\nPrioritise this end-to-end journey:\n\n1. Create a private project in Regentic.\n2. Import authorised official and internal policy sources.\n3. Use actual Fastgentic retrieval and Rig agents to propose controls.\n4. Route the proposed controls to qualified human reviewers.\n5. Activate the approved policy profile.\n6. Install the signed Regentic WASM plan-review extension in Forgegentic.\n7. Submit a deliberately incomplete development plan.\n8. Identify missing mandatory controls before implementation.\n9. Automatically propose corrections to the development plan and corresponding measurable acceptance tests.\n10. Review the corrected plan and permit development only when mandatory planning gates are satisfied.\n11. Amend a referenced policy and automatically identify which previous approvals and development plans need reassessment.\n\nReuse Fastgentic functionality wherever possible, including SoRLa, deterministic flows, agentic workers, human work, retrieval, signed WASM components, generic dispatch, identity, permissions, events and telemetry.\n\nDo not develop competing frameworks or secondary storage systems.\n\nUse the existing qualified WASI P3 runtime and signed extension mechanism. Installing Regentic as a compatible Forgegentic extension must not require rebuilding the Forgegentic host.\n\nKeep all mandatory acceptance criteria and independent verification intact.\n\nAutomatically resolve routine engineering issues. Use targeted repairs and resume existing missions instead of restarting discovery. Only request owner input for material scope, trust, policy, cost or security decisions.\n\nDeliver an installable signed development preview, actual end-to-end verification results, a short reproducible walkthrough, and a clear explanation of limitations.\n\nDo not begin R3 without independent and owner acceptance of R2.",
+            "answers": [
+              "The initial approved profile covers only the private pilot.\n\nDevelopment, testing and staging environments may explicitly inherit this profile, provided their scope, data permissions and applicable controls are compatible.\n\nProduction and additional customer deployments require separate applicability assessment and approval.\n\nWhen a source or policy is amended, automatically identify affected controls, approvals, evidence, development plans and environments that reference the amended revision.\n\nMark affected dependencies as stale and require reassessment before further progression. Preserve unaffected approvals and historical reports.\n\nDo not automatically activate amended policies in production.\n\nImplement profile inheritance and amendment propagation as generic, configurable capabilities, not logic specific to the demonstration portal.",
+              "Use a configurable default review validity period of 90 calendar days from approval.\n\nAllow authorised policy owners to configure shorter or longer intervals according to risk and applicable requirements.\n\nImmediately invalidate affected approvals, regardless of expiry date, when:\n- The source or control changes materially.\n- The approved interpretation or applicability changes.\n- The assessment scope changes.\n- Reviewer qualifications expire or are revoked.\n- Source processing permissions expire or are revoked.\n- Relevant evidence or dependencies become invalid.\nGenerate renewal tasks 14 days before expiry using Fastgentic timers, events and human work capabilities.\n\nExpired mandatory approvals block further progression until renewed. Historical decisions remain immutable.\n\nTest expiry and renewal using a controlled clock rather than waiting for real calendar periods."
+            ],
+            "reason": "R2 blocked before worker dispatch. R1 needs independent and owner approvals. Open the merged R1 idea in Work → Review and check its acceptance evidence. Run \"/Users/maarten/.local/state/forgegentic/installed/studio/local-upgrades/bin-P9l9EV/forgegentic\" acceptance status.\nI approve reviews and give you approvals to continue with R2.",
+            "recordedAt": "2026-12-29T09:48:49.003Z"
           }
         ],
-        "reason": "Implement Reg 2 regulatory intelligence",
+        "reason": "R2 blocked before worker dispatch. R1 needs independent and owner approvals. Open the merged R1 idea in Work → Review and check its acceptance evidence. Run \"/Users/maarten/.local/state/forgegentic/installed/studio/local-upgrades/bin-P9l9EV/forgegentic\" acceptance status.\nI approve reviews and give you approvals to continue with R2.",
         "prototypeHistory": [
           {
             "id": "6d4f339f-012d-45d8-977d-3fdf9d39ed26",
@@ -13561,14 +13989,15 @@
               "status": "approved",
               "at": "2026-12-27T11:23:04.167Z"
             }
-          }
-        ],
-        "discovery": {
-          "status": "passed",
-          "runId": "b86ef3da-df08-4490-a450-87583d8f255a",
-          "deadline": 1798489626473,
-          "result": {
-            "requirements": [
+          },
+          {
+            "id": "c57dd452-309e-44b7-90a9-87a9da29d916",
+            "revision": 2,
+            "source": "b86ef3da-df08-4490-a450-87583d8f255a",
+            "title": "Regulatory intelligence",
+            "brief": "See attached zip file",
+            "sourcePin": "92d5942d7da09c6ef2dddfb93fc474816537eb48a4271b23e8532549b5bc1e96",
+            "steps": [
               "R2 entry • Automatically resolve the latest independently verified and owner-approved R1 subject from Forgegentic mission history. Start qualification with PR 11 merge 60f0ac66bf266d8db66905c67a68bb23a2709f5f, reconcile PR 12 and later receipts, reuse valid evidence and verify exact commits, versions and hashes.",
               "Qualify proposed Forgegentic 1.0.1 and Fastgentic 0.5.4 against the signed validator SDK, runtime lock, component signatures, compatibility and relevant FG-A01–FG-A09 evidence. Block implementation and enumerate missing criteria if either prerequisite fails. Resolve artifacts automatically.",
               "Freeze approved ZIP manifests, master, dependencies, acceptance cases and independent oracle outside builder access. Obtain owner approval on a versioned Solution Contract binding scope, personas, journeys, architecture, reuse, requirement dependencies, cases, budgets, rights, recovery and limitations. Require fresh approval for changes.",
@@ -13599,16 +14028,49 @@
               "Deliver a signed independently versioned one-command local development preview with compatible bundled or embedded host, install and restore steps, recorded reproducible walkthrough, limitations and actual independent evidence. No separate server setup, production access, publication or promotion without authorisation. Never reuse a version for changed bytes.",
               "Keep planning clearance scoped to the reviewed design. Make no claims of deployment safety, legal interpretation, certification or general compliance. Stop before R3 until independent and owner acceptance of the same immutable R2 subject."
             ],
-            "assumptions": [
-              "The first-time user is a project owner seeking actionable planning feedback before code generation. The prototype switches between labelled test roles to illustrate independent handoffs.",
-              "The supplied PR 12 check receipt does not establish dual R1 approval or a qualified validator SDK. Entry remains unconfirmed pending mission history and trust checks.",
-              "Apple Silicon macOS is the primary preview platform. NIST is a pinned test reference. The 30-day retention limit and second approver amendment are fictional examples only.",
-              "The prototype simulates retrieval, signing and decisions. It supplies no integration or official-source evidence."
+            "journey": [
+              {
+                "action": "Create project",
+                "expect": "Authorised sources"
+              },
+              {
+                "action": "Import and propose controls",
+                "expect": "Review proposed controls"
+              },
+              {
+                "action": "Approve selected controls",
+                "expect": "Activate portal safeguards"
+              },
+              {
+                "action": "Activate profile and install",
+                "expect": "Review the development plan"
+              },
+              {
+                "action": "Submit plan v1",
+                "expect": "Development blocked"
+              },
+              {
+                "action": "Preview corrected plan",
+                "expect": "Review corrected plan"
+              },
+              {
+                "action": "Approve and recheck",
+                "expect": "Development permitted"
+              },
+              {
+                "action": "Amend policy",
+                "expect": "Reassessment required"
+              },
+              {
+                "action": "Queue fresh review",
+                "expect": "Task 19 queued"
+              }
             ],
-            "questions": [
-              "Should the first approved profile cover all portal deployments or only the private pilot, and which environments should inherit an amendment?",
-              "What review expiry interval should apply to approved portal controls when neither source revision nor reviewer qualification has changed?"
-            ],
+            "design": {
+              "kind": "generated",
+              "name": "Generated design",
+              "sha256": "642ac24dce97e0f61d4f6f675468d3909c433d4e22df1cb42710d3034c82657f"
+            },
             "acceptance": [
               "Entry check resolves signed history and SDK evidence without owner artifact lookup. Removing either owner acceptance, independent evidence, matching runtime lock or SDK proof blocks implementation with the exact missing criterion.",
               "R2-A01 • Import fresh authorised text, Markdown, PDF and OSCAL plus the approved official revision. Independently recover every original byte, SHA-256, exact anchor and rights record. Require qualified official review and fetch audit.",
@@ -13753,334 +14215,61 @@
                 ]
               }
             ],
-            "journey": [
+            "additionalInstructions": "The primary objective of R2 is to demonstrate a complete, working integration between Regentic, Forgegentic and Fastgentic.\n\nThe most important outcome is that Forgegentic can automatically receive useful, source-grounded compliance and design feedback before writing application code.\n\nPrioritise this end-to-end journey:\n\n1. Create a private project in Regentic.\n2. Import authorised official and internal policy sources.\n3. Use actual Fastgentic retrieval and Rig agents to propose controls.\n4. Route the proposed controls to qualified human reviewers.\n5. Activate the approved policy profile.\n6. Install the signed Regentic WASM plan-review extension in Forgegentic.\n7. Submit a deliberately incomplete development plan.\n8. Identify missing mandatory controls before implementation.\n9. Automatically propose corrections to the development plan and corresponding measurable acceptance tests.\n10. Review the corrected plan and permit development only when mandatory planning gates are satisfied.\n11. Amend a referenced policy and automatically identify which previous approvals and development plans need reassessment.\n\nReuse Fastgentic functionality wherever possible, including SoRLa, deterministic flows, agentic workers, human work, retrieval, signed WASM components, generic dispatch, identity, permissions, events and telemetry.\n\nDo not develop competing frameworks or secondary storage systems.\n\nUse the existing qualified WASI P3 runtime and signed extension mechanism. Installing Regentic as a compatible Forgegentic extension must not require rebuilding the Forgegentic host.\n\nKeep all mandatory acceptance criteria and independent verification intact.\n\nAutomatically resolve routine engineering issues. Use targeted repairs and resume existing missions instead of restarting discovery. Only request owner input for material scope, trust, policy, cost or security decisions.\n\nDeliver an installable signed development preview, actual end-to-end verification results, a short reproducible walkthrough, and a clear explanation of limitations.\n\nDo not begin R3 without independent and owner acceptance of R2.",
+            "priorRounds": [
               {
-                "action": "Create project",
-                "expect": "Authorised sources"
-              },
-              {
-                "action": "Import and propose controls",
-                "expect": "Review proposed controls"
-              },
-              {
-                "action": "Approve selected controls",
-                "expect": "Activate portal safeguards"
-              },
-              {
-                "action": "Activate profile and install",
-                "expect": "Review the development plan"
-              },
-              {
-                "action": "Submit plan v1",
-                "expect": "Development blocked"
-              },
-              {
-                "action": "Preview corrected plan",
-                "expect": "Review corrected plan"
-              },
-              {
-                "action": "Approve and recheck",
-                "expect": "Development permitted"
-              },
-              {
-                "action": "Amend policy",
-                "expect": "Reassessment required"
-              },
-              {
-                "action": "Queue fresh review",
-                "expect": "Task 19 queued"
+                "runId": "c3bd2a20-72ce-486a-8183-192d0a28d8f7",
+                "clarifications": [
+                  {
+                    "question": "Which immutable R1 acceptance subject and signed Forgegentic SDK version should the entry check verify?",
+                    "answer": "Automatically retrieve the latest independently verified and owner-approved R1 acceptance subject from Forgegentic's mission history.\n\nRegentic PR #11, merge revision 60f0ac66bf266d8db66905c67a68bb23a2709f5f, is the starting candidate for qualification, not automatic proof of acceptance.\n\nUse Forgegentic 1.0.1 and Fastgentic 0.5.4 as the proposed baseline, subject to verification of the signed validator SDK, runtime lock, compatibility, component signatures and relevant FG-A01–FG-A09 acceptance evidence.\n\nAutomatically resolve exact versions, commits and digests. Do not require the owner to manually locate technical artifacts.\n\nIf R1 or the SDK has not been fully qualified, report the precise missing criteria and block R2 implementation. Reuse valid acceptance evidence rather than repeating completed work unnecessarily."
+                  },
+                  {
+                    "question": "Which official excerpt, pinned revision and processing permissions are approved, and who can independently review its text and applicability?",
+                    "answer": "I suggest starting with NIST rather than introducing the complexities of licensed standards or legal interpretation immediately.\n\nNIST provides publicly available security controls and publishes terms allowing reuse of its public information, subject to identified copyright exceptions. \ncsrc.nist.gov+1\n\nUse NIST SP 800-53 Revision 5, September 2020, including the December 2020 updates, as the initial pinned official reference. This is a selected test baseline, not a claim that it is the latest release.\n\nOfficial source: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final\n\nSelect the following controls:\n- AC-3 — Access Enforcement\n- AC-6 — Least Privilege\n- AU-2 — Event Logging\n- AU-12 — Audit Record Generation\n- SI-12 — Information Management and Retention\nRetrieve the official document, validate its reuse terms, pin its SHA-256 digest and preserve the original bytes and exact source anchors.\n\nUpon owner approval, permit local storage, extraction, indexing, retrieval, control drafting and scoped reporting of authorised material.\n\nExternal model processing is restricted to approved public and synthetic content through the already configured model provider.\n\nIndependent review must be performed by an authorised security or compliance professional with relevant qualifications. If none is available, create a persistent human review task and mark official-source acceptance as BLOCKED.\n\nKeep NIST controls distinct from the fictional portal's internal policies. Do not claim regulatory certification or legal compliance."
+                  },
+                  {
+                    "question": "Which reviewer qualifications and scope boundaries govern control approval, equivalence and material amendment decisions?",
+                    "answer": "Implement configurable reviewer qualifications using Fastgentic identity, authorisation and human work capabilities.\n\nQualifications must be scoped, versioned, revocable, time-limited and independently approved. Do not hard-code particular individuals or assume that administrator access provides professional competence.\n\nSeparate policy authors, reviewers, security specialists, privacy specialists, project owners and independent verifiers.\n\nControl approval requires relevant subject-matter expertise. Equivalence decisions require expertise covering both controls and their applicable scopes. Material amendments require fresh review by an appropriately qualified reviewer.\n\nNo reviewer may independently approve their own submission. Agents may propose interpretations, mappings and decisions but must not approve them.\n\nSynthetic acceptance environments may use explicitly labelled test identities. Production qualification must be established independently."
+                  },
+                  {
+                    "question": "Which portal actions require human approval, and which policy profiles may run in advisory mode?",
+                    "answer": "Use the following internal policy for the customer-support portal.\nPortal action\tPolicy\nSearch authorised documents\tAutomatic\nSummarise authorised documents\tAutomatic\nDraft a customer response\tAutomatic\nSend a routine, low-risk response\tAutomatic within approved policy\nSend sensitive information externally\tHuman approval\nMake a high-impact decision affecting a customer\tHuman approval\nGrant or broaden access permissions\tIndependent human approval\nOverride retention requirements\tIndependent human approval\nBulk export restricted documents\tIndependent human approval\nAccess another customer's restricted documents\tAlways denied\nDisable security or audit controls\tAlways denied through the application\nMandatory policies include tenant isolation, access control, sensitive-data protection, auditability, reviewed retention requirements and mandatory human approval.\n\nA missing, unavailable, stale or unresolved mandatory validation result blocks progression.\n\nAdvisory profiles may cover architecture recommendations, maintainability, performance optimisation, usability, cost optimisation and exploratory policy assessments explicitly designated as advisory by an authorised owner.\n\nAdvisory findings must remain visible but do not independently block development.\n\nA validator, developer or agent cannot downgrade a mandatory policy to advisory. Only the authorised policy owner may change that classification through a separately approved revision."
+                  },
+                  {
+                    "question": "Which OSCAL structures, PDF extraction limits and approved model, network, time and cost budgets should the contract pin?",
+                    "answer": "Initial technical scope\nExtend the existing Regentic OSCAL implementation instead of replacing it.\n\nSupport version-pinned OSCAL JSON catalogues with metadata, groups, nested groups, controls, control enhancements, statement parts, parameters, properties and links.\n\nSupport a bounded profile subset with explicitly reviewed control inclusion and exclusion. Reject unsupported transformations, unresolved references and ambiguous structures.\n\nPreserve exact JSON pointers, identifiers, original bytes and revision digests.\n\nDefer full OSCAL assessment results, system security plans and unrestricted profile resolution to later milestones.\n\nFor PDF ingestion, reuse an existing maintained extraction library. Support text-based PDFs with verifiable page and text anchors. Reject unsupported or unreadable content explicitly. OCR is not mandatory for R2.\n\nOperational limits\nI recommend the following initial defaults:\nResource\tLimit\nConcurrent implementation workers\t2\nAutonomous repair attempts per blocker\t3\nInitial mission time before proof or escalation\t2 working days\nDaily owner attention\t15 minutes\nOwner acceptance walkthrough\tMaximum target of 30 minutes\nPDF size\t64 MiB\nPDF page count\t1,000\nPDF extraction timeout\t5 minutes\nRuntime model calls per plan review\t20\nAdditional unapproved spending\t£0\nReuse existing configured models, subscriptions, Fastgentic Rig providers and authorised infrastructure. Record actual model usage, compute, elapsed time and costs where measurable.\n\nPin the provider, model identifier, token ceilings and request deadlines at mission start. Do not automatically introduce new paid services.\n\nDeny network access by default. Allow only approved official source endpoints, existing model providers and required pinned dependency repositories.\n\nCache verified immutable dependencies and source documents without sharing sensitive application state between tests.\n\nEscalate budget exhaustion or persistent blockers once, with a consolidated recommendation. Do not restart the entire mission."
+                  }
+                ]
               }
             ],
-            "design": {
-              "kind": "generated",
-              "name": "Generated design",
-              "sha256": "642ac24dce97e0f61d4f6f675468d3909c433d4e22df1cb42710d3034c82657f"
-            }
-          },
-          "recoveredFrom": "Discovery reached its time budget."
-        },
-        "answers": [
-          "The initial approved profile covers only the private pilot.\n\nDevelopment, testing and staging environments may explicitly inherit this profile, provided their scope, data permissions and applicable controls are compatible.\n\nProduction and additional customer deployments require separate applicability assessment and approval.\n\nWhen a source or policy is amended, automatically identify affected controls, approvals, evidence, development plans and environments that reference the amended revision.\n\nMark affected dependencies as stale and require reassessment before further progression. Preserve unaffected approvals and historical reports.\n\nDo not automatically activate amended policies in production.\n\nImplement profile inheritance and amendment propagation as generic, configurable capabilities, not logic specific to the demonstration portal.",
-          "Use a configurable default review validity period of 90 calendar days from approval.\n\nAllow authorised policy owners to configure shorter or longer intervals according to risk and applicable requirements.\n\nImmediately invalidate affected approvals, regardless of expiry date, when:\n- The source or control changes materially.\n- The approved interpretation or applicability changes.\n- The assessment scope changes.\n- Reviewer qualifications expire or are revoked.\n- Source processing permissions expire or are revoked.\n- Relevant evidence or dependencies become invalid.\nGenerate renewal tasks 14 days before expiry using Fastgentic timers, events and human work capabilities.\n\nExpired mandatory approvals block further progression until renewed. Historical decisions remain immutable.\n\nTest expiry and renewal using a controlled clock rather than waiting for real calendar periods."
-        ],
-        "prototype": {
-          "id": "c57dd452-309e-44b7-90a9-87a9da29d916",
-          "revision": 2,
-          "source": "b86ef3da-df08-4490-a450-87583d8f255a",
-          "title": "Regulatory intelligence",
-          "brief": "See attached zip file",
-          "sourcePin": "92d5942d7da09c6ef2dddfb93fc474816537eb48a4271b23e8532549b5bc1e96",
-          "steps": [
-            "R2 entry • Automatically resolve the latest independently verified and owner-approved R1 subject from Forgegentic mission history. Start qualification with PR 11 merge 60f0ac66bf266d8db66905c67a68bb23a2709f5f, reconcile PR 12 and later receipts, reuse valid evidence and verify exact commits, versions and hashes.",
-            "Qualify proposed Forgegentic 1.0.1 and Fastgentic 0.5.4 against the signed validator SDK, runtime lock, component signatures, compatibility and relevant FG-A01–FG-A09 evidence. Block implementation and enumerate missing criteria if either prerequisite fails. Resolve artifacts automatically.",
-            "Freeze approved ZIP manifests, master, dependencies, acceptance cases and independent oracle outside builder access. Obtain owner approval on a versioned Solution Contract binding scope, personas, journeys, architecture, reuse, requirement dependencies, cases, budgets, rights, recovery and limitations. Require fresh approval for changes.",
-            "R2-01 • Let a first-time owner create a private customer-support portal project and combine authorised external and internal revisions in a shared Regentic catalogue. Extend existing ingestion. Preserve original bytes, SHA-256, extracted text lineage and precise locators.",
-            "Record owner, URI, publication, retrieval and effective dates, version, expiry, licence, processing grants, scope, reviewer and digest. Check rights before fetch, read, extraction, indexing, retrieval, drafting, reporting or model use. Block unknown, restricted without licence, expired or revoked rights and quarantine mismatches.",
-            "Use bounded allowlisted HTTPS and approved official NIST CSRC upd1 final publication for SP 800-53 Rev 5 September 2020 with December updates. Verify reuse terms and copyright exceptions, obtain owner permission, retrieve and pin exact bytes and digest. Review AC-3, AC-6, AU-2, AU-12 and SI-12 separately from fictional policy.",
-            "Require authorised independent security or compliance review of official text and applicability. Missing access or expertise blocks official acceptance and release. Persist an outstanding review task and allow only clearly labelled synthetic exploration where unqualified.",
-            "Support UTF-8 text and Markdown with exact spans and text PDFs via maintained extractor with page, quote and position verified against bytes. Enforce 64 MiB, 1,000 pages and five minutes. Explicitly reject unreadable or unsupported material. OCR optional.",
-            "Extend version-pinned OSCAL JSON import for metadata, groups and nested groups, controls and enhancements, statement parts, parameters, properties and links. Preserve JSON pointers and IDs. Allow reviewed profile inclusion and exclusion only. Reject ambiguity, unsupported transformations and unresolved references. Defer full results, system security plans and unrestricted profiles.",
-            "R2-02 • Use real Fastgentic ACL-filtered versioned retrieval and Rig workers to propose structured obligations and scoped controls. Include verified revision anchors, applicability, exceptions, uncertainty, risk, evidence objective and check type. Abstain or retain drafts on insufficient support. Treat content as untrusted and prevent instruction injection.",
-            "Route parallel durable human tasks through Fastgentic identity and grants. Separate authors, reviewers, security and privacy experts, owners and independent verifiers. Require independently approved, scoped, versioned, expiring and revocable expertise. Admin status alone confers none. Bar self-approval and agent approval. Restrict labelled test identities to synthetic environments.",
-            "Capture review decision, actor, role, rationale, scope and digest per revision. Preserve rejected drafts outside active profiles. Resolve YES, NO or UNKNOWN explicitly. Only reviewed exclusions qualify as not applicable. Unresolved mandatory applicability prevents activation.",
-            "R2-03 • Activate a reviewed multi-source profile with stable scoped control IDs. Require explicit equivalence approval by expertise covering both controls and scopes. Never infer equivalence from keywords. Track source, interpretation, mapping, evidence, approval, plan and report dependencies.",
-            "On amendment diff revisions, identify all affected plans and approvals automatically, stale material dependencies including reused evidence, block affected progression and queue fresh qualified review. Preserve unaffected eligibility and immutable previous bytes, decisions and reports.",
-            "R2-04 • Install signed regentic.review-plan@1 in Forgegentic by qualified WASI P3 generic dispatch without rebuilding the host. Automatically review a real retrieval and AI-assisted portal plan before coding. Bind Solution Contract, architecture, plan, profile and exact artifact digests.",
-            "Return source-grounded findings in both products with requirement and control revision, gap, missing evidence, decision provenance, rationale, method version, scope, expiry, limitations and evidence hashes. Automatically propose plan corrections and measurable tests with acceptance IDs. Preserve original criteria and rerun on owner-approved revisions.",
-            "Trusted Forgegentic orchestration alone gates development. Require current mandatory results for tenant isolation, access control, sensitive data, auditability, reviewed retention and human approval. Distinguish PASS, FAIL, INSUFFICIENT_EVIDENCE, MANUAL_REVIEW, BLOCKED, reviewed NOT_APPLICABLE, error, unavailable, timeout and cancellation. Fail closed on ambiguity.",
-            "Portal policy allows authorised search, summaries, drafts and policy-approved low-risk routine sends automatically. Require recorded human approval for external sensitive sends and high-impact customer decisions, independent approval for expanded access, retention overrides and bulk restricted exports. Always deny cross-customer restricted access and in-app disabling of audit or security controls.",
-            "Keep advisory architecture, maintainability, performance, usability, cost and owner-designated exploratory findings visible without independently blocking or implying success. Only the authorised policy owner may reclassify by separately approved revision. Prevent validator, builder and agent overrides.",
-            "R2-05 • Share authoritative services, actions, permissions and IDs across Studio, CLI and API for sources, proposals, applicability, mappings, review, comparison and audit. Show current role, next action, recoverable empty and error states, keyboard focus, labelled controls, responsive navigation and accessible status changes.",
-            "Reuse Fastgentic SoRLa, deterministic flows, workers, human work, retrieval, registry, events, timers, telemetry, secret providers and presentation contracts. Record exact versions, tests and gaps. Fix generic gaps upstream, document approved temporary adapters and removal criteria. No parallel stores, frameworks or silent mocks or P2 fallback.",
-            "Pin compatible host, compiler, WIT, guest bindings and schemas. Use existing async step and checkpoint world with bounded typed payloads. Bind tenant, actor, execution, scope, stage, version, deadline, trace, idempotency key and hashes to host context. Bound nested calls, fanout, backpressure and cleanup without locks across dispatch.",
-            "Verify canonical signed manifests, provenance, signer, revocation, world, schemas, limits, permissions, conformance and dependency locks at admission, activation and resume. Support individual components and offline locked WAC packs with constituent proofs, separately signed composition, grant isolation, atomic upgrades, rollback and pinned active jobs.",
-            "Intersect organisation, tenant, application, component, actor and mission grants. Default deny files and network except scoped paths, official endpoints, configured models and pinned dependency repositories. Use opaque secrets, isolated allowlisted host tools, bounded resources and redacted immutable logs. No unrestricted guest commands or privileged sockets.",
-            "Persist transactional checkpoints, versions, digests, event cursors, deadlines, leases, fencing and effect receipts. Resume after interruption, deduplicate delivery, reconcile uncertain effects before retries and replay recorded responses separately from new inference. Sign complete canonical reports with profiles.",
-            "Use one durable mission, clean isolated revisions and at most two implementation workers. Prove the vertical journey first. Repair targeted issues up to three attempts per blocker, resume existing work and escalate once with failed command, options and recommendation after persistent blockers, budget exhaustion or two working days without proof.",
-            "Target 15 owner minutes daily and 10–30 minutes per walkthrough. Pin existing Rig provider, model, token ceilings, compute limits and deadlines at start. Limit calls to 20 per plan review and unapproved spending to £0. Only approved public and synthetic material may reach external models. Cache verified immutable inputs while isolating test state.",
-            "Deliver a signed independently versioned one-command local development preview with compatible bundled or embedded host, install and restore steps, recorded reproducible walkthrough, limitations and actual independent evidence. No separate server setup, production access, publication or promotion without authorisation. Never reuse a version for changed bytes.",
-            "Keep planning clearance scoped to the reviewed design. Make no claims of deployment safety, legal interpretation, certification or general compliance. Stop before R3 until independent and owner acceptance of the same immutable R2 subject."
-          ],
-          "journey": [
-            {
-              "action": "Create project",
-              "expect": "Authorised sources"
+            "clarifications": [
+              {
+                "question": "Should the first approved profile cover all portal deployments or only the private pilot, and which environments should inherit an amendment?",
+                "answer": "The initial approved profile covers only the private pilot.\n\nDevelopment, testing and staging environments may explicitly inherit this profile, provided their scope, data permissions and applicable controls are compatible.\n\nProduction and additional customer deployments require separate applicability assessment and approval.\n\nWhen a source or policy is amended, automatically identify affected controls, approvals, evidence, development plans and environments that reference the amended revision.\n\nMark affected dependencies as stale and require reassessment before further progression. Preserve unaffected approvals and historical reports.\n\nDo not automatically activate amended policies in production.\n\nImplement profile inheritance and amendment propagation as generic, configurable capabilities, not logic specific to the demonstration portal."
+              },
+              {
+                "question": "What review expiry interval should apply to approved portal controls when neither source revision nor reviewer qualification has changed?",
+                "answer": "Use a configurable default review validity period of 90 calendar days from approval.\n\nAllow authorised policy owners to configure shorter or longer intervals according to risk and applicable requirements.\n\nImmediately invalidate affected approvals, regardless of expiry date, when:\n- The source or control changes materially.\n- The approved interpretation or applicability changes.\n- The assessment scope changes.\n- Reviewer qualifications expire or are revoked.\n- Source processing permissions expire or are revoked.\n- Relevant evidence or dependencies become invalid.\nGenerate renewal tasks 14 days before expiry using Fastgentic timers, events and human work capabilities.\n\nExpired mandatory approvals block further progression until renewed. Historical decisions remain immutable.\n\nTest expiry and renewal using a controlled clock rather than waiting for real calendar periods."
+              }
+            ],
+            "createdAt": "2026-12-29T08:00:41.595Z",
+            "artifact": {
+              "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
+              "revision": 2,
+              "specSha256": "13cc1862e90ff2bd674bf9dfcbc6cc70ede87d893304dace452d0870a8933425",
+              "kind": "design",
+              "digest": "0f17f8e8cc3e0159b4c52ca4b800bdb33b192078b957e1ce27fa725fe8163f5a",
+              "designSha256": "642ac24dce97e0f61d4f6f675468d3909c433d4e22df1cb42710d3034c82657f"
             },
-            {
-              "action": "Import and propose controls",
-              "expect": "Review proposed controls"
-            },
-            {
-              "action": "Approve selected controls",
-              "expect": "Activate portal safeguards"
-            },
-            {
-              "action": "Activate profile and install",
-              "expect": "Review the development plan"
-            },
-            {
-              "action": "Submit plan v1",
-              "expect": "Development blocked"
-            },
-            {
-              "action": "Preview corrected plan",
-              "expect": "Review corrected plan"
-            },
-            {
-              "action": "Approve and recheck",
-              "expect": "Development permitted"
-            },
-            {
-              "action": "Amend policy",
-              "expect": "Reassessment required"
-            },
-            {
-              "action": "Queue fresh review",
-              "expect": "Task 19 queued"
-            }
-          ],
-          "design": {
-            "kind": "generated",
-            "name": "Generated design",
-            "sha256": "642ac24dce97e0f61d4f6f675468d3909c433d4e22df1cb42710d3034c82657f"
-          },
-          "acceptance": [
-            "Entry check resolves signed history and SDK evidence without owner artifact lookup. Removing either owner acceptance, independent evidence, matching runtime lock or SDK proof blocks implementation with the exact missing criterion.",
-            "R2-A01 • Import fresh authorised text, Markdown, PDF and OSCAL plus the approved official revision. Independently recover every original byte, SHA-256, exact anchor and rights record. Require qualified official review and fetch audit.",
-            "R2-A01 • Missing or revoked rights and unlicensed restricted input yield zero prohibited reads, fetches or disclosures. Reject wrong digest, unsupported PDF, each exceeded PDF bound, ambiguous OSCAL, broken references and unsupported transformations explicitly. Round-trip nested enhancement pointers and reviewed profile selections.",
-            "R2-A02 • Use actual retrieval and Rig on unseen authorised clauses with exceptions, irrelevant text and injected instructions. Independently verify at least five obligations across sources and all cited locators with zero fabricated anchors, privilege changes, criteria changes or autoapprovals. Unsupported claims abstain or stay draft.",
-            "R2-A03 • Accept and reject separate proposals with qualified humans. Verify immutable actor, role, rationale, applicability and digest. Reject author, agent, unqualified admin, expired or revoked specialist and missing rationale. UNKNOWN blocks mandatory activation, reviewed NO excludes and rejection retains history.",
-            "R2-A04 • Approve a mapping for one scope only, assess a snapshot and amend one clause. Compare with an independent dependency list. Identify 100% of affected bindings, approvals, reused evidence and plans, require fresh expert review and leave unrelated eligibility, historical decisions and report hashes unchanged.",
-            "R2-A05 • Compare Forgegentic host hashes before and after installing the signed component. Submit a real plan omitting role-based isolation and approval records. Independent judge confirms both omissions before any build with exact citations, missing proof, proposed corrections and measurable tests in both products.",
-            "R2-A05 • Apply proposed edits to a new plan, verify old approval cannot transfer, obtain owner review and rerun. Only a current complete mandatory result permits development. Verify plan, contract, profile and architecture hashes in actual dispatch receipts.",
-            "R2-A06 • Substitute bytes, signer, profile or scope, revoke a component, omit a dependency, expire approval and simulate missing, unavailable, timed out and cancelled mandatory checks. Each blocks activation or progression with reason. Cross-project and unauthorised source probes reveal zero fields.",
-            "R2-A06 • An explicitly advisory unresolved recommendation remains visible without PASS or independent blocking. Attempts by developer, validator or agent to downgrade mandatory controls fail. Only a separately approved owner revision changes classification.",
-            "Exercise every portal action against the policy matrix. Verify routine authorised tasks proceed, high-risk actions require matching approval records, independent cases reject same-actor consent and neither forbidden action can be overridden.",
-            "R2-A07 • Clean-install pinned signed preview on Apple Silicon macOS, launch, import, review a subset, activate, inspect both products, correct, amend and resume pending work after restart. Record live commands, outcomes, screenshots, audit export and elapsed owner time. Record target misses and owner decision.",
-            "Verify desktop and narrow-screen paths using keyboard only, including labelled navigation, focus after transitions, missing-rights recovery, review rationale errors, preserved drafts and announced gate changes. Confirm CLI and Studio display identical revisions and decisions.",
-            "Interrupt critical journeys and retry duplicate events. Verify no partial PASS or repeated effect, deterministic replay, cancellation cleanup, backpressure, nested dispatch and isolation. Test signed upgrade, invalid composition rejection and recovery of pinned work after rollback.",
-            "Run all R1-A01–A07 on the candidate. Verify two-revision CLI and Studio migration twice, conflict and unchanged backup restore, 100% retained originals or blocked migration, custom project parity, distinct approvals and persistent history.",
-            "Run unseen typed rules twice in both interfaces with at least six cases including below, equal, above, missing limit, wrong type and missing proof. Require 100% oracle match and identical canonical results. Test qualified manual decisions, reviewed exclusion, stale metadata, reordered comparisons, redacted exports, tamper rejection and replay.",
-            "Retest interrupted writes, archival permissions, tenant isolation, seven-case legacy exercise, CLI, regulation, repository, security, UI and API checks. Require all prior regressions and seven R2 cases to pass independently on real integrations with new isolated inputs. Skipped, flaky, unavailable, mock-only or unit-only proof cannot clear the gate.",
-            "Verify budget enforcement at call 21, denied network destinations, prohibited model content and additional unapproved spend. Confirm bounded retries preserve prior progress and produce one actionable escalation.",
-            "Validate evidence.json against supplied schema and case IDs. Independently verify immutable artifact locations, byte counts and digests, requirement traceability, commands, inputs, expected and observed assertions, units, thresholds, outcome, environment, runner authority, UTC timing, exit status, attempts, errors and precise blocking dependencies.",
-            "Inspect protected code, component, integration, journey and operational evidence from a separate read-only verifier. Require clean revisions, PR and CI references, toolchain and lock hashes, signed install receipts, rights and security review, reuse map, logs, failure and repair history, limitations, elapsed time, interventions, compute, tokens and costs or explained nulls. Redact restricted content.",
-            "Hash the candidate, artifact, contract, acceptance and pre-decision proof manifest excluding decisions. Verify separate independent and owner decisions with authority and rationale on identical subject. Rejection or blockage preserves prior record and opens repair for a new subject. R3 remains locked."
-          ],
-          "screens": [
-            {
-              "title": "Create a private project",
-              "detail": "Start a private workspace for the customer-support portal. No sources yet.",
-              "fields": [
-                "Project name"
-              ],
-              "actions": [
-                {
-                  "label": "Create project",
-                  "next": 1
-                }
-              ]
-            },
-            {
-              "title": "Authorised sources",
-              "detail": "Check processing rights for the NIST baseline and Portal policy v1. Missing permission stops import.",
-              "fields": [
-                "Processing rights"
-              ],
-              "actions": [
-                {
-                  "label": "Import and propose controls",
-                  "next": 2
-                },
-                {
-                  "label": "Check missing rights",
-                  "next": 1
-                }
-              ]
-            },
-            {
-              "title": "Review proposed controls",
-              "detail": "A qualified test reviewer checks source anchors and applicability, records rationale and excludes an unsupported mapping.",
-              "fields": [
-                "Applicability",
-                "Review rationale"
-              ],
-              "actions": [
-                {
-                  "label": "Approve selected controls",
-                  "next": 3
-                },
-                {
-                  "label": "Return for revision",
-                  "next": 2
-                }
-              ]
-            },
-            {
-              "title": "Activate portal safeguards",
-              "detail": "The owner confirms mandatory coverage and installs the signed plan reviewer in Forgegentic.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Activate profile and install",
-                  "next": 4
-                }
-              ]
-            },
-            {
-              "title": "Review the development plan",
-              "detail": "Portal plan v1 covers logging and retention but leaves document access and sensitive sends unspecified.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Submit plan v1",
-                  "next": 5
-                }
-              ]
-            },
-            {
-              "title": "Development blocked",
-              "detail": "Two mandatory findings link to policy clauses and measurable tests. A usability recommendation stays visible.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Preview corrected plan",
-                  "next": 6
-                },
-                {
-                  "label": "View original plan",
-                  "next": 4
-                }
-              ]
-            },
-            {
-              "title": "Review corrected plan",
-              "detail": "Inspect v2 and its acceptance tests. Owner approval triggers another check. Clearance applies only to planning.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Approve and recheck",
-                  "next": 6
-                },
-                {
-                  "label": "Amend policy",
-                  "next": 7
-                },
-                {
-                  "label": "View findings",
-                  "next": 5
-                }
-              ]
-            },
-            {
-              "title": "Reassessment required",
-              "detail": "A material change to sensitive sends affects the approval and plan. Access review remains current. Inspect preserved history and queue a specialist.",
-              "fields": [],
-              "actions": [
-                {
-                  "label": "Queue fresh review",
-                  "next": 7
-                },
-                {
-                  "label": "View previous plan",
-                  "next": 6
-                }
-              ]
-            }
-          ],
-          "additionalInstructions": "The primary objective of R2 is to demonstrate a complete, working integration between Regentic, Forgegentic and Fastgentic.\n\nThe most important outcome is that Forgegentic can automatically receive useful, source-grounded compliance and design feedback before writing application code.\n\nPrioritise this end-to-end journey:\n\n1. Create a private project in Regentic.\n2. Import authorised official and internal policy sources.\n3. Use actual Fastgentic retrieval and Rig agents to propose controls.\n4. Route the proposed controls to qualified human reviewers.\n5. Activate the approved policy profile.\n6. Install the signed Regentic WASM plan-review extension in Forgegentic.\n7. Submit a deliberately incomplete development plan.\n8. Identify missing mandatory controls before implementation.\n9. Automatically propose corrections to the development plan and corresponding measurable acceptance tests.\n10. Review the corrected plan and permit development only when mandatory planning gates are satisfied.\n11. Amend a referenced policy and automatically identify which previous approvals and development plans need reassessment.\n\nReuse Fastgentic functionality wherever possible, including SoRLa, deterministic flows, agentic workers, human work, retrieval, signed WASM components, generic dispatch, identity, permissions, events and telemetry.\n\nDo not develop competing frameworks or secondary storage systems.\n\nUse the existing qualified WASI P3 runtime and signed extension mechanism. Installing Regentic as a compatible Forgegentic extension must not require rebuilding the Forgegentic host.\n\nKeep all mandatory acceptance criteria and independent verification intact.\n\nAutomatically resolve routine engineering issues. Use targeted repairs and resume existing missions instead of restarting discovery. Only request owner input for material scope, trust, policy, cost or security decisions.\n\nDeliver an installable signed development preview, actual end-to-end verification results, a short reproducible walkthrough, and a clear explanation of limitations.\n\nDo not begin R3 without independent and owner acceptance of R2.",
-          "priorRounds": [
-            {
-              "runId": "c3bd2a20-72ce-486a-8183-192d0a28d8f7",
-              "clarifications": [
-                {
-                  "question": "Which immutable R1 acceptance subject and signed Forgegentic SDK version should the entry check verify?",
-                  "answer": "Automatically retrieve the latest independently verified and owner-approved R1 acceptance subject from Forgegentic's mission history.\n\nRegentic PR #11, merge revision 60f0ac66bf266d8db66905c67a68bb23a2709f5f, is the starting candidate for qualification, not automatic proof of acceptance.\n\nUse Forgegentic 1.0.1 and Fastgentic 0.5.4 as the proposed baseline, subject to verification of the signed validator SDK, runtime lock, compatibility, component signatures and relevant FG-A01–FG-A09 acceptance evidence.\n\nAutomatically resolve exact versions, commits and digests. Do not require the owner to manually locate technical artifacts.\n\nIf R1 or the SDK has not been fully qualified, report the precise missing criteria and block R2 implementation. Reuse valid acceptance evidence rather than repeating completed work unnecessarily."
-                },
-                {
-                  "question": "Which official excerpt, pinned revision and processing permissions are approved, and who can independently review its text and applicability?",
-                  "answer": "I suggest starting with NIST rather than introducing the complexities of licensed standards or legal interpretation immediately.\n\nNIST provides publicly available security controls and publishes terms allowing reuse of its public information, subject to identified copyright exceptions. \ncsrc.nist.gov+1\n\nUse NIST SP 800-53 Revision 5, September 2020, including the December 2020 updates, as the initial pinned official reference. This is a selected test baseline, not a claim that it is the latest release.\n\nOfficial source: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final\n\nSelect the following controls:\n- AC-3 — Access Enforcement\n- AC-6 — Least Privilege\n- AU-2 — Event Logging\n- AU-12 — Audit Record Generation\n- SI-12 — Information Management and Retention\nRetrieve the official document, validate its reuse terms, pin its SHA-256 digest and preserve the original bytes and exact source anchors.\n\nUpon owner approval, permit local storage, extraction, indexing, retrieval, control drafting and scoped reporting of authorised material.\n\nExternal model processing is restricted to approved public and synthetic content through the already configured model provider.\n\nIndependent review must be performed by an authorised security or compliance professional with relevant qualifications. If none is available, create a persistent human review task and mark official-source acceptance as BLOCKED.\n\nKeep NIST controls distinct from the fictional portal's internal policies. Do not claim regulatory certification or legal compliance."
-                },
-                {
-                  "question": "Which reviewer qualifications and scope boundaries govern control approval, equivalence and material amendment decisions?",
-                  "answer": "Implement configurable reviewer qualifications using Fastgentic identity, authorisation and human work capabilities.\n\nQualifications must be scoped, versioned, revocable, time-limited and independently approved. Do not hard-code particular individuals or assume that administrator access provides professional competence.\n\nSeparate policy authors, reviewers, security specialists, privacy specialists, project owners and independent verifiers.\n\nControl approval requires relevant subject-matter expertise. Equivalence decisions require expertise covering both controls and their applicable scopes. Material amendments require fresh review by an appropriately qualified reviewer.\n\nNo reviewer may independently approve their own submission. Agents may propose interpretations, mappings and decisions but must not approve them.\n\nSynthetic acceptance environments may use explicitly labelled test identities. Production qualification must be established independently."
-                },
-                {
-                  "question": "Which portal actions require human approval, and which policy profiles may run in advisory mode?",
-                  "answer": "Use the following internal policy for the customer-support portal.\nPortal action\tPolicy\nSearch authorised documents\tAutomatic\nSummarise authorised documents\tAutomatic\nDraft a customer response\tAutomatic\nSend a routine, low-risk response\tAutomatic within approved policy\nSend sensitive information externally\tHuman approval\nMake a high-impact decision affecting a customer\tHuman approval\nGrant or broaden access permissions\tIndependent human approval\nOverride retention requirements\tIndependent human approval\nBulk export restricted documents\tIndependent human approval\nAccess another customer's restricted documents\tAlways denied\nDisable security or audit controls\tAlways denied through the application\nMandatory policies include tenant isolation, access control, sensitive-data protection, auditability, reviewed retention requirements and mandatory human approval.\n\nA missing, unavailable, stale or unresolved mandatory validation result blocks progression.\n\nAdvisory profiles may cover architecture recommendations, maintainability, performance optimisation, usability, cost optimisation and exploratory policy assessments explicitly designated as advisory by an authorised owner.\n\nAdvisory findings must remain visible but do not independently block development.\n\nA validator, developer or agent cannot downgrade a mandatory policy to advisory. Only the authorised policy owner may change that classification through a separately approved revision."
-                },
-                {
-                  "question": "Which OSCAL structures, PDF extraction limits and approved model, network, time and cost budgets should the contract pin?",
-                  "answer": "Initial technical scope\nExtend the existing Regentic OSCAL implementation instead of replacing it.\n\nSupport version-pinned OSCAL JSON catalogues with metadata, groups, nested groups, controls, control enhancements, statement parts, parameters, properties and links.\n\nSupport a bounded profile subset with explicitly reviewed control inclusion and exclusion. Reject unsupported transformations, unresolved references and ambiguous structures.\n\nPreserve exact JSON pointers, identifiers, original bytes and revision digests.\n\nDefer full OSCAL assessment results, system security plans and unrestricted profile resolution to later milestones.\n\nFor PDF ingestion, reuse an existing maintained extraction library. Support text-based PDFs with verifiable page and text anchors. Reject unsupported or unreadable content explicitly. OCR is not mandatory for R2.\n\nOperational limits\nI recommend the following initial defaults:\nResource\tLimit\nConcurrent implementation workers\t2\nAutonomous repair attempts per blocker\t3\nInitial mission time before proof or escalation\t2 working days\nDaily owner attention\t15 minutes\nOwner acceptance walkthrough\tMaximum target of 30 minutes\nPDF size\t64 MiB\nPDF page count\t1,000\nPDF extraction timeout\t5 minutes\nRuntime model calls per plan review\t20\nAdditional unapproved spending\t£0\nReuse existing configured models, subscriptions, Fastgentic Rig providers and authorised infrastructure. Record actual model usage, compute, elapsed time and costs where measurable.\n\nPin the provider, model identifier, token ceilings and request deadlines at mission start. Do not automatically introduce new paid services.\n\nDeny network access by default. Allow only approved official source endpoints, existing model providers and required pinned dependency repositories.\n\nCache verified immutable dependencies and source documents without sharing sensitive application state between tests.\n\nEscalate budget exhaustion or persistent blockers once, with a consolidated recommendation. Do not restart the entire mission."
-                }
-              ]
-            }
-          ],
-          "clarifications": [
-            {
-              "question": "Should the first approved profile cover all portal deployments or only the private pilot, and which environments should inherit an amendment?",
-              "answer": "The initial approved profile covers only the private pilot.\n\nDevelopment, testing and staging environments may explicitly inherit this profile, provided their scope, data permissions and applicable controls are compatible.\n\nProduction and additional customer deployments require separate applicability assessment and approval.\n\nWhen a source or policy is amended, automatically identify affected controls, approvals, evidence, development plans and environments that reference the amended revision.\n\nMark affected dependencies as stale and require reassessment before further progression. Preserve unaffected approvals and historical reports.\n\nDo not automatically activate amended policies in production.\n\nImplement profile inheritance and amendment propagation as generic, configurable capabilities, not logic specific to the demonstration portal."
-            },
-            {
-              "question": "What review expiry interval should apply to approved portal controls when neither source revision nor reviewer qualification has changed?",
-              "answer": "Use a configurable default review validity period of 90 calendar days from approval.\n\nAllow authorised policy owners to configure shorter or longer intervals according to risk and applicable requirements.\n\nImmediately invalidate affected approvals, regardless of expiry date, when:\n- The source or control changes materially.\n- The approved interpretation or applicability changes.\n- The assessment scope changes.\n- Reviewer qualifications expire or are revoked.\n- Source processing permissions expire or are revoked.\n- Relevant evidence or dependencies become invalid.\nGenerate renewal tasks 14 days before expiry using Fastgentic timers, events and human work capabilities.\n\nExpired mandatory approvals block further progression until renewed. Historical decisions remain immutable.\n\nTest expiry and renewal using a controlled clock rather than waiting for real calendar periods."
-            }
-          ],
-          "createdAt": "2026-12-29T08:00:41.595Z",
-          "artifact": {
-            "ideaId": "c2ac8034-66b2-4721-8d2f-3de207e70d57",
-            "revision": 2,
-            "specSha256": "13cc1862e90ff2bd674bf9dfcbc6cc70ede87d893304dace452d0870a8933425",
-            "kind": "design",
             "digest": "0f17f8e8cc3e0159b4c52ca4b800bdb33b192078b957e1ce27fa725fe8163f5a",
-            "designSha256": "642ac24dce97e0f61d4f6f675468d3909c433d4e22df1cb42710d3034c82657f"
-          },
-          "digest": "0f17f8e8cc3e0159b4c52ca4b800bdb33b192078b957e1ce27fa725fe8163f5a",
-          "decision": {
-            "status": "approved",
-            "at": "2026-12-29T08:01:05.462Z"
+            "decision": {
+              "status": "approved",
+              "at": "2026-12-29T08:01:05.462Z"
+            }
           }
-        }
+        ],
+        "lifecycle": "rework"
       },
       {
         "priority": "High",
