@@ -13,11 +13,11 @@ const cwd=mkdtempSync(join(tmpdir(),'launch-'))
 const env={...process.env,REGENTIC_HOME:join(cwd,'new')}
 const url='http://127.0.0.1:4173'
 const workspace=randomUUID(), key=randomBytes(32).toString('hex')
-let invoiceId, original
-async function action(op,origin=url,extra={}) {
+let invoiceId, original, partial
+async function action(op,origin=url,extra={},expected=200) {
   const r=await fetch(url+'/api',{method:'POST',headers:{origin,'content-type':'application/json'},
     body:JSON.stringify({workspace,key,op,...extra})})
-  assert.equal(r.status,origin===url?200:404)
+  assert.equal(r.status,origin===url?expected:404)
   return r.text()
 }
 for(const arg of ['--version','help','doctor'])
@@ -50,7 +50,17 @@ for(const cmd of ['demo','serve','restore']){
       const created=JSON.parse(await action('invoice',url,{action:'create',name:'Restart check'}))
       invoiceId=created.invoice.id
       assert(invoiceId)
+      const reviewerKey=randomBytes(32).toString('hex')
+      await action('sources',url,{action:'import',rights:'ok',version:0,reviewerKey})
+      assert.match(await action('sources',url,{action:'review',version:1},400),/separate authorised account/)
+      assert.match(await action('sources',url,{action:'correct',version:1,key:reviewerKey},400),/separate authorised account/)
+      partial=JSON.parse(await action('sources',url,{action:'review',version:1,key:reviewerKey,
+        selected:[{id:'AC-03',choice:'YES'}],reason:'Only the access clause has been checked'}))
+      assert.equal(partial.ready,false)
+      assert.equal(partial.eligibility['AC-03'],'Eligible')
     }
+    assert.deepEqual(JSON.parse(await action('sources',url,{action:'status'})),partial)
+    assert.deepEqual(JSON.parse(await action('sources',url,{action:'status',key:randomBytes(32).toString('hex')})),{locked:true})
     const reopened=JSON.parse(await action('view'))
     assert.equal(reopened.projects.length,2)
     assert.deepEqual(reopened.projects[1],{...original,recoveredFrom:'studio/Synthetic Records'})

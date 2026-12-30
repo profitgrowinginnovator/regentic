@@ -1,8 +1,14 @@
 # Regentic Studio
 
+## Private source review
+
+Start `cargo run --frozen --bin regentic -- serve` and open [Source library](http://127.0.0.1:4173/). Check processing rights, then choose **Import sources**. Compare the quotations and explain which safeguards apply. You can review one at a time. Open **Plan** after both approvals, review the proposed correction and confirm its scope. Preview a policy change before applying it. **Audit** keeps earlier findings and identifies pending work. Use the same browser profile to resume.
+
+This local exercise uses synthetic documents and roles. A resolved planning gap gives no deployment clearance. See [scope and checks](docs/source-review.md).
+
 ## Local invoice review in this development tree
 
-Run `cargo run --frozen --bin regentic -- serve` and open [Regentic Studio](http://127.0.0.1:4173/). Keep the process running. **Open Studio catalogue** leads to the existing policy and seven-record exercise.
+Run `cargo run --frozen --bin regentic -- serve` and open [Invoice review](http://127.0.0.1:4173/invoice). Keep the process running. **Open Studio catalogue** leads to the existing policy and seven-record exercise.
 
 1. Create a project. Open **Control IDs and invoice evidence** to change the example values. Use non-sensitive test records.
 2. **Invite reviewer** uses a second local test credential on this device. To involve another person, choose **Invite on another device profile** and share the single-use invitation privately. In a separate browser profile on this computer, open **Project access**, enter the invitation and choose **Join review**. Use **Current task** to refresh after each handoff.

@@ -472,6 +472,17 @@ pub(super) fn cli() -> Result<()> {
         require(value["locked"] != true, "Check workspace and access key.")?;
         Ok(value)
     };
+    if env::args().nth(1).as_deref() == Some("sources") {
+        let mut req = if let Some(file) = env::args().nth(2) {
+            serde_json::from_slice::<V>(&fs::read(file)?)?
+        } else {
+            json!({"action":"status"})
+        };
+        require(req.is_object(), "Expected a source action")?;
+        req["op"] = json!("sources");
+        println!("{}", call(req)?);
+        return Ok(());
+    }
     let state = call(json!({"op":"view"}))?;
     let operation = env::args().nth(2).unwrap_or_else(|| "status".into());
     let output = if operation == "status" {

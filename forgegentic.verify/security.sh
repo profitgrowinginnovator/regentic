@@ -59,3 +59,14 @@ if [ "$(uname -s)" = Linux ]; then
   if sha256sum -c "$tmp/check"; then exit 1; fi
   echo "Modified runtime component rejected"
 fi
+cargo test --frozen --bin regentic studio::pilot::tests::source_permissions -- --exact
+project="$tmp/rights"
+setup
+for deny in '.expires=0' '.revoked=true'; do
+ jq "$deny" fixtures/source.json >"$tmp/invalid"
+ reject ingest "$tmp/invalid" "$tmp/absent"
+ grep -F 'processing rights' "$tmp/error"
+done
+jq '.origin="https://invalid.example/source"' fixtures/source.json >"$tmp/invalid"
+REGENTIC_ALLOWED_SOURCE='' reject ingest "$tmp/invalid" --fetch
+grep -F 'not allowlisted' "$tmp/error"
