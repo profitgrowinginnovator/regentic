@@ -1,0 +1,125 @@
+{
+  "source": "e227da0d375292d4f89a79b67a59f295bc5bb3a7",
+  "binary": "f5722a6844fa6c7486829ebfbccd4c515ed5250f90d7b9814b12c96c3ef0bada",
+  "runs": [
+    {
+      "d": "run-rarKUD/",
+      "started": "2026-12-28T13:49:50.106Z",
+      "finished": "2026-12-28T13:50:22.240Z",
+      "reports": [
+        {
+          "report_sha256": "d2db8659110c1a3542a1aec4b15ec1bde8d4e8cbbab62bfcd48df4bb7e34679f",
+          "approved": {
+            "evidence": "f17dbefe366f9b91eaaf05923f718561fd4ae92e9ae6ee5ea38c3c86ef77c7d8",
+            "policy": "c87bf6e6d8c536c9e8f4b44eb365076cc9cfaebf92f18aedbcc4d9368a3b1fdc"
+          },
+          "digest": "39305adfd39eb871f89268e2a84e985f2c6e9f5e50db1fb100c9a2ef0d2fffaf",
+          "findings": [
+            {
+              "id": "HBR-LIMIT",
+              "result": "PASS"
+            },
+            {
+              "id": "HBR-CONSENT",
+              "result": "PASS"
+            },
+            {
+              "id": "HBR-NOTE",
+              "result": "PASS"
+            }
+          ],
+          "invoice": "HBR-736",
+          "method": "invoice-v1",
+          "project": "a8178ba73223eeab32a19fc164f7c77822b603781432d7c9a22ea32aa58537d7",
+          "run": 1
+        },
+        {
+          "report_sha256": "cd47d95d5a34be0c33dd407acd3c893f6e918af27fcae90b721566997c9c0a9e",
+          "approved": {
+            "evidence": "f17dbefe366f9b91eaaf05923f718561fd4ae92e9ae6ee5ea38c3c86ef77c7d8",
+            "policy": "46e58dc05c65b8109baf95af04880b78f08a4f12d8e27beb54e0e90ac35f583a"
+          },
+          "digest": "a31613222990df0e203a5639ccb5259e238534648883f03f3ca568427cb62fca",
+          "findings": [
+            {
+              "id": "HBR-LIMIT",
+              "result": "PASS"
+            },
+            {
+              "id": "HBR-CONSENT",
+              "result": "PASS"
+            },
+            {
+              "id": "HBR-NOTE",
+              "result": "PASS"
+            }
+          ],
+          "invoice": "HBR-736",
+          "method": "invoice-v1",
+          "project": "a8178ba73223eeab32a19fc164f7c77822b603781432d7c9a22ea32aa58537d7",
+          "run": 2
+        }
+      ]
+    },
+    {
+      "d": "run-P05OOX/",
+      "started": "2026-12-28T13:51:01.145Z",
+      "finished": "2026-12-28T13:51:17.379Z",
+      "reports": [
+        {
+          "report_sha256": "99444e316d8278a5895c3742c2ed79077625eac9159d572d5cc054b12cc6ab75",
+          "approved": {
+            "evidence": "133e064a5fb2885731e4cb53ca98f078fe744c30ccf158dc6c1d6be9de7db561",
+            "policy": "f539325d802c4262d0af60ec31c33175d7faf05206e5053a6f3b8ec19e235f82"
+          },
+          "digest": "8891c0b78c3b81c0a8b841d44bd8cdcd8dc6d9707387a4614fe0b575d497e7f8",
+          "findings": [
+            {
+              "id": "HBR-LIMIT",
+              "result": "FAIL"
+            },
+            {
+              "id": "HBR-CONSENT",
+              "result": "PASS"
+            },
+            {
+              "id": "HBR-NOTE",
+              "result": "FAIL"
+            }
+          ],
+          "invoice": "HBR-735",
+          "method": "invoice-v1",
+          "project": "e845459c86b650d8ed922a21dd20d8b2861a5eaa756bea5549abf1802432bc01",
+          "run": 1
+        },
+        {
+          "report_sha256": "62e4467b6e5005e0dcaf84a926069fc4dcf62bef157671812a2d5020a68270ef",
+          "approved": {
+            "evidence": "133e064a5fb2885731e4cb53ca98f078fe744c30ccf158dc6c1d6be9de7db561",
+            "policy": "b800b50b024adcc82d62db984174b46ad0bb6a265e389a6a0387ca4a9f8745a2"
+          },
+          "digest": "5c70cd2109c1560be77a5a95400f08fa8038c5a6c0dccf3bea87404226246e0e",
+          "findings": [
+            {
+              "id": "HBR-LIMIT",
+              "result": "PASS"
+            },
+            {
+              "id": "HBR-CONSENT",
+              "result": "PASS"
+            },
+            {
+              "id": "HBR-NOTE",
+              "result": "FAIL"
+            }
+          ],
+          "invoice": "HBR-735",
+          "method": "invoice-v1",
+          "project": "e845459c86b650d8ed922a21dd20d8b2861a5eaa756bea5549abf1802432bc01",
+          "run": 2
+        }
+      ]
+    }
+  ],
+  "release_authorized": false
+}

@@ -1,0 +1,92 @@
+{
+  "scope": "PR 14 technical regression, v0.1.2 native debug build, Apple Silicon macOS, Google Chrome 159.0.8154.113",
+  "merge": {
+    "parents": [
+      "d26638629481ec31f86049348f354e66bb8e7cd2",
+      "0c82c1b503beb46176900a732e9d5598d6f783f1"
+    ],
+    "sha": "a6a5a94795e7d4997134aee85088e35e99b8589e",
+    "tree": "1167b7cb0e6c4dd216b1baec8d87d2334a3a7dc5",
+    "url": "https://github.com/profitgrowinginnovator/regentic/commit/a6a5a94795e7d4997134aee85088e35e99b8589e"
+  },
+  "source": "0c82c1b503beb46176900a732e9d5598d6f783f1",
+  "binary": "81080a9cdaca26b79c743638bd21043533a7c61a6bf5a4af4be6950bb750caa0",
+  "stages": [
+    {
+      "name": "install",
+      "start": "2026-12-29T08:44:46Z",
+      "end": "2026-12-29T08:45:06Z",
+      "seconds": 20
+    },
+    {
+      "name": "browser incl functional",
+      "start": "2026-12-29T08:45:17Z",
+      "end": "2026-12-29T08:46:13Z",
+      "seconds": 56
+    },
+    {
+      "name": "functional",
+      "start": "2026-12-29T08:45:46Z",
+      "end": "2026-12-29T08:46:13Z",
+      "seconds": 27
+    },
+    {
+      "name": "security bash",
+      "start": "2026-12-29T08:45:30Z",
+      "end": "2026-12-29T08:45:46Z",
+      "seconds": 16
+    }
+  ],
+  "automation_elapsed_seconds": 87,
+  "human_minutes": null,
+  "cases": [
+    {
+      "id": "R1-A02",
+      "status": "PASS",
+      "scope": "Local native invoice path"
+    },
+    {
+      "id": "R1-A05",
+      "status": "PASS",
+      "scope": "Two live projects and twelve browser presentation orders"
+    },
+    {
+      "id": "R1-A07",
+      "status": "BLOCKED",
+      "scope": "Install and functional regression passed. Native default shell security job failed. Unmodified security suite passed using Bash. Full mandatory gate outside this subset."
+    }
+  ],
+  "logs": {
+    "test": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "functional": [
+      "R2-A/B/C/D/F passed",
+      "HTTP review, replay, approval boundaries, ZIP, history and revision change passed",
+      "Verified ea4dab644bbc229ba81fb614f9657620b690ad50e103db80d053ed1cf8bf74a1 { PASS: 2, FAIL: 1, INSUFFICIENT_EVIDENCE: 4 }",
+      "R5 synthetic import, review, mapping and amendment passed",
+      "R6-A through E synthetic repository checks passed",
+      "390 All seven results reproduced offline",
+      "1440 All seven results reproduced offline",
+      "Invoice review passed 390",
+      "Invoice review passed 1440",
+      "Separate profiles, CLI upload, custom bound and mismatched consent passed 1987",
+      "demo loopback, version, conflict, origin and synthetic state passed",
+      "serve loopback, version, conflict, origin and synthetic state passed",
+      "restore loopback, version, conflict, origin and synthetic state passed"
+    ],
+    "security-bash": [
+      "R2-E passed",
+      "HTTP review, replay, approval boundaries, ZIP, history and revision change passed",
+      "Verified ea4dab644bbc229ba81fb614f9657620b690ad50e103db80d053ed1cf8bf74a1 { PASS: 2, FAIL: 1, INSUFFICIENT_EVIDENCE: 4 }",
+      "R5 synthetic import, review, mapping and amendment passed",
+      "R6-A through E synthetic repository checks passed",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.05s",
+      "Official archive template, fallback restrictions, capture hashes, dimensions and guide links passed",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s"
+    ]
+  },
+  "release_authorized": false
+}

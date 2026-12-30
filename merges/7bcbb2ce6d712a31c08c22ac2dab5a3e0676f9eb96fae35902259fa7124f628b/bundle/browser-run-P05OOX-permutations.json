@@ -1,0 +1,1010 @@
+[
+  {
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "rev": true,
+    "observed": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "rev": false,
+    "observed": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "rev": true,
+    "observed": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      0,
+      2,
+      1
+    ],
+    "rev": false,
+    "observed": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      1,
+      0,
+      2
+    ],
+    "rev": true,
+    "observed": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      1,
+      0,
+      2
+    ],
+    "rev": false,
+    "observed": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      1,
+      2,
+      0
+    ],
+    "rev": true,
+    "observed": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      1,
+      2,
+      0
+    ],
+    "rev": false,
+    "observed": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      2,
+      0,
+      1
+    ],
+    "rev": true,
+    "observed": [
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      2,
+      0,
+      1
+    ],
+    "rev": false,
+    "observed": [
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      2,
+      1,
+      0
+    ],
+    "rev": true,
+    "observed": [
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      }
+    ]
+  },
+  {
+    "permutation": [
+      2,
+      1,
+      0
+    ],
+    "rev": false,
+    "observed": [
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      }
+    ],
+    "expected": [
+      {
+        "id": "HBR-NOTE",
+        "result": "FAIL",
+        "kind": 2,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "FAIL"
+      },
+      {
+        "id": "HBR-NOTE",
+        "result": "PASS",
+        "kind": 2,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-CONSENT",
+        "result": "PASS",
+        "kind": 1,
+        "before": "PASS"
+      },
+      {
+        "id": "HBR-LIMIT",
+        "result": "PASS",
+        "kind": 0,
+        "before": "PASS"
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "revision": "0c82c1b503beb46176900a732e9d5598d6f783f1",
+  "tree": "1167b7cb0e6c4dd216b1baec8d87d2334a3a7dc5",
+  "archive": "7dcd5a9d0da62ec7759a657a43b6be5a04e4cbcbc28276d657b55e3bf7df11ce",
+  "binary": "5d7e053e0e2004b07e1edbd311563be09a76cf9379222649f3123b050b33d49e",
+  "runs": [
+    {
+      "name": "replay",
+      "receipt": "3cee66797c95eb2e262c45b47136fc45acc8c9fde01a2c69df9d38ae90192de6",
+      "bound": 20587,
+      "pairs": 16,
+      "historical": {
+        "time": "2026-12-29T08:45:39.557Z",
+        "event": "A04 historical replay",
+        "historical": true,
+        "stale": true,
+        "verdict": "PASS",
+        "identical": true
+      },
+      "interruption": {
+        "time": "2026-12-29T08:45:39.889Z",
+        "event": "A06 interruption",
+        "observedTemporaryWrite": true,
+        "signal": "SIGKILL",
+        "start": 3,
+        "recovered": 4,
+        "final": 4,
+        "secondRefused": true,
+        "delta": 1,
+        "history": 0,
+        "exactEvidence": true
+      }
+    }
+  ]
+}

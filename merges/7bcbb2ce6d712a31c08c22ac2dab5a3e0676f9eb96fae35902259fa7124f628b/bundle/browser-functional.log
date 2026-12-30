@@ -1,0 +1,180 @@
+    Finished `dev` profile [unoptimized] target(s) in 2.35s
+true
+draft cannot be used
+draft cannot be used
+true
+draft cannot be used
+draft cannot be used
+true
+{"assessment":"REVIEW_REQUIRED","control":{"interpretation":"check dates","method":"manual","owner":"team","required_evidence":"timestamps","revision":2,"rule":{"clause":"1","days":30,"description":"Synthetic record must be deleted within 30 days of creation.","evidence":"record creation and deletion dates or verified absence information","id":"SYN-RET"},"scope":"records","state":"APPROVED","uncertainty":"Source wording and evidence sufficiency require human interpretation. No automatic mapping."},"policy_id":"SYNTHETIC-POLICY","sha256":"de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856","source_revision":"1"}
+R1-A/B/C/E passed. R1-F blocked separately by missing official sample and processing rights.
+true
+true
+true
+true
+true
+true
+R2-A/B/C/D/F passed
+Native macOS in-process HTTP test
+HTTP review, replay, approval boundaries, ZIP, history and revision change passed
+Verified ea4dab644bbc229ba81fb614f9657620b690ad50e103db80d053ed1cf8bf74a1 { PASS: 2, FAIL: 1, INSUFFICIENT_EVIDENCE: 4 }
+
+R4-A ADMIT
+R4-B failure DENY
+R4-B missing result DENY
+R4-B absent DENY
+R4-B invalid signature DENY
+R4-B no approval DENY
+R4-B scope DENY
+R4-C bytes DENY
+R4-C malformed DENY
+R4-C expired DENY
+R4-C revision DENY
+R4-C trusted_issuers DENY
+R4-C revoked_keys DENY
+R4-C revoked_assessments DENY
+R4-C valid_until DENY
+R4-C revoked_keys DENY
+R4-C revoked_assessments DENY
+R4-C evidence_version DENY
+R4-D reassess DENY
+R4-D cutoff DENY
+source not approved
+source not approved
+confirmed processing rights and applicable licence required
+confirmed processing rights and applicable licence required
+source digest mismatch
+unauthorised
+true
+true
+use decide for regulated sources
+qualified decision and resolved applicability required for approval
+draft cannot be used
+method conflicts with applicability or manual review
+true
+reviewed evidence mapping required
+true
+true
+true
+R5 synthetic import, review, mapping and amendment passed
+"ok"
+"ok"
+"ok"
+"ok"
+true
+cannot share
+no owner grant
+"ok"
+true
+"ok"
+true
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+"ok"
+true
+unauthorised
+unauthorised
+digest mismatch
+true
+"ok"
+true
+"ok"
+true
+{"id":"f876b81fbeff92e050669e7a99c985c7589f7b26a0d7fb9117e3eb87f88226c6","revision":"d151c847cfc65e73e38107e6b84c02498e20f6de644d792fdd1c2a9524c5bd60"}
+true
+true
+"ok"
+true
+R6-A through E synthetic repository checks passed
+Open http://127.0.0.1:4173/ • Ctrl+C to stop
+390 Welcome to Regentic
+390 Compliance workspace
+390 Confirm the read-only
+390 Assessment results
+390 Evidence is incomplete
+390 Evidence request recorded
+390 Assessment results
+390 31 days
+390 Pending review
+390 Compliance workspace
+390 Complete all required fields
+390 Policy revisions
+390 No pending decisions
+390 Compliance workspace
+390 Confirm the read-only
+390 Assessment results
+390 Case comparison
+390 All seven results reproduced offline
+390 Complete all required fields
+390 Compliance workspace
+390 Confirm processing rights
+390 Review proposed controls
+390 Pending review
+390 Returned
+390 Official adapters
+390 Choose a UTF-8
+390 SYNTHETIC-POLICY
+390 Review proposed controls
+390 Policy revisions
+390 Pending review
+390 Approved
+390 Assessment results
+390 Choose the required files
+390 ADMIT
+1440 Welcome to Regentic
+1440 Compliance workspace
+1440 Confirm the read-only
+1440 Assessment results
+1440 Evidence is incomplete
+1440 Evidence request recorded
+1440 Assessment results
+1440 31 days
+1440 Pending review
+1440 Compliance workspace
+1440 Complete all required fields
+1440 Policy revisions
+1440 No pending decisions
+1440 Compliance workspace
+1440 Confirm the read-only
+1440 Assessment results
+1440 Case comparison
+1440 All seven results reproduced offline
+1440 Complete all required fields
+1440 Compliance workspace
+1440 Confirm processing rights
+1440 Review proposed controls
+1440 Pending review
+1440 Returned
+1440 Official adapters
+1440 Choose a UTF-8
+1440 SYNTHETIC-POLICY
+1440 Review proposed controls
+1440 Policy revisions
+1440 Pending review
+1440 Approved
+1440 Assessment results
+1440 Choose the required files
+1440 ADMIT
+Invoice review passed 390
+Invoice review passed 1440
+Separate profiles, CLI upload, custom bound and mismatched consent passed 4273
+demo loopback, version, conflict, origin and synthetic state passed
+serve loopback, version, conflict, origin and synthetic state passed
+restore loopback, version, conflict, origin and synthetic state passed

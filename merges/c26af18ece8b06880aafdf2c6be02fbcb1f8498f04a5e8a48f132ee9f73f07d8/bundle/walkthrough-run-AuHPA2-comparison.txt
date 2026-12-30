@@ -1,0 +1,6 @@
+Amount changed from Fail to Pass
+Pass
+Consent changed from Fail to Pass
+Pass
+Delivery note changed from Pass to Fail
+Fail

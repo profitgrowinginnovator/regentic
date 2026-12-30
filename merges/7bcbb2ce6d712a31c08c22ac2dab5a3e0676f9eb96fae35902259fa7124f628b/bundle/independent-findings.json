@@ -1,0 +1,95 @@
+{
+  "revision": "e227da0d375292d4f89a79b67a59f295bc5bb3a7",
+  "tree": "10ae1522bc965dda4d3f9e10f7cdd65e4333ddf6",
+  "archive": "d7d2a4f6d07a35f3de71a915fcce28370eaebf749986b5ae6adca3de0209bdcd",
+  "binary": "41c0ac08b6023eeb67fa94125efaa4e3f0de785bfb9b6c3375db8ae6f421ca35",
+  "runs": [
+    {
+      "name": "run",
+      "receipt": "39f9b779dec56ee1642237258c0ad516e59b95d13a95c802cbd6b9e4975612a7",
+      "bound": 44950,
+      "pairs": 16,
+      "genuine": {
+        "time": "2026-12-28T13:50:15.042Z",
+        "event": "A01 genuine snapshots",
+        "sourcePolicyCounts": [
+          2,
+          2
+        ],
+        "originalRuns": 1,
+        "unchanged": true,
+        "restoredProjectCount": 0,
+        "legacyStillOpens": 1
+      },
+      "historical": {
+        "time": "2026-12-28T13:50:20.663Z",
+        "event": "A04 historical replay",
+        "historical": true,
+        "stale": true,
+        "verdict": "PASS",
+        "identical": true
+      },
+      "interruption": {
+        "time": "2026-12-28T13:50:21.339Z",
+        "event": "A06 interruption",
+        "observedTemporaryWrite": true,
+        "signal": "SIGKILL",
+        "start": 3,
+        "recovered": 3,
+        "final": 4,
+        "secondRefused": false,
+        "delta": 1,
+        "history": 0,
+        "exactEvidence": true
+      }
+    },
+    {
+      "name": "native",
+      "receipt": "7332c91b2ead9e937318a43c7bbc7966829fcac51f5d8b313fd47ca754d53f13",
+      "bound": 16564,
+      "pairs": 16,
+      "genuine": {
+        "time": "2026-12-28T13:51:00.780Z",
+        "event": "A01 genuine snapshots",
+        "sourcePolicyCounts": [
+          2,
+          2
+        ],
+        "originalRuns": 1,
+        "unchanged": true,
+        "restoredProjectCount": 0,
+        "legacyStillOpens": 1
+      },
+      "native": {
+        "time": "2026-12-28T13:51:00.776Z",
+        "event": "A01 native file restore",
+        "cliByteEqual": true,
+        "studioByteEqual": true,
+        "reopenedCliSources": 2,
+        "reopenedStudioPolicies": 2,
+        "historyUnchanged": true
+      },
+      "historical": {
+        "time": "2026-12-28T13:51:06.115Z",
+        "event": "A04 historical replay",
+        "historical": true,
+        "stale": true,
+        "verdict": "PASS",
+        "identical": true
+      },
+      "interruption": {
+        "time": "2026-12-28T13:51:06.807Z",
+        "event": "A06 interruption",
+        "observedTemporaryWrite": true,
+        "signal": "SIGKILL",
+        "start": 3,
+        "recovered": 3,
+        "final": 4,
+        "secondRefused": false,
+        "delta": 1,
+        "history": 0,
+        "exactEvidence": true
+      }
+    }
+  ]
+}

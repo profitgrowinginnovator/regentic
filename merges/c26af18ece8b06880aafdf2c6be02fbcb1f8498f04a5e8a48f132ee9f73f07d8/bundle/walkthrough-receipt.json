@@ -1,0 +1,68 @@
+{
+  "source": "60f0ac66bf266d8db66905c67a68bb23a2709f5f",
+  "source_tar": "186c321beae99a86d1f9c2ba1c227e1d15f3ce55b38ffcbc9fdba6b2b7883f4d",
+  "binary": "7e0fc34351f9a98f4cfc8d8db76100a0ed694006e6c64110cc33f23402a8b807",
+  "install": "cargo install --offline --locked --path . --root \"$w/install\" --target-dir \"$w/target\"",
+  "platform": [
+    "darwin",
+    "arm64"
+  ],
+  "started": "2026-12-28T13:21:21.788Z",
+  "finished": "2026-12-28T13:21:32.348Z",
+  "human_minutes": null,
+  "authoritative_projects": 1,
+  "reports": [
+    {
+      "report_sha256": "1044bc1b0a7b842cdc89ea884333095d6f361e29eac047dc84bd2b6c33b54465",
+      "approved": {
+        "evidence": "133e064a5fb2885731e4cb53ca98f078fe744c30ccf158dc6c1d6be9de7db561",
+        "policy": "aa190d66eaf7d9d3443b9b32c60c223ab9fa48ffb3836e43299fee2ffbccd90c"
+      },
+      "digest": "11de6db912b01967ed7c38a44036e4f0aece7c467b80847ed2b97c817d5f79c0",
+      "findings": [
+        {
+          "id": "HBR-LIMIT",
+          "result": "FAIL"
+        },
+        {
+          "id": "HBR-CONSENT",
+          "result": "PASS"
+        },
+        {
+          "id": "HBR-NOTE",
+          "result": "PASS"
+        }
+      ],
+      "invoice": "HBR-735",
+      "method": "invoice-v1",
+      "project": "5e01713dd2456956fa14077ac326d43922b46c9b0ac3f9db9ecb107cee6463d8",
+      "run": 1
+    },
+    {
+      "report_sha256": "3c6dae802d5d1e1328f8c6466ef9ed5c1f2cb6d5288084dbef912a88df8c4c03",
+      "approved": {
+        "evidence": "133e064a5fb2885731e4cb53ca98f078fe744c30ccf158dc6c1d6be9de7db561",
+        "policy": "0e99dfde5b902e68cffc4fc35913ad16b52255b56ab116a7923c614390f173db"
+      },
+      "digest": "c7b51f1c607f32a26c4be3581e6b35481b0ba3ae0ed642385d1768628b1524cb",
+      "findings": [
+        {
+          "id": "HBR-LIMIT",
+          "result": "PASS"
+        },
+        {
+          "id": "HBR-CONSENT",
+          "result": "PASS"
+        },
+        {
+          "id": "HBR-NOTE",
+          "result": "PASS"
+        }
+      ],
+      "invoice": "HBR-735",
+      "method": "invoice-v1",
+      "project": "5e01713dd2456956fa14077ac326d43922b46c9b0ac3f9db9ecb107cee6463d8",
+      "run": 2
+    }
+  ]
+}

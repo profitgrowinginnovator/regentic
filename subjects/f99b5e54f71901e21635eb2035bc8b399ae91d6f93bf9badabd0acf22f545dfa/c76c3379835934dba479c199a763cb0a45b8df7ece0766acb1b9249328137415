@@ -1,0 +1,25 @@
+{
+  "approved": {
+    "evidence": "133e064a5fb2885731e4cb53ca98f078fe744c30ccf158dc6c1d6be9de7db561",
+    "policy": "d28786659db2bc346f518c8c0ee79a17bd58b749f7a0bce67b2b08605eaa2d25"
+  },
+  "digest": "ddf672ec3389201b990d0327e6bd920df55596289a3987d2f5310f4ac8da0182",
+  "findings": [
+    {
+      "id": "HBR-LIMIT",
+      "result": "PASS"
+    },
+    {
+      "id": "HBR-CONSENT",
+      "result": "PASS"
+    },
+    {
+      "id": "HBR-NOTE",
+      "result": "FAIL"
+    }
+  ],
+  "invoice": "HBR-735",
+  "method": "invoice-v1",
+  "project": "8d6e2a6c1463cbe6e18966947942017023edfc6c77a6af61e989f68c6e5e8653",
+  "run": 2
+}

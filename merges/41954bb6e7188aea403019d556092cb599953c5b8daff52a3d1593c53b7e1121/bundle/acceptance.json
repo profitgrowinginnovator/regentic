@@ -1,0 +1,126 @@
+{
+  "schema": "gentics.acceptance.v1",
+  "package": "R1",
+  "predecessor": "Accepted FG proving mission and pinned runtime/SDK",
+  "gate": {
+    "required": "all mandatory cases independently evidenced PASS; full prior regression; candidate install; independent and owner approval on exact subject",
+    "unresolved": "BLOCKED",
+    "production_access": false
+  },
+  "cases": [
+    {
+      "id": "R1-A01",
+      "title": "Migrate existing workspaces",
+      "mandatory": true,
+      "requirements": [
+        "R1-01",
+        "R1-02"
+      ],
+      "procedure": "Use non-production snapshots of CLI project and Studio workspace with at least 2 revisions, distinct approvals and historic runs. Backup, dry-run, migrate twice, compare exported original byte digests and identities; attempt conflict then restore.",
+      "expected": "100% original source/evidence SHA-256 and historical findings retained or documented incompatible item blocks migration; no duplicate migrated records, 0 changes to backup, restore reopens old workspace; same new schema version across paths.",
+      "required_evidence": [
+        "before/after manifest and migration report",
+        "conflict/restore logs"
+      ]
+    },
+    {
+      "id": "R1-A02",
+      "title": "Customer project through both interfaces",
+      "mandatory": true,
+      "requirements": [
+        "R1-01",
+        "R1-04"
+      ],
+      "procedure": "Create fresh non-demo project in UI, author policy using custom control IDs, approve separate role, upload evidence via CLI, assess via UI and retrieve report via CLI, restart and open same project.",
+      "expected": "Same project/control/evidence/run IDs and digests across UI/CLI; one authoritative record per entity; owner self-approval denied; history persists after restart; zero fixture-only policy names required.",
+      "required_evidence": [
+        "browser recording/screens",
+        "CLI output",
+        "store/API trace",
+        "restart receipts"
+      ]
+    },
+    {
+      "id": "R1-A03",
+      "title": "Unseen generic rules",
+      "mandatory": true,
+      "requirements": [
+        "R1-03"
+      ],
+      "procedure": "Independent generator chooses new bound B and 6+ cases incl B-1, B, B+1, missing authorised limit, wrong type and missing deletion/consent proof; run declared predicates via live Studio and CLI twice.",
+      "expected": "B-1/B pass, B+1 fails, missing/invalid evidence cannot PASS; outputs match independent oracle for 100% cases; 2 repeated deterministic runs yield identical canonical findings for same pinned inputs; no modifying evaluator Rust to add policy.",
+      "required_evidence": [
+        "policy, evidence, oracle and evaluator digest",
+        "result equivalence",
+        "actual invocation logs"
+      ]
+    },
+    {
+      "id": "R1-A04",
+      "title": "Review and applicability",
+      "mandatory": true,
+      "requirements": [
+        "R1-03",
+        "R1-04"
+      ],
+      "procedure": "Approve a text/narrative control and evidence; initial MANUAL_REVIEW, independent qualified reviewer submits PASS/FAIL with rationale; try unauthorised reviewer, draft control and reviewed exclusion; change scope/interpretation with identical source bytes.",
+      "expected": "Manual finding resolves to recorded human decision with provenance; draft/unknown/bad role blocked, explicit reviewed exclusion NOT_APPLICABLE; changed metadata invalidates old binding; no false PASS.",
+      "required_evidence": [
+        "UI task receipts",
+        "negative tests",
+        "control revision digests",
+        "decision log"
+      ]
+    },
+    {
+      "id": "R1-A05",
+      "title": "Compare and report",
+      "mandatory": true,
+      "requirements": [
+        "R1-04",
+        "R1-05"
+      ],
+      "procedure": "Run policy rev 1 then rev 2 with altered threshold and reordered controls/cases; compare first/latest in UI, export JSON/text and replay using authorised original inputs; tamper evidence and report.",
+      "expected": "Each result matches stable identity, only intended verdict changes; original report remains immutable, stale eligibility marked; replay yields exact canonical conclusions for original inputs, rejects changed digest; sensitive raw text absent from redacted report.",
+      "required_evidence": [
+        "before/after report hashes",
+        "replay logs",
+        "redaction test",
+        "comparison screenshot"
+      ]
+    },
+    {
+      "id": "R1-A06",
+      "title": "Failure recovery and security",
+      "mandatory": true,
+      "requirements": [
+        "R1-02",
+        "R1-05"
+      ],
+      "procedure": "Interrupt approved evidence save/assessment and restart; repeat same request; access other project/workspace without grant; run missing/stale policy input, attempt unauthorised exports and archival review; test rollback.",
+      "expected": "No partial committed run reported PASS, retry idempotent; zero cross-scope disclosed fields or changes; audit and complete historical reports retained; backup restore passes.",
+      "required_evidence": [
+        "fault injection logs",
+        "store snapshots",
+        "ACL tests",
+        "archive/restore checks"
+      ]
+    },
+    {
+      "id": "R1-A07",
+      "title": "Usable local candidate",
+      "mandatory": true,
+      "requirements": [
+        "R1-06"
+      ],
+      "procedure": "Clean install candidate, walkthrough customer project > actual assessment > manual decision > report; run legacy baseline seven-case demo, CLI/regulation/repository/security checks, regression and UI/API tests.",
+      "expected": "Primary-platform install and start, restart and demonstrated path pass; 100% R1 mandatory and baseline regressions pass or explicitly blocked without promotion; target <=30 min owner walkthrough; package digest reproducible to source revision.",
+      "required_evidence": [
+        "candidate and CI artifacts",
+        "independent recording timeline",
+        "acceptance matrix",
+        "known limitations"
+      ]
+    }
+  ]
+}

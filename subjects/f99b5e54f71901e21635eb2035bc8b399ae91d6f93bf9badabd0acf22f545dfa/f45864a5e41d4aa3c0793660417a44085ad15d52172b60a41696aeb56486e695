@@ -1,0 +1,25 @@
+{
+  "approved": {
+    "evidence": "31359f3a51919831fa110b51bd7ad67cd9be3109616c33cdd1ac0fc83079b5a8",
+    "policy": "db093377505a4f1476cef1f8b7821def29bda6e9bb1aae950992adae4c6a158b"
+  },
+  "digest": "d940b652dc6d1b9331133ced4a9a8d301e6f75532f83ee19bf36d5274b45a7bb",
+  "findings": [
+    {
+      "id": "STOAT-LIMIT",
+      "result": "PASS"
+    },
+    {
+      "id": "STOAT-CONSENT",
+      "result": "PASS"
+    },
+    {
+      "id": "STOAT-NOTE",
+      "result": "PASS"
+    }
+  ],
+  "invoice": "STOAT-736",
+  "method": "invoice-v1",
+  "project": "9a895cff8e4b4e63d424fd7e368876f80510fc4f5deaa396ae2ad93bf23b5dab",
+  "run": 2
+}

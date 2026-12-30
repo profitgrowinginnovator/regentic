@@ -1,0 +1,163 @@
+{
+  "tag": "v0.1.3",
+  "commit": "236718b30b2fdf0b2cc13ad5ebd4e8693d5d3374",
+  "version": "0.1.3",
+  "rows": [
+    {
+      "commit": "236718b30b2fdf0b2cc13ad5ebd4e8693d5d3374",
+      "clean": true,
+      "version": "0.1.3",
+      "target": "aarch64-apple-darwin",
+      "archive": "regentic-v0.1.3-aarch64-apple-darwin.tar.gz",
+      "executable": "regentic",
+      "sha256": "c078a804851b29f2d7b996f5540dfdf575955931cb34750be727f69f24b82387",
+      "files": {
+        "regentic": "4015ad534b9ff80ce51c5b80dacdb1598dd32af4fa6269dbe3d7013cd3f180c1",
+        "admission": "7358a3fc15bd0cf07ebc0d5daecc524253907c70a4aaf719084643401f92b1cc",
+        "NOTICE.md": "e5fbfa123892c49b289c054c434b478f433da3513cccb15fb97acdcbd9ba53a8",
+        "README.md": "92896eb7742923a9fb328dcccc659ee355c8db0903ebee5c4a6ae65f85db6cc4",
+        "LICENSE": "748beb453ae58d0240727537d79f7d9e0902272d65d61ef3a5d28a4db94f47b9",
+        "THIRD-PARTY.txt": "cee78a8e0b0a46ad620972313789d89bced8518e0518eb56c2fe1288946bd648"
+      },
+      "environment": [
+        "darwin",
+        "24.6.0",
+        "arm64",
+        "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      ],
+      "binstall": "1.25.3",
+      "buildMs": 41114,
+      "totalMs": 42812
+    },
+    {
+      "commit": "236718b30b2fdf0b2cc13ad5ebd4e8693d5d3374",
+      "clean": true,
+      "version": "0.1.3",
+      "target": "x86_64-apple-darwin",
+      "archive": "regentic-v0.1.3-x86_64-apple-darwin.tar.gz",
+      "executable": "regentic",
+      "sha256": "7750839b857919bc354d59fd79c5725c67ed17adcef88aabf125729c7fc3f849",
+      "files": {
+        "regentic": "fff4f9cdfab945546f7ea64395e9cc77e7cf7b23cd6c36a101569b8840f554eb",
+        "admission": "a451e2fc26086028cf27fce36890e53395c41b023409952e3633b1adad1f8c6d",
+        "NOTICE.md": "e5fbfa123892c49b289c054c434b478f433da3513cccb15fb97acdcbd9ba53a8",
+        "README.md": "92896eb7742923a9fb328dcccc659ee355c8db0903ebee5c4a6ae65f85db6cc4",
+        "LICENSE": "748beb453ae58d0240727537d79f7d9e0902272d65d61ef3a5d28a4db94f47b9",
+        "THIRD-PARTY.txt": "cee78a8e0b0a46ad620972313789d89bced8518e0518eb56c2fe1288946bd648"
+      },
+      "environment": [
+        "darwin",
+        "24.6.0",
+        "x64",
+        "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      ],
+      "binstall": "1.25.3",
+      "buildMs": 136388,
+      "totalMs": 138722
+    },
+    {
+      "commit": "236718b30b2fdf0b2cc13ad5ebd4e8693d5d3374",
+      "clean": true,
+      "version": "0.1.3",
+      "target": "x86_64-unknown-linux-gnu",
+      "archive": "regentic-v0.1.3-x86_64-unknown-linux-gnu.tar.gz",
+      "executable": "regentic",
+      "sha256": "4d6af47850663ac32563f940764f3bdc75cef962b57b458b0b891baf57fba5fa",
+      "files": {
+        "regentic": "27cab1cf8eec34c741cd154dfea74199a1c19d236d5ca425b89188bd962755c8",
+        "admission": "3910e5a2623b6a8b1cbaa2dfad78fbdea21bf913f9b9b1c470ae8c5c1525bd3e",
+        "NOTICE.md": "e5fbfa123892c49b289c054c434b478f433da3513cccb15fb97acdcbd9ba53a8",
+        "README.md": "92896eb7742923a9fb328dcccc659ee355c8db0903ebee5c4a6ae65f85db6cc4",
+        "LICENSE": "748beb453ae58d0240727537d79f7d9e0902272d65d61ef3a5d28a4db94f47b9",
+        "THIRD-PARTY.txt": "cee78a8e0b0a46ad620972313789d89bced8518e0518eb56c2fe1288946bd648"
+      },
+      "environment": [
+        "linux",
+        "6.8.0-1077-azure",
+        "x64",
+        "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      ],
+      "binstall": "1.25.3",
+      "buildMs": 19325,
+      "totalMs": 20320
+    },
+    {
+      "commit": "236718b30b2fdf0b2cc13ad5ebd4e8693d5d3374",
+      "clean": true,
+      "version": "0.1.3",
+      "target": "aarch64-unknown-linux-gnu",
+      "archive": "regentic-v0.1.3-aarch64-unknown-linux-gnu.tar.gz",
+      "executable": "regentic",
+      "sha256": "ae113f663dd51318952def3e97e5216356b6139bee49e6e881646a7096f9ca23",
+      "files": {
+        "regentic": "28c1fd6a36b62fb720d8e0f67d2ccb4742a97d6265b0290f61ff7dcf2c9c469c",
+        "admission": "66207db1598d11ace3668d010dd6351702da4a6371ef5af17a477d4077dae38c",
+        "NOTICE.md": "e5fbfa123892c49b289c054c434b478f433da3513cccb15fb97acdcbd9ba53a8",
+        "README.md": "92896eb7742923a9fb328dcccc659ee355c8db0903ebee5c4a6ae65f85db6cc4",
+        "LICENSE": "748beb453ae58d0240727537d79f7d9e0902272d65d61ef3a5d28a4db94f47b9",
+        "THIRD-PARTY.txt": "cee78a8e0b0a46ad620972313789d89bced8518e0518eb56c2fe1288946bd648"
+      },
+      "environment": [
+        "linux",
+        "6.8.0-1077-azure",
+        "arm64",
+        "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      ],
+      "binstall": "1.25.3",
+      "buildMs": 16720,
+      "totalMs": 17601
+    },
+    {
+      "commit": "236718b30b2fdf0b2cc13ad5ebd4e8693d5d3374",
+      "clean": true,
+      "version": "0.1.3",
+      "target": "x86_64-pc-windows-msvc",
+      "archive": "regentic-v0.1.3-x86_64-pc-windows-msvc.zip",
+      "executable": "regentic.exe",
+      "sha256": "ac5fcba8c393baef7b49cb34ea93c43dcfcc294578c3ba8cf68c29764813e35a",
+      "files": {
+        "regentic.exe": "0ae2533c4ca3cd5ea74e2a8bfc9d7a5c2cad0ef6eee51dff9f2f9295447d2179",
+        "admission.exe": "d8906f9159559bd142ce61b2e26d989856820ac6a856fba9523c3299ae338179",
+        "NOTICE.md": "e5fbfa123892c49b289c054c434b478f433da3513cccb15fb97acdcbd9ba53a8",
+        "README.md": "92896eb7742923a9fb328dcccc659ee355c8db0903ebee5c4a6ae65f85db6cc4",
+        "LICENSE": "748beb453ae58d0240727537d79f7d9e0902272d65d61ef3a5d28a4db94f47b9",
+        "THIRD-PARTY.txt": "cee78a8e0b0a46ad620972313789d89bced8518e0518eb56c2fe1288946bd648"
+      },
+      "environment": [
+        "win32",
+        "10.0.26100",
+        "x64",
+        "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      ],
+      "binstall": "1.25.3",
+      "buildMs": 55713,
+      "totalMs": 60331
+    },
+    {
+      "commit": "236718b30b2fdf0b2cc13ad5ebd4e8693d5d3374",
+      "clean": true,
+      "version": "0.1.3",
+      "target": "aarch64-pc-windows-msvc",
+      "archive": "regentic-v0.1.3-aarch64-pc-windows-msvc.zip",
+      "executable": "regentic.exe",
+      "sha256": "887a40fa802dca27257424688fde846871118b71e021a9e3ec07e1a6059b1bab",
+      "files": {
+        "regentic.exe": "cc527723a382cc1a8187140a5fcde427e4b50d90a42262a942b6ecd091030af1",
+        "admission.exe": "31db6a704b8b0f7f3dd1275a21b55117644859f49bc06983388d30d9ee6391d6",
+        "NOTICE.md": "e5fbfa123892c49b289c054c434b478f433da3513cccb15fb97acdcbd9ba53a8",
+        "README.md": "92896eb7742923a9fb328dcccc659ee355c8db0903ebee5c4a6ae65f85db6cc4",
+        "LICENSE": "748beb453ae58d0240727537d79f7d9e0902272d65d61ef3a5d28a4db94f47b9",
+        "THIRD-PARTY.txt": "cee78a8e0b0a46ad620972313789d89bced8518e0518eb56c2fe1288946bd648"
+      },
+      "environment": [
+        "win32",
+        "10.0.26200",
+        "arm64",
+        "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      ],
+      "binstall": "1.25.3",
+      "buildMs": 36544,
+      "totalMs": 40995
+    }
+  ]
+}

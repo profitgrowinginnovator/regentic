@@ -1,0 +1,68 @@
+{
+  "revision": "60f0ac66bf266d8db66905c67a68bb23a2709f5f",
+  "image": "sha256:da4e76c216e990f9f6bb03c8accf6530ada2608264a57afb2e703256394933d5",
+  "binary": "7ef5fc5c040a4f3d04663aff1e464015a4a959d0120cdf8fd72ac88861cc7191",
+  "scope": "Independent technical findings only. No acceptance decision.",
+  "bound": 24067,
+  "started": "2026-12-28T13:23:24.295Z",
+  "finished": "2026-12-28T13:23:31.037Z",
+  "artifacts": {
+    "replay.sh": "1a06947c36a0024f4a1286993005df74f769a8e97f89db959855cb9254f2d8cd",
+    "fresh.mjs": "08d9765ca9d9cd983dd044278132856678dda654b936439374c15056d0a73a46",
+    "final.ndjson": "f16f586d1c3f2ac0bca17aee6b9913c53476cd7c901f0e61434cb77449ff8c88",
+    "final.log": "3c2e4be405693ebfcdf282a07513f69981eb78627e7b7a5dda8069477a6f76f9",
+    "assess.mjs": "6c8203fffe5f6ef7f5121682ccab1dd8683f95641662cdfbefe53d36731a1d56"
+  },
+  "observations": {
+    "R1-A01": {
+      "time": "2026-12-28T13:23:24.731Z",
+      "event": "A01 genuine snapshots",
+      "sourcePolicyCounts": [
+        2,
+        2
+      ],
+      "originalRuns": 1,
+      "unchanged": true,
+      "restoredProjectCount": 0,
+      "legacyStillOpens": 1
+    },
+    "R1-A03": {
+      "trials": 16,
+      "pairedAssessments": 32,
+      "matching": 16
+    },
+    "R1-A04": {
+      "time": "2026-12-28T13:23:30.520Z",
+      "event": "A04 same source",
+      "draftAndOwnerDenied": true,
+      "exclusion": "NOT_APPLICABLE",
+      "sameSource": true,
+      "old": "PASS",
+      "new": "MANUAL_REVIEW",
+      "oldAfterRevision": "PASS",
+      "oldReportUnchanged": true,
+      "stale": false
+    },
+    "R1-A06": {
+      "wrong": {
+        "time": "2026-12-28T13:23:30.463Z",
+        "event": "A06 legacy local CLI",
+        "wrongTokenExportsPolicy": true,
+        "wrongTokenAssesses": true
+      },
+      "crash": {
+        "time": "2026-12-28T13:23:31.036Z",
+        "event": "A06 interruption",
+        "observedTemporaryWrite": true,
+        "signal": "SIGKILL",
+        "start": 3,
+        "recovered": 3,
+        "final": 4,
+        "secondRefused": false,
+        "delta": 1,
+        "history": 0,
+        "exactEvidence": true
+      }
+    }
+  }
+}

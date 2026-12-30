@@ -1,0 +1,19 @@
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:15.0646436Z Forgegentic check: code running
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:31.4450893Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:31.4571925Z test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:31.4604320Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:31.6487463Z Forgegentic check: code passed
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:31.6487817Z Forgegentic check: functional running
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:33.4290689Z R6-A through E synthetic repository checks passed
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:36.0167260Z 390 All seven results reproduced offline
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:40.9823817Z 1440 All seven results reproduced offline
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:49.7566758Z Forgegentic check: functional passed
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:49.7567223Z Forgegentic check: security running
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:50.3847150Z R1-D and authorisation checks passed
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:51.4751476Z R6-A through E synthetic repository checks passed
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:51.5187032Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:51.6145958Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:51.6356427Z Forgegentic check: security passed
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:51.6356773Z Forgegentic check: performance running
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:53.7698913Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+Verify candidate	Verify the exact revision with the pinned Forgegentic CLI	2026-12-29T08:28:53.7730524Z Forgegentic check: performance passed

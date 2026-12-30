@@ -1,0 +1,11 @@
+   Compiling regentic v0.1.1 (/Users/maarten/Documents/GitHub/forgegentic/.bootstrap/candidate7d3/qualification/r1-recheck111/browser/source)
+    Finished `test` profile [unoptimized] target(s) in 11.50s
+     Running unittests src/main.rs (/Users/maarten/Documents/GitHub/forgegentic/.bootstrap/candidate7d3/qualification/r1-recheck111/browser/target/debug/deps/regentic-158f2f61c8da6e72)
+
+running 3 tests
+test studio::invoice::archive_preserves_bytes_and_blocks_conflicts ... ok
+test studio::invoice::invoice_permissions_and_replay ... ok
+test studio::invoice::invoice_boundaries ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.01s
+
