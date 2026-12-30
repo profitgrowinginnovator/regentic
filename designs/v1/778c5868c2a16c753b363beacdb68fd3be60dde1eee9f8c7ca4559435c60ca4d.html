@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regentic Studio · Invoice review</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172d3c;font:15px/1.55 system-ui,sans-serif;padding-left:242px}aside{background:#12333d;color:white;width:242px;position:fixed;inset:0 auto 0 0;padding:24px 17px;overflow:auto;z-index:3}strong{font-size:22px;letter-spacing:-1px}i{display:inline-block;font-style:normal;background:#8bd7cb;color:#12333d;border-radius:8px;padding:0 9px;margin-right:9px}small{display:block;letter-spacing:2px;text-transform:uppercase;font-weight:700;font-size:11px;color:#557082;margin:0 0 8px}aside small{color:#a7caca}aside div{border:1px solid #46626b;padding:14px;margin:28px 0;border-radius:9px;overflow-wrap:anywhere}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}header{background:white;border-bottom:1px solid #d8e2ea;padding:16px 3%;font-size:14px}main{max-width:1200px;margin:auto;padding:32px 3%}h1,h2,p{margin:0 0 10px}h1{font-size:30px;letter-spacing:-1px;line-height:1.2}h2{font-size:18px}p{color:#486073}section,.card{background:white;padding:22px;border:1px solid #d9e3ea;border-radius:11px;box-shadow:0 3px 10px #12333d05;min-width:0;overflow-wrap:anywhere}.grid,.stats{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:20px 0}.stats{grid-template-columns:repeat(3,1fr)}.card b{display:block;font-size:26px;margin:7px 0}.note{padding:12px 16px;border-radius:8px;background:#ebf7f6;border:1px solid #bce0df;color:#145458;margin:20px 0}.row,footer{padding:15px 0;border-top:1px solid #e1e8ee}footer{margin-top:20px;justify-content:flex-start}button,input,select,textarea{font:inherit;border-radius:7px;padding:10px 14px;border:1px solid #bdcdd7;background:white;color:#163747;max-width:100%}button{cursor:pointer;font-weight:650;font-size:14px;min-height:44px}button:hover{box-shadow:inset 0 0 0 2px #50b6ae}.primary{background:#006d70;color:white;border-color:#006d70}aside button{display:block;width:100%;text-align:left;background:none;border:0;color:white;margin:4px 0}aside button[aria-current=true]{background:#325961;border-left:4px solid #8bd7cb}label{display:block;font-weight:650;margin:14px 0}input,select,textarea{display:block;width:100%;margin-top:6px;font-weight:400}textarea{min-height:90px}button:focus-visible,input:focus,select:focus,textarea:focus,summary:focus{outline:3px solid #d98b16;outline-offset:3px}span{border-radius:7px;padding:5px 10px;background:#e4f6f0;color:#046251;font-weight:650;font-size:13px}.bad,#error{background:#ffefee;color:#97291d}.wait{background:#fff3da;color:#7d4900}#error:empty{display:none}#error{padding:12px}#menu{display:none}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere}h1:focus{outline:none}@media(max-width:820px){body{padding:0}aside{display:none;top:76px;box-shadow:10px 15px 24px #12333d30}aside.open,#menu{display:block}.grid{grid-template-columns:1fr}main{padding:22px 14px}header{gap:5px;font-size:12px}.stats{gap:6px}.card{padding:10px;font-size:12px}.card b{font-size:18px}small{letter-spacing:1px}h1{font-size:25px}section{padding:16px}header span{font-size:11px}}
+</style><body><aside id="rail"></aside><header><button id="menu" aria-controls="rail" aria-expanded="false">Menu</button><b id="crumb"></b><span id="role"></span></header><main id="app"></main><script>(function prototype(){
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let step=0,project='',policy='INV-24',limit=1250,sample='Matching consent',runs=[],message='',requested=false,migration=0,extra=''
+const btn=(name,action,primary=false)=>`<button class="${primary?'primary':''}" data-do="${action}">${name}</button>`,row=(l,r)=>`<div class="row"><div>${l}</div>${r}</div>`,pair=(a,b)=>`<div class="grid"><section>${a}</section><section>${b}</section></div>`,field=(name,id,v)=>`<label>${name}<input id="${id}" value="${esc(v)}" maxlength="48"></label>`,tag=v=>`<span class="${v==='Fail'?'bad':v==='Pass'?'':'wait'}">${v}</span>`,money=v=>'£'+v.toLocaleString('en-GB'),stats=(...items)=>`<div class="stats">${items.map(([a,b,c])=>`<div class="card"><small>${a}</small><b>${b}</b>${c}</div>`).join('')}</div>`
+function menu(open){$('rail').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);if(open)$('rail').querySelector('button').focus()}
+$('menu').onclick=()=>menu(!$('rail').classList.contains('open'))
+document.onkeydown=e=>{if(e.key==='Escape'&&$('rail').classList.contains('open')){menu(false);$('menu').focus()}}
+function render(view=step){
+menu(false)
+let rev=runs.length+1,last=runs.at(-1),title=['Compliance workspace','Invoice policy','Policy review','Evidence and scope','Ready to assess','Assessment results','Specialist decision','Reports & comparison','Migration preview'][view]
+let person=['Project owner','Policy author','Policy reviewer','Evidence reviewer','Project owner','Project owner','Specialist assessor','Project owner','Project owner'][view]
+$('role').textContent=person
+$('crumb').textContent='Workspace / '+(view===0?'Overview':view===8?'Migration':'P-204')
+$('rail').innerHTML=`<strong><i>R</i>Regentic</strong><small style="margin-left:46px">Studio</small><div>${esc(project)||'My workspace'}<br>Local · Private</div><small>Workspace</small>`+['⌂　Overview','▤　Current task','◫　Reports & comparison','⇄　Migration'].map((x,i)=>`<button aria-current="${i===(view===0?0:view===8?3:view===7?2:1)}" data-do="${['home','resume','reports','migration'][i]}">${x}</button>`).join('')+'<div>●　Local preview<br>Simulated team sessions</div>'
+let note='Fictional records · Local checks only · No certification',body='',actions=''
+const rules=()=>row('AMT-1 · Submitted amount','≤ '+money(limit))+row('CON-2 · Consent','Same subject required')+row('NOTE-3 · Delivery note','Specialist review')
+const consent=sample==='Matching consent'?'Pass':sample==='Explicit refusal'?'Fail':'Insufficient evidence'
+const amount=1280<=limit?'Pass':'Fail'
+if(view===0){
+body=stats(['Projects',project?1:0,'Local workspace'],['Reports',runs.length,'Completed runs'],['Reviews',step===2||step===3||step===6?1:0,'Waiting for a decision'])+pair(project?`<h2>${esc(project)}</h2><p>P-204 · Invoice checks</p>${btn('Continue project','resume',true)}`:`<h2>Create your first project</h2><p>Start with a policy and a batch of invoices. Each review stays in this workspace.</p>${field('Project name','name','December invoices')}${btn('Create project','create',true)}`,`<h2>Moving from an earlier version?</h2><p>Preview both local workspaces and check for conflicting project names before importing.</p>${btn('Review migration','migration')}`)
+}
+if(view===1||view===2){
+note=`Revision ${rev} · ${view===1?'Draft':'Independent review requested'} · Domestic invoices`
+body=pair(view===1?`<h2>Invoice submission</h2>${last?`<p>${esc(policy)} · Previous ceiling ${money(last.limit)}. Changing the limit requires fresh review.</p>`:field('Policy ID','policy',policy)}${field('Amount ceiling in pounds','limit',limit)}<p>Whole pounds, including the limit. Consent must match the invoice subject. A specialist must confirm delivery.</p>`:`<h2>${esc(policy)} · Revision ${rev}</h2>${rules()}${field('Review reason','reason','Rules match the approved invoice procedure.')}`,`<h2>${view===1?'Invite a policy reviewer':'Independent reviewer'}</h2><p>Local reviewer 02 · Qualified for invoice policy review in P-204.</p><p>Author 01 cannot approve this submission.</p>${view===1?btn('Try self-approval','deny'):'<span>Separate identity confirmed</span>'}`)
+actions=view===1?btn('Invite reviewer','invite',true):btn('Approve policy','approve',true)
+}
+if(view===3||view===4){
+note=`Policy approved · ${esc(policy)} v${rev} · ${view===3?'Check the CLI import before approving':'Snapshot approved for this revision'}`
+body=pair(`<h2>INV-204 · CLI snapshot E-17</h2>${row('Amount submitted','£1,280')}${row('Invoice subject','Account 42')}${view===3&&!last?`<label>Evidence sample<select id="sample">${['Matching consent','Other subject','Missing consent','Explicit refusal'].map(x=>`<option ${sample===x?'selected':''}>${x}</option>`).join('')}</select></label><p id="proof">${proof()}</p>`:row(sample,proof())}${row('Delivery note','Dock 3 · Signed 12 Dec')}`,`<h2>Read-only scope</h2><p>P-204 · One domestic invoice · 12 Dec 2026</p>${rules()}<p>Approval confirms the evidence mapping. Gaps remain visible in the results.</p>`)
+actions=view===3?btn('Approve evidence','bind',true):btn('Run assessment','run',true)
+}
+if(view===5||view===6){
+note=`R-0${rev} · INV-204 · ${esc(policy)} v${rev} · Snapshot E-17`
+body=pair(`<h2>Findings</h2>${row('£1,280 against '+money(limit),tag(amount))}${row('Consent · '+proof(),tag(consent))}${consent==='Insufficient evidence'?(requested?'Evidence requested · Open':btn('Request matching proof','request')):''}${row('Delivery note',tag('Manual review'))}`,`<h2>Delivery note · NOTE-3</h2><p>Confirm the receipt names the invoice and records delivery at the agreed location.</p><p>Receipt D-18 · INV-204 · Dock 3 · Signed 12 Dec 2026</p>${view===6?`<span>Assessor 04 · Qualified</span><label>Decision<select id="decision"><option>Pass</option><option>Fail</option></select></label><label>Rationale<textarea id="reason">Signed receipt D-18 confirms delivery of INV-204 at Dock 3.</textarea></label>`:'<p>Waiting for a qualified specialist.</p>'}`)
+actions=view===5?btn('Review delivery note','review',true):btn('Record decision','record',true)
+}
+if(view===7){
+if(!last)body='<section>No reports yet. Complete a reviewed assessment to see your first report.</section>'+btn('Continue project','resume',true)
+else{
+note=`P-204 · ${esc(policy)} · E-17 · CLI and Studio report preview`
+body=runs.slice().reverse().map(r=>`<section><h2>Report ${r.id} · Revision ${r.rev}</h2><p>${r===last?(step===7?'Current':'New review in progress'):'Historical · Stale for current use'} · INV-204</p>${row('AMT-1 · £1,280 against '+money(r.limit),tag(r.amount))}${row('CON-2 · '+proof(),tag(r.consent))}${row('NOTE-3 · '+esc(r.reason),tag(r.note))}<details><summary>Audit trail</summary>Author 01 → Policy reviewer 02 · ${esc(r.review)} → CLI E-17 → Evidence reviewer 03 → ${r.id} → Specialist 04 · ${r.note} · ${esc(r.reason)}${requested?' · Proof request open':''}</details></section>`).join('<br>')
+actions=(step!==7?btn('Current task','resume'):runs.length===1?btn('Revise limit','revise',true):btn('Compare runs','compare',true))+btn('Replay originals','replay')+btn('Try altered input','tamper')+btn('Preview JSON','json')+btn('Preview text','text')
+}}
+if(view===8){
+note='Migration rehearsal · No files are modified'
+body=pair('<h2>Two workspaces</h2>'+row('CLI · P-12','Invoices')+row('Studio · P-12','Purchases')+'<p>Two revisions, separate reviewers and historical runs.</p>',`<h2>${['Identity conflict','Backup verified','Migration verified','Originals restored'][migration]}</h2><p>${['P-12 identifies different projects. Import is blocked until the owner resolves the conflict.','Dry run maps the Studio project to P-13. CLI keeps P-12. Originals remain untouched.','Two projects retained. All source and evidence digests match. Repeating creates zero duplicates.','Both earlier workspaces reopen with their original history.'][migration]}</p>${btn(['Keep projects separate','Simulate migration','Restore backup','Reset rehearsal'][migration],'advance',true)}`)
+actions=btn('Back to workspace','home')
+}
+$('app').innerHTML=`<h1 tabindex="-1">${title}</h1><div class="note">${note}</div>${body}<footer>${actions}</footer><div role="alert" id="error"></div><div role="status">${extra}</div>`
+$('app').querySelector('h1').focus()
+if($('sample'))$('sample').onchange=e=>{sample=e.target.value;$('proof').textContent=proof()}
+}
+function proof(){return {'Matching consent':'Account 42 · Confirmed','Other subject':'Account 67 differs from 42','Missing consent':'No record for account 42','Explicit refusal':'Account 42 declined'}[sample]}
+let review=''
+document.onclick=e=>{
+let a=e.target.dataset.do;if(!a)return
+extra=''
+const error=t=>{$('error').textContent=t;$('error').scrollIntoView({block:'nearest'})}
+if(a==='home')return render(0)
+if(a==='migration')return render(8)
+if(a==='advance'){migration=(migration+1)%4;return render(8)}
+if(a==='reports')return render(7)
+if(a==='deny')return error('Approval blocked. Invite an independent policy reviewer.')
+if(a==='create'){project=$('name').value.trim();if(!project)return error('Enter a project name.');step=1}
+if(a==='invite'){let n=$('limit').value.trim();if($('policy'))policy=$('policy').value.trim();if(!policy||!/^\d{1,7}$/.test(n)||+n<1)return error('Enter a policy ID and a positive limit up to 9,999,999.');limit=+n;step=2}
+if(a==='approve'){review=$('reason').value.trim();if(!review)return error('Explain why the rules are suitable.');step=3}
+if(a==='bind')step=4
+if(a==='run')step=5
+if(a==='request')requested=true
+if(a==='review')step=6
+if(a==='record'){
+let reason=$('reason').value.trim();if(!reason)return error('Add a rationale explaining the decision.')
+let rev=runs.length+1;runs.push({id:'R-0'+rev,rev,limit,amount:limit>=1280?'Pass':'Fail',consent:sample==='Matching consent'?'Pass':sample==='Explicit refusal'?'Fail':'Insufficient evidence',note:$('decision').value,reason,review});step=7}
+if(a==='revise'){limit=1300;step=1}
+let [first,second]=runs
+if(a==='compare')extra=`<section><h2>INV-204 · R-01 → R-02</h2>${['amount','consent','note'].map((k,i)=>row(['Amount','Consent','Delivery note'][i]+(first[k]===second[k]?' unchanged':' changed from '+first[k]+' to '+second[k]),first[k]+' → '+second[k])).join('')}</section>`
+if(a==='replay')extra='<section>Canonical findings match · Original scope, evidence and recorded decisions replayed in this simulation.</section>'
+if(a==='tamper')extra='<section>Replay blocked · Evidence digest mismatch. Restore the approved snapshot E-17.</section>'
+if(a==='json'||a==='text'){
+let data=runs.map(({id,rev,amount,consent,note})=>({project:'P-204',invoice:'INV-204',id,rev,amount,consent,note}))
+extra='<section>Redacted export · Replay requires authorised originals.<pre>'+esc(a==='json'?JSON.stringify(data,null,2):data.map(x=>Object.entries(x).map(([k,v])=>k+' '+v).join(' · ')).join('\n'))+'</pre></section>'}
+if(extra){render(7);$('app').lastElementChild.scrollIntoView({block:'nearest'});return}
+render()
+}
+render()
+})()</script></body></html>
