@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regentic Studio · Local assessment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172b3a;font:15px/1.55 system-ui;display:grid;grid-template-columns:238px 1fr;min-height:100vh}aside{background:#113943;color:white;padding:32px 20px}header,article,section{background:white;border:1px solid #dce4e9;padding:24px;border-radius:12px;margin-bottom:20px}header{border-radius:0;padding:16px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}main{max-width:900px;width:92%;margin:42px auto}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,34px);letter-spacing:-1px}h2{font-size:19px}strong{font-size:21px}small{display:block;color:#506673;font-size:14px}aside small{color:#badbd8;margin:8px 0 32px}i{display:inline-block;background:#a5eee1;color:#113943;padding:3px 10px;border-radius:9px;font-style:normal}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #bcced4;background:white;border-radius:7px;padding:11px 15px}button{cursor:pointer;font-weight:650;margin:5px 6px 5px 0}button:hover{box-shadow:0 0 0 2px #239893}.primary{background:#006e71;color:white;border-color:#006e71}nav button{display:block;width:100%;background:transparent;border:0;text-align:left}nav .active{background:#215461}label{display:block;font-weight:650;margin-bottom:16px}input,textarea,select{display:block;width:100%;margin-top:6px;font-weight:400}textarea{min-height:95px}.tag,em{background:#e5f4f2;color:#00645f;padding:4px 10px;border-radius:6px;font-weight:650;font-style:normal}.warn{background:#fff4da;color:#794905}.bad{background:#fcebed;color:#94252c}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-top:1px solid #dce4e9}section{border-left:4px solid #239893}footer{margin-top:32px;color:#506673;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin:15px 0}summary{cursor:pointer;font-weight:bold}:focus-visible{outline:3px solid #239893;outline-offset:3px}#msg:not(:empty){padding:15px;background:#fff4da;color:#693d04;margin:12px 0;border-radius:8px}div,main{min-width:0;overflow-wrap:anywhere}
+@media(max-width:720px){body{display:block}aside{padding:14px}nav{display:flex;flex-wrap:wrap}nav button{width:auto;padding:8px}aside small{display:none}main{margin:22px auto}article,section{padding:16px}header{font-size:13px}}
+</style>
+<aside><strong><i>R</i> Regentic Studio</strong><small>My workspace · Local · Private</small><nav aria-label="Workspace" id="nav"></nav></aside>
+<div><header><b id="project"></b><span id="role" class="tag"></span></header><main><small id="step"></small><h1 tabindex="-1" id="title"></h1><div id="msg" role="status"></div><div id="body"></div><div id="out" aria-live="polite"></div><footer>Interactive sample · Simulated sessions and local files only. Checks cover reviewed records only. No live integration, legal opinion or certification.</footer></main></div>
+<script>
+const $=id=>document.getElementById(id), titles=["Create a project","Review invoice policy","Policy approval","Evidence review","Run assessment","Review narrative","Assessment report","Preview migration"]
+let page=0,name='',rev=1,limit=500,first=500,ran=false,decision='',reason='',gap=false,migrated=false,latest=0,work=0
+const btn=(label,action,primary=false)=>'<button class="'+(primary?'primary':'')+'" data-do="'+action+'">'+label+'</button>'
+const row=(a,b,c='')=>'<div class="line"><div>'+a+'</div><em class="'+c+'">'+b+'</em></div>'
+const card=s=>'<article>'+s+'</article>'
+const say=s=>$('msg').textContent=s
+const result=l=>480<=l?'Pass':'Fail'
+function show(p){
+page=p;if(p<7&&p!==6)work=p
+$('nav').innerHTML=btn(name?'Current project':'New project','home')+btn('Reports','reports')+btn('Migration','migration')
+$('nav').children[p===7?2:p===6?1:0].className='active'
+$('project').textContent=name?name+' · PRJ-08':'My workspace'
+$('role').textContent=['Project owner','Project owner','Policy reviewer','Evidence reviewer','Project owner','Qualified specialist','Project owner','Workspace admin'][p]
+$('step').textContent=p===7?'Legacy workspaces':p===0?'PROJECTS   /   GET STARTED':'Invoice submission   /   Revision '+(p===6?latest:rev)
+$('title').textContent=titles[p];say('');$('out').textContent=''
+let html='',rules=row('AMT-01 · Invoice amount','At most '+limit)+row('CON-02 · Consent','Present and same subject')+row('TXT-03 · Business purpose','Specialist review','warn')
+if(p===0)html=card('<h2>No projects yet</h2><p>Start with a local policy. Invite a second person to approve it before checking records.</p><label>Project name<input id="name" maxlength="60" value="Invoice review"></label>'+btn('Create project','create',true))+ '<section><h2>Already using Regentic?</h2>Preview changes to CLI and Studio data before importing.<br>'+btn('Preview migration','migration')+'</section>'
+if(p===1)html=card('<h2>Local file · invoice-policy.json</h2><p>Sample import ready for review. Applies to submitted invoices in PRJ-08.</p><label>Authorized limit<input type="number" min="1" max="999999" id="limit" value="'+limit+'"></label>'+rules.slice(rules.indexOf('<div class="line">',1))+btn('Invite reviewer','invite',true)+btn('Approve as owner','deny'))
+if(p===2)html=card('<h2>Independent review requested</h2><p>Review the imported source, control rules and scope for submitted invoices. '+(rev===2?'Previous approval is stale. Review the new limit.':'The owner cannot approve this draft.')+'</p>'+rules+btn('Approve policy','approve',true)+btn('Return for changes','return'))
+if(p===3)html=card('<h2>CLI upload · EVD-72</h2><p>PRJ-08 · INV-204 · Subject S-18 · Local sample</p>'+row('Invoice amount','480')+row('Consent marker',gap?'Proof requested':'Present · S-18',gap?'warn':'')+row('Purpose note','Replacement parts for line 4')+(gap?btn('Receive matching proof','receive',true):btn('Approve evidence','evidence',true)+btn('Request proof','gap')))
+if(p===4)html=card('<h2>INV-204 · Revision '+rev+'</h2><p>Policy and evidence approved · EVD-72</p>'+(ran?row('AMT-01 · 480 against '+limit,480>limit?'Fail · Limit exceeded':'Pass',480>limit?'bad':'')+row('CON-02 · S-18 matches','Pass')+row('TXT-03 · Purpose',decision||'Manual review',decision==='Fail'?'bad':decision?'':'warn')+(decision?btn('Compare runs','compare',true):btn('Review narrative','review',true)):btn('Run checks','run',true)))
+if(p===5)html=card('<h2>TXT-03 · INV-204</h2><p>Does the note identify a specific business purpose?</p><section>Replacement parts for line 4</section><label>Decision<select id="decision"><option>Pass</option><option>Fail</option></select></label><label>Rationale<textarea id="reason">The note identifies the parts and their intended production line.</textarea></label>'+btn('Record decision','save',true)+btn('Leave pending','pending'))
+if(p===6){
+let two=latest===2,l=two?limit:first
+html=card('<h2>'+(two?'Run 1 → Run 2':'Run 1 · INV-204')+'</h2><p>'+(two?'Run 1 is historical. Its limit approval is stale.':'Three findings · Specialist decision recorded.')+'</p>'+row('AMT-01 · Amount 480',(two?result(first)+' → ':'')+result(l)+' · Limit '+l,480>l?'bad':'')+row('CON-02 · Consent','Pass')+row('TXT-03 · Purpose',decision,decision==='Fail'?'bad':'')+'<p id="why"></p>'+(480>l?'<p>Request authorization for the excess before resubmission.</p>':'')+(!two&&rev===1?btn('Propose limit of 450','revise',true):'')+btn('Replay original','replay')+btn('Export JSON','json')+btn('Export text','text')+btn('CLI receipt','cli'))+'<section><h2>Audit history</h2>PRJ-08 · INV-204 · Local rules v1<br>09:10 Policy reviewer approved revision 1<br>09:14 Evidence reviewer approved EVD-72 · 4a7c…b129<br>09:16 Run 1 · TXT-03 pending<br>09:20 Qualified specialist recorded '+decision+(two?'<br>09:26 Policy reviewer approved revision 2<br>09:28 Evidence mapping renewed · Run 2 · TXT-03 unchanged':'')+'<small>Redacted exports omit source notes and rationale. Replay requires authorized originals.</small></section>'
+}
+if(p===7)html=card('<h2>'+(migrated?'Migration verified':'Dry run · Backup ready')+'</h2><p>Schema 2 · Originals kept separately · No conflicts</p>'+row('CLI · project.json','Purchasing · 2 revisions')+row('Studio · workspace.json','Expenses · 3 revisions')+(migrated?'<p>All source and evidence digests match. Five historical runs retained.</p>'+btn('Restore backup','restore',true):btn('Migrate copies','migrate',true))+btn(name?'Current project':'New project','home'))
+$('body').innerHTML=html;if(p===6)$('why').textContent='Specialist rationale · '+reason
+$('title').focus()
+}
+document.addEventListener('click',e=>{
+let a=e.target.dataset.do;if(!a)return
+switch(a){
+case 'home':return show(work)
+case 'migration':return show(7)
+case 'migrate':migrated=true;return show(7)
+case 'restore':migrated=false;show(7);return say('Backup restored. Both original workspaces reopened.')
+case 'reports':return latest?show(6):say('No completed reports yet. Run checks and resolve open findings first.')
+case 'create':name=$('name').value.trim();return name?show(1):say('Enter a project name to continue.')
+case 'deny':return say('Self-approval blocked. Invite a separate policy reviewer.')
+case 'invite':if(!$('limit').value||!$('limit').checkValidity())return say('Enter a whole number from 1 to 999999.')
+limit=Number($('limit').value);if(rev===1)first=limit;return show(2)
+case 'return':show(1);return say('Draft returned. Check the limit and submit again.')
+case 'approve':return show(3)
+case 'gap':gap=true;show(3);return say('Insufficient evidence. Assessment blocked until matching proof arrives.')
+case 'receive':gap=false;return show(3)
+case 'evidence':return show(4)
+case 'run':ran=true;return show(4)
+case 'review':return show(5)
+case 'pending':return show(4)
+case 'save':reason=$('reason').value.trim();if(!reason)return say('Explain your decision before recording it.')
+decision=$('decision').value;latest=1;work=6;return show(6)
+case 'revise':rev=2;limit=450;ran=false;return show(2)
+case 'compare':latest=2;work=6;return show(6)
+case 'replay':return say('Original conclusions match · Run 1 · Approved evidence and recorded decision reused.')
+case 'cli':return say('CLI report · PRJ-08 · Run '+latest+' · INV-204 · EVD-72 · 4a7c…b129')
+case 'json':case 'text':
+let report={project:'PRJ-08',run:latest,invoice:'INV-204',evidence:'EVD-72',amount:result(latest===1?first:limit),consent:'Pass',purpose:decision}
+let pre=document.createElement('pre');pre.textContent=a==='json'?JSON.stringify(report,null,2):Object.entries(report).map(pair=>pair.join(' · ')).join('\n')
+$('out').replaceChildren(pre);say(a==='json'?'Redacted JSON · Preview ready':'Redacted text · Preview ready')
+}
+})
+show(0)
+</script></html>
