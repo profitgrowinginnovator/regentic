@@ -1,0 +1,4 @@
+Access standard
+Private pilot
+§3
+Search must return only records allowed for the current customer and role.

@@ -6,9 +6,9 @@ fn field<'a>(v: &'a V, k: &str) -> Result<&'a str> {
         .ok_or_else(|| format!("missing or invalid {k}").into())
 }
 
-fn locate(raw: &str, m: &V) -> Result<(String, V)> {
+pub(crate) fn locate(raw: &str, m: &V) -> Result<(String, V)> {
     match field(m, "format")? {
-        "text" => {
+        "text" | "markdown" => {
             let quote = m["quote"]
                 .as_str()
                 .filter(|q| !q.trim().is_empty())
@@ -25,12 +25,34 @@ fn locate(raw: &str, m: &V) -> Result<(String, V)> {
                 return Err("catalogue version mismatch".into());
             }
             let mut found = vec![];
-            for (i, g) in array(&doc["catalog"]["groups"])?.iter().enumerate() {
-                for (j, c) in array(&g["controls"])?.iter().enumerate() {
-                    if c["id"] == m["clause"] {
-                        for (k, p) in array(&c["parts"])?.iter().enumerate() {
-                            if p["name"] == "statement" {
-                                found.push((serde_json::to_string(p)?,json!({"pointer":format!("/catalog/groups/{i}/controls/{j}/parts/{k}")})))
+            if doc.as_object().is_none_or(|o| o.len() != 1)
+                || doc["catalog"].get("modify").is_some()
+            {
+                return Err("only an unmodified OSCAL catalogue is supported".into());
+            }
+            let mut ids = HashSet::new();
+            let mut pending = vec![(&doc["catalog"], String::from("/catalog"))];
+            while let Some((node, path)) = pending.pop() {
+                for key in ["groups", "controls"] {
+                    let Some(list) = node.get(key) else { continue };
+                    for (i, item) in array(list)?.iter().enumerate() {
+                        let pointer = format!("{path}/{key}/{i}");
+                        pending.push((item, pointer.clone()));
+                        if key == "controls" {
+                            let id = field(item, "id")?;
+                            if !ids.insert(id) {
+                                return Err("duplicate control ID".into());
+                            }
+                            if id == field(m, "clause")? {
+                                for (k, p) in array(&item["parts"])?.iter().enumerate() {
+                                    if p["name"] == "statement" {
+                                        field(p, "prose")?;
+                                        found.push((
+                                            serde_json::to_string(p)?,
+                                            json!({"pointer":format!("{pointer}/parts/{k}")}),
+                                        ))
+                                    }
+                                }
                             }
                         }
                     }
@@ -51,7 +73,15 @@ pub fn ingest(db: &mut V, file: &str, input: &str) -> Result<()> {
     if m["approved"] != true {
         return Err("source not approved".into());
     }
-    if m["processing_rights"] != true
+    if m["revoked"] == true
+        || (m.get("expires").is_some()
+            && m["expires"].as_u64().is_none_or(|expiry| {
+                expiry
+                    <= SystemTime::now()
+                        .duration_since(UNIX_EPOCH)
+                        .map_or(u64::MAX, |t| t.as_secs())
+            }))
+        || m["processing_rights"] != true
         || !(m["access"] == "public" || (m["access"] == "restricted" && m["licensed"] == true))
     {
         return Err("confirmed processing rights and applicable licence required".into());
@@ -85,9 +115,18 @@ pub fn ingest(db: &mut V, file: &str, input: &str) -> Result<()> {
         if !url.starts_with("https://") {
             return Err("HTTPS required".into());
         }
+        if env::var("REGENTIC_ALLOWED_SOURCE").as_deref() != Ok(url)
+            || url.contains(['@', '#', '\\'])
+            || url.chars().any(char::is_whitespace)
+        {
+            return Err("source URL is not allowlisted".into());
+        }
         let r = std::process::Command::new("curl")
             .args([
                 "-q",
+                "--globoff",
+                "--proto",
+                "=https",
                 "--fail",
                 "--silent",
                 "--max-time",
@@ -195,4 +234,28 @@ fn exact_byte_boundaries() {
         locate("§ keep\r\n", &m).unwrap().1,
         json!({"start":3,"end":7})
     );
+}
+
+#[test]
+fn nested_statement() -> Result<()> {
+    let mut catalog = json!({"catalog":{"metadata":{"version":"1"},"groups":[{"groups":[{"controls":[{"id":"parent","controls":[{"id":"child","parts":[{"name":"statement","prose":"Document access."}]}]}]}]}]}});
+    let m = json!({"format":"oscal","revision":"1","clause":"child"});
+    let (quote, locator) = locate(&catalog.to_string(), &m)?;
+    assert_eq!(
+        catalog
+            .pointer(field(&locator, "pointer")?)
+            .unwrap()
+            .to_string(),
+        quote
+    );
+    catalog["catalog"]["controls"] = json!([{"id":"child"}]);
+    assert!(locate(&catalog.to_string(), &m).is_err());
+    assert!(
+        locate(
+            "repeat repeat",
+            &json!({"format":"markdown","quote":"repeat"})
+        )
+        .is_err()
+    );
+    Ok(())
 }

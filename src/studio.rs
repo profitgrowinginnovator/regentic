@@ -1,5 +1,6 @@
 use super::*;
 mod invoice;
+mod pilot;
 use std::{
     io::{BufRead, BufReader},
     net::{TcpListener, TcpStream},
@@ -12,6 +13,7 @@ pub fn command() -> Option<Result<()>> {
     let cmd = env::args().nth(1)?;
     match cmd.as_str() {
         "serve" | "demo" => Some(serve()),
+        "sources" => Some(invoice::cli()),
         "invoice" => Some(invoice::cli()),
         "--help" | "help" | "-h" | "--version" | "version" | "doctor" => {
             println!(
@@ -95,7 +97,10 @@ fn request(s: &mut TcpStream, path: &Path) -> Result<()> {
         return Err("Use the local address".into());
     }
     let (mime, data) = match headers.lines().next().unwrap_or("") {
-        "GET / HTTP/1.1" => ("text/html", include_str!("../ui/review.html")),
+        "GET / HTTP/1.1" => ("text/html", include_str!("../ui/sources.html")),
+        "GET /sources.css HTTP/1.1" => ("text/css", include_str!("../ui/sources.css")),
+        "GET /sources.js HTTP/1.1" => ("text/javascript", include_str!("../ui/sources.js")),
+        "GET /invoice HTTP/1.1" => ("text/html", include_str!("../ui/review.html")),
         "GET /review.css HTTP/1.1" => ("text/css", include_str!("../ui/review.css")),
         "GET /review.js HTTP/1.1" => ("text/javascript", include_str!("../ui/review.js")),
         "GET /catalogue HTTP/1.1" => ("text/html", include_str!("../ui/index.html")),
@@ -284,10 +289,11 @@ fn action(path: &Path, q: V) -> Result<V> {
         db["reviewer"] = json!(credential);
         db["invite"] = V::Null;
     }
-    if !owner && db["reviewer"] != credential {
+    let specialist = op == "sources" && db["pilotReviewer"] == credential && !owner;
+    if !owner && !specialist && db["reviewer"] != credential {
         return Ok(json!({"locked":true}));
     }
-    if !owner && !db["invoice"].is_null() {
+    if !owner && !specialist && !db["invoice"].is_null() {
         let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
         require(
             db["invoice"]["expires"]
@@ -352,6 +358,32 @@ fn action(path: &Path, q: V) -> Result<V> {
             return Ok(json!({"verified":true}));
         }
         "view" | "join" => {}
+        "sources" if owner || specialist => {
+            match text(&q["action"])? {
+                "import" if owner => {
+                    let reviewer = text(&q["reviewerKey"])?;
+                    require(
+                        reviewer.len() == 64
+                            && reviewer != key
+                            && reviewer.bytes().all(|b| b.is_ascii_hexdigit()),
+                        "Use a separate synthetic reviewer key.",
+                    )?;
+                    db["pilotReviewer"] = json!(hash(reviewer.as_bytes()));
+                }
+                "status" => {}
+                "review" if specialist => {}
+                "correct" | "amend" if owner => {}
+                _ => return Err(denied.into()),
+            }
+            extra = pilot::apply(
+                &mut db["pilot"],
+                &q,
+                SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs(),
+            )?;
+            if q["action"] == "status" {
+                return Ok(extra);
+            }
+        }
         "archive" if owner => invoice::archive(&mut db["archive"], &q)?,
         "invoice" => {
             extra = invoice::apply(&mut db["invoice"], &q, owner, &credential)?;
@@ -538,6 +570,7 @@ fn action(path: &Path, q: V) -> Result<V> {
     } else {
         None
     };
+
     if owner {
         invoice::reopen(&mut db)?;
     }
@@ -548,6 +581,9 @@ fn action(path: &Path, q: V) -> Result<V> {
         f.sync_all()?;
         drop(f);
         fs::rename(tmp, path)?
+    }
+    if op == "sources" {
+        return Ok(extra);
     }
     Ok(
         json!({"projects":db["projects"],"events":db["events"],"proposals":db["proposals"],"requests":db["requests"],"role":role,"owner":owner,"selected":selected,"invoice":db["invoice"],"archive":if owner{db["archive"].clone()}else{V::Null},"hasReviewer":!db["reviewer"].is_null(),"report":if op=="invoice"{extra.clone()}else{V::Null},"invite":if op=="invoice"{V::Null}else{extra}}),

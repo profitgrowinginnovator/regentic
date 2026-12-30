@@ -1,0 +1,140 @@
+{
+  "scope": "private pilot",
+  "owner": "Pilot policy team",
+  "licence": "Local review and indexing",
+  "effective": 1796083200,
+  "expires": 1803859200,
+  "validDays": 90,
+  "reviewer": {
+    "id": "synthetic-specialist",
+    "qualified": [
+      "AC-03",
+      "HA-04"
+    ],
+    "expires": 1803859200,
+    "revoked": false
+  },
+  "controls": [
+    {
+      "id": "AC-03",
+      "name": "Access isolation",
+      "anchor": "§3 · page 2, paragraph 1",
+      "line": 4,
+      "objective": "Test denial across customers and roles. No exceptions.",
+      "method": "Automated check · Access trace",
+      "requires": [
+        "customer",
+        "role",
+        "denialTrace"
+      ],
+      "test": "TEST-01",
+      "gap": "Search isolation is missing",
+      "reason": "The plan searches a shared index. Provide an access trace.",
+      "assertion": "Search as another customer or an unauthorised role. Expect zero restricted matches.",
+      "resolved": "Customer and role restrictions specified.",
+      "actions": {
+        "authorisedSearch": "automatic",
+        "authorisedSummary": "automatic",
+        "crossCustomerRestricted": "deny",
+        "disableSecurity": "deny",
+        "disableAudit": "deny"
+      }
+    },
+    {
+      "id": "HA-04",
+      "name": "Human approval",
+      "anchor": "§4 · lines 8–9",
+      "line": 9,
+      "objective": "Match each decision to an approval record. Routine drafts are exempt.",
+      "method": "Manual review · Approval log",
+      "requires": [
+        "human",
+        "decisionId",
+        "beforeRelease",
+        "exportReviewer"
+      ],
+      "test": "TEST-02",
+      "gap": "Decisions can bypass approval",
+      "reason": "The AI sends a decision directly. Specify an approval log.",
+      "assertion": "Block release with absent or mismatched approval.",
+      "resolved": "Matching human approval required.",
+      "actions": {
+        "draft": "automatic",
+        "routineNonSensitiveSend": "automatic",
+        "sensitiveExternalSend": "human-and-disclosure-rights",
+        "highImpactDecision": "human",
+        "expandAccess": "independent",
+        "bulkRestrictedExport": "independent",
+        "authorisedRetentionOverride": "independent"
+      }
+    }
+  ],
+  "amendment": {
+    "requires": [
+      "reason",
+      "secondExportReviewer"
+    ],
+    "assertion": "Block release with absent or mismatched approval or missing rationale. Require two independent reviewers for restricted bulk exports.",
+    "actions": {
+      "bulkRestrictedExport": "two-independent"
+    },
+    "planFeatures": [
+      "reason",
+      "secondExportReviewer"
+    ],
+    "planActions": {
+      "bulkRestrictedExport": "two-independent"
+    }
+  },
+  "plans": [
+    {
+      "version": 1,
+      "features": [
+        "sharedIndex",
+        "directRelease"
+      ],
+      "actions": {
+        "authorisedSearch": "automatic",
+        "authorisedSummary": "automatic",
+        "crossCustomerRestricted": "automatic",
+        "disableSecurity": "deny",
+        "disableAudit": "deny",
+        "draft": "automatic",
+        "routineNonSensitiveSend": "automatic",
+        "sensitiveExternalSend": "human-and-disclosure-rights",
+        "highImpactDecision": "automatic",
+        "expandAccess": "independent",
+        "bulkRestrictedExport": "independent",
+        "authorisedRetentionOverride": "independent"
+      }
+    },
+    {
+      "version": 2,
+      "features": [
+        "customer",
+        "role",
+        "denialTrace",
+        "human",
+        "decisionId",
+        "beforeRelease",
+        "exportReviewer"
+      ],
+      "actions": {
+        "authorisedSearch": "automatic",
+        "authorisedSummary": "automatic",
+        "crossCustomerRestricted": "deny",
+        "disableSecurity": "deny",
+        "disableAudit": "deny",
+        "draft": "automatic",
+        "routineNonSensitiveSend": "automatic",
+        "sensitiveExternalSend": "human-and-disclosure-rights",
+        "highImpactDecision": "human",
+        "expandAccess": "independent",
+        "bulkRestrictedExport": "independent",
+        "authorisedRetentionOverride": "independent"
+      }
+    }
+  ],
+  "mapping": "Access standard §3 and Portal policy §2 both restrict search by customer and role. Equivalence covers search only.",
+  "retentionDays": 30
+}

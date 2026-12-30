@@ -72,3 +72,9 @@ cargo test --frozen --bin regentic studio_oracle
 elapsed=$(($(date +%s)-start))
 echo "Both Studio revisions with all seven verdicts in $elapsed seconds (limit 30)"
 test "$elapsed" -le 30
+start=$(date +%s)
+cargo test --frozen --bin regentic studio::pilot::tests::selective_amendment -- --exact >"$tmp/pilot"
+grep -F '1 passed' "$tmp/pilot"
+elapsed=$(($(date +%s)-start))
+echo "Source import, partial approvals, two reports, amendment and reassessment in $elapsed seconds (limit 10)"
+test "$elapsed" -le 10

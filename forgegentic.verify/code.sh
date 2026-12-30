@@ -10,3 +10,5 @@ node --check tools/stage.mjs
 node forgegentic.verify/distribution.mjs
 node --check ui/review.js
 node --check forgegentic.verify/review.mjs
+node --check ui/sources.js
+node --check forgegentic.verify/sources.mjs

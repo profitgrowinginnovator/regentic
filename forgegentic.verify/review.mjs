@@ -36,7 +36,7 @@ try {
       await page.keyboard.press("Enter");
     };
     try {
-      await page.goto("http://127.0.0.1:4173/");
+      await page.goto("http://127.0.0.1:4173/invoice");
       if (width === 390) {
         await click("Menu");
         await page.keyboard.press("Escape");
@@ -208,7 +208,7 @@ try {
     reviewer = await browser.newPage();
   for (const page of [owner, reviewer]) {
     page.setDefaultTimeout(4000);
-    await page.goto("http://127.0.0.1:4173/");
+    await page.goto("http://127.0.0.1:4173/invoice");
     await page.getByLabel("Project name").waitFor();
   }
   const press = (page, name) =>

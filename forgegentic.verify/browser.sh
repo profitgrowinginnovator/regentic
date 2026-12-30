@@ -12,3 +12,4 @@ for width in 390 1440; do
  node forgegentic.verify/browser.mjs "$width"
 done
 node forgegentic.verify/review.mjs
+node forgegentic.verify/sources.mjs "${WORK:-/work}/target/debug/regentic"
