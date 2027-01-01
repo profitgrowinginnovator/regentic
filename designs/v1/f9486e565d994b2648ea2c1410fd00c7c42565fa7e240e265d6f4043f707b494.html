@@ -1,0 +1,423 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regentic Studio · Repository evidence</title><style>:root {
+  --bg: #f4f6f8;
+  --paper: #fff;
+  --ink: #172b3a;
+  --muted: #607281;
+  --line: #dce4e9;
+  --teal: #006e71;
+  --deep: #113943;
+  --teal-lite: #e5f4f2;
+  --pass: #146847;
+  --pass-bg: #e6f4ed;
+  --fail: #a42b32;
+  --fail-bg: #fcebed;
+  --warn: #8a5709;
+  --warn-bg: #fff4da;
+  --blue: #265f8d;
+  --blue-bg: #eaf2fa;
+  --shadow: 0 2px 9px #14334409;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  outline-offset: 3px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #239893;
+}
+button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 7px;
+  color: var(--ink);
+  padding: 10px 14px;
+  font-weight: 650;
+  white-space: normal;
+}
+button:hover {
+  background: #eef5f5;
+}
+button.primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+button.primary:hover {
+  background: #00595c;
+}
+button.link {
+  border: 0;
+  padding: 0;
+  color: var(--teal);
+  background: none;
+  text-align: left;
+}
+button.danger {
+  color: var(--fail);
+  border-color: #edbfc3;
+}
+button.small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+a {
+  color: var(--teal);
+}
+.shell {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.side {
+  background: #12323d;
+  color: #dce8eb;
+  padding: 27px 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 27px;
+  color: #fff;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  font-weight: 730;
+}
+.mark {
+  width: 32px;
+  height: 32px;
+  background: #8bd7c9;
+  color: #12323d;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 850;
+  font-size: 21px;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.9px;
+  color: #a5c9cb;
+  font-weight: 650;
+}
+.workspace {
+  border: 1px solid #41616a;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0 1px 24px;
+}
+.workspace b {
+  display: block;
+  color: white;
+}
+.workspace small {
+  color: #b2c9cf;
+}
+.nav-label {
+  color: #9fbfc6;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.7px;
+  margin: 14px 10px 7px;
+  font-weight: 700;
+}
+.nav {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #dce8eb;
+  text-align: left;
+  padding: 10px;
+  border-radius: 7px;
+  display: flex;
+  gap: 11px;
+  margin: 3px 0;
+  font-weight: 520;
+  align-items: center;
+}
+.nav:hover {
+  background: #274c56;
+}
+.nav.active {
+  background: #315961;
+  color: #fff;
+  font-weight: 680;
+  border-left: 3px solid #8bd7c9;
+  padding-left: 7px;
+}
+.navicon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+.sidefooter {
+  margin-top: auto;
+  border-top: 1px solid #41616a;
+  padding: 17px 8px 0;
+  color: #b9d2d5;
+  font-size: 12px;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: #72d2b2;
+  margin-right: 6px;
+}
+.main {
+  min-width: 0;
+}
+.top {
+  height: 70px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  gap: 12px;
+}
+.crumb {
+  color: var(--muted);
+  font-size: 13px;
+}
+.crumb b {
+  color: var(--ink);
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e1eeee;
+  color: #146267;
+  font-weight: 750;
+}
+.account small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.wrap {
+  max-width: 1450px;
+  margin: auto;
+  padding: 28px 32px 40px;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 0 0 22px;
+}
+.head h1 {
+  margin: 0 0 5px;
+  font-size: 30px;
+  letter-spacing: -0.8px;
+  line-height: 1.18;
+}
+.head p {
+  margin: 0;
+  max-width: 780px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.notice {
+  border: 1px solid #c5dedf;
+  background: #edf7f6;
+  color: #244f56;
+  border-radius: 8px;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 21px;
+  font-size: 13px;
+}
+.notice strong {
+  font-weight: 750;
+}
+.notice.warn {
+  background: var(--warn-bg);
+  border-color: #eed7a3;
+  color: #715018;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.g2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.g4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.split {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.panel.flush {
+  padding: 0;
+  overflow: hidden;
+}
+.panel h2 {
+  font-size: 17px;
+  letter-spacing: -0.25px;
+  margin: 0 0 4px;
+}
+.panel h3 {
+  font-size: 15px;
+  letter-spacing: -0.1px;
+  margin: 0 0 7px;
+}
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+.section {
+  margin-top: 20px;
+}
+.metric {
+  font-size: 30px;
+  font-weight: 740;
+  letter-spacing: -1px;
+  margin: 7px 0 0;
+}
+
+body{overflow-wrap:anywhere;--muted:#52697d}.side{overflow:auto}.grid{margin-bottom:22px}.panel{min-height:172px}.g4 .panel{min-height:137px}.tile{color:var(--muted);font-size:13px;font-weight:650}.metric{margin-bottom:5px}small{font-size:12px}.line{display:flex;align-items:center;gap:12px;padding:12px 0}.line>div{flex:1}.line small{display:block;color:var(--muted)}i{font-style:normal;color:var(--teal);background:var(--teal-lite);border-radius:7px;padding:7px;text-align:center;min-width:34px}label{display:block;font-weight:650;margin:14px 0}select,textarea{width:100%;padding:10px;border:1px solid #98adb9;border-radius:6px;background:white;color:var(--ink);margin-top:5px}summary{cursor:pointer;font-weight:650;color:var(--teal);padding:11px 0}details{border-top:1px solid var(--line)}progress{width:100%;accent-color:var(--teal)}.bad,[role=alert]{color:#a42b32}.good{color:#146847}.pending{color:#865009}.mobile{display:none}h1:focus{outline:none}:focus-visible{outline:3px solid #239893;outline-offset:3px}.side :focus-visible{outline-color:#8bd7c9}.role{border:1px solid var(--line);padding:6px 10px;border-radius:7px;font-weight:650}pre{white-space:pre-wrap;background:#f4f6f8;padding:14px}
+@media(max-width:1100px){.head{align-items:start;flex-direction:column}.g4{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media(max-width:850px){.shell{display:block}.side{display:none;position:static;height:auto}.side.open,.mobile{display:block}.wrap{padding:22px 16px}.top{padding:0 16px}.avatar,.role{display:none}.sidefooter{margin-top:14px}.nav{min-height:44px}}
+@media(max-width:620px){.g2,.split{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:10px;margin-bottom:12px}.panel{padding:14px;min-height:0}.g4 .panel{padding:11px}.head h1{font-size:25px}.line{flex-wrap:wrap}.line>div{min-width:120px}button.link{min-height:40px}}
+</style><body><div class="shell"><aside class="side" id="side"><div class="brand"><span class="mark">R</span><span>Regentic<small>Studio</small></span></div><div class="workspace"><b>My workspace</b><small>Local · Private</small></div><nav id="nav" aria-label="Workspace"></nav><div class="sidefooter"><span class="dot"></span>Local workspace<br>Read-only assessments</div></aside><main class="main"><header class="top"><button class="mobile" id="menu" aria-controls="side" aria-expanded="false">☰ Menu</button><div class="crumb">Workspace / <b id="crumb"></b></div><div class="account"><small class="role" id="role"></small><span class="avatar">DM</span></div></header><div class="wrap" id="view"></div></main></div><script>(function demo(){
+const $=id=>document.getElementById(id), names=['Overview','Projects','Regulations & policies','New assessment','Reports & comparison','Attestations','Settings & help','Evidence collection','Findings','Independent review','Report preview','Compare revisions']
+let stage=0,paused=false,reason='',decision='',exported=false,clone=false,source=0
+const b=(label,to,c='primary')=>`<button class="${c}" data-go="${to}">${label}</button>`,link=(l,n)=>b(l,n,'link'),grid=(c,...a)=>`<div class="grid ${c}">${a.join('')}</div>`,card=(t,s,x)=>`<section class="panel"><h2>${t}</h2><p class="sub">${s}</p>${x}</section>`,actions=(...a)=>`<div class="actions">${a.join('')}</div>`,row=(i,t,s,a='')=>`<div class="line"><i aria-hidden="true">${i}</i><div><b>${t}</b><small>${s}</small></div>${a}</div>`,detail=(t,x)=>`<details><summary>${t}</summary><p>${x}</p></details>`,metric=(l,v,h)=>`<div class="panel"><div class="tile">${l}</div><div class="metric">${v}</div><small class="crumb">${h}</small></div>`,profile='FORGEGENTIC-REPO-PILOT · 1.0',pin='7b3a407f',tools=['GitHub · Read only','Local checkout','Local archive']
+function menu(open){$('side').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);if(open)$('nav').querySelector('button').focus();else $('menu').focus()}
+$('menu').onclick=()=>menu(!$('side').classList.contains('open'))
+document.onkeydown=e=>{if(e.key==='Escape'&&$('side').classList.contains('open'))menu(false)}
+document.onclick=e=>{
+let el=e.target.closest('[data-go]');if(!el)return
+let n=el.dataset.go
+if(n==='start'){if(!stage){source=$('source').selectedIndex;stage=1}n=7}
+if(n==='pause'){paused=!paused;n=7}
+if(n==='finish'){stage=2;n=8}
+if(n==='save'){let v=$('why').value.trim();if(!v){$('err').textContent='Explain your decision before saving. Cite the release job and permission.';$('why').focus();return}reason=v;decision=$('choice').value;n=10}
+if(n==='export'){exported=true;n=10}
+if(n==='clone'){clone=true;n=11}
+render(+n)
+}
+function render(n){
+let done=stage===2,fail=decision==='Reject exception'?1:0,missing=decision==='Request evidence'?2:1,active=n>6?(n>=10?4:3):n
+$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false')
+$('nav').innerHTML=names.slice(0,7).map((s,i)=>(i===0||i===6?`<div class="nav-label">${i?'Administration':'Workspace'}</div>`:'')+`<button class="nav ${active===i?'active':''}" ${active===i?'aria-current="page"':''} data-go="${i}"><span aria-hidden="true" class="navicon">${'⌂▤▧▷◫◇⚙'[i]}</span>${s}</button>`).join('')
+$('crumb').textContent=names[n];$('role').textContent=n===9?'Synthetic reviewer':'Policy author'
+let title=names[n],subtitle='Forgegentic · '+pin+' · Read only',top='',body=''
+const resume=done?b('View findings',8):stage?b('Open collection',7):b('Start assessment',3),review=decision?b('Open report',10):b('Review exception',9),empty=card('No assessments yet','Choose a revision and collect evidence to see results here.',resume)
+const policy=card('Repository controls',profile+' · Reviewed demo profile',detail('Workflow permissions','FG-RO-WORKFLOW · Require explicit read-only defaults. Review each release job exception.')+detail('Protected release','FG-PROTECTED-RELEASE · Independent review and current ruleset required.')+detail('Commit tests','FG-COMMIT-TEST · Passing test receipt on the same tree within seven days.')+detail('Dependency inventory','FG-DEPENDENCY-INVENTORY · Match Cargo.lock and generate within 24 hours.'))
+const scope=card('Collection scope','4 tracked files · 28 KiB · Read-only access',row('▤','Workflows and dependencies','2 workflows · Cargo.toml · Cargo.lock')+detail('View file manifest',' .github/workflows/build.yml · 2 KiB<br>.github/workflows/release.yml · 3 KiB<br>Cargo.toml · 1 KiB<br>Cargo.lock · 22 KiB<br>Tree 4d2dafe8 · Sample manifest M-041')+detail('Access and limits','Read commit, review, run and protection metadata. Exclude secrets, links and logs. No uploads or writes. Offline tools · 2 workers · 5 minutes per tool.'))
+const outcome=!decision?'Manual review':fail?'Fail':decision==='Request evidence'?'Insufficient evidence':'Pass'
+const findings=()=>card('Control findings','Select a control for its evidence and next action.',
+detail(outcome+' · Workflow permissions','FG-RO-WORKFLOW · .github/workflows/release.yml line 18 · E-01 · Read-only default. Publish requests contents write for release assets. '+(decision||'Confirm the job exception independently.'))+
+detail('Insufficient evidence · Protected release','FG-PROTECTED-RELEASE · E-02 · Independent review recorded. Ruleset unavailable for main. Obtain an authoritative record within 24 hours. Workflow text cannot establish protection.')+
+detail('Pass · Commit tests','FG-COMMIT-TEST · E-03 · Rust tests, 38 of 38 passed on 7b3a407f, tree 4d2dafe8, 2 hours ago. Valid for 7 days on this revision.')+
+detail('Pass · Dependency inventory','FG-DEPENDENCY-INVENTORY · E-04 · Offline Cargo metadata matches Cargo.lock. 126 packages, 12 minutes old. Expires after 24 hours. No vulnerability verdict.'))
+if(n===0){
+title='Compliance workspace';subtitle='Understand what has been assessed, what needs attention and what to do next.'
+top=actions(b('Add regulation or policy',2,''),b('New assessment',3))
+body=grid('g4',metric('Projects',1,'Forgegentic'),metric('Approved policy revisions',1,'Repository pilot'),metric('Confirmed failures',done?fail:'—','Latest assessment'),metric('Missing evidence',done?missing:'—','Needs evidence'))+
+grid('split',card('Latest assessment',done?'R-041 · Forgegentic · '+pin:stage?'R-041 · '+(paused?'Paused':'2 of 4 sources checked'):'No assessments yet',actions(resume,decision?link('Open report',10):'')),card('Needs attention','Independent review queue',done&&!decision?row('!','Release permission','Publish job · R-041',link('Review',9)):done?row('!','Missing evidence','Release protection',link('Inspect',8)):row('!','Repository evidence','Confirm the selected scope',link('Review',3))))+
+grid('g2',card('Current project','Forgegentic',row('▤','Read-only snapshot',pin+' · 4 sample files',link('Projects',1))),card('Policy library','Repository pilot · v1.0',actions(link('View policies',2),link('Revision history',2))))
+}
+if(n===1)body=grid('g2',card('Forgegentic','Private workspace · Sample project',row('▤','Approved revision',pin+' · Tree 4d2dafe8')+resume),scope)
+if(n===2)body=grid('g2',policy,card('Revision history','1.0 · Four mandatory controls',row('✓','Independent review','Synthetic reviewer · Scope M-041')+detail('Add regulation or policy','This pilot is locked to the approved internal profile. A new source requires processing rights and separate review before use.')+resume))
+if(n===3){
+title='Repository assessment';subtitle='Choose the approved snapshot and review what Regentic will read.'
+body=grid('g2',card('Repository and revision','Forgegentic · Approved project',`<label>Connection<select id="source" ${stage?'disabled':''}>${tools.map((s,i)=>`<option ${source===i?'selected':''}>${s}</option>`).join('')}</select></label><label>Revision<select id="revision"><option>Approved · ${pin}</option><option>Latest · Unapproved</option></select></label><label>Assessment profile<select><option>${profile}</option></select></label><div role="alert" id="err"></div><div id="go">${stage?resume:b('Collect evidence','start')}</div>`),scope+detail('View reviewed controls',policy))
+}
+if(n===7)body=grid('split',card(paused?'Collection paused':'Collection checkpoint','R-041 · '+tools[source]+' · 2 of 4 sources checked',`<progress aria-label="Sources checked" value="2" max="4"></progress>`+row('✓','Workflow files','2 read · 1 job needs review')+row('!','Release protection','Ruleset unavailable · Keep gap visible')+row('…','Inventory and tests',paused?'Checkpoint saved · Resume without repeating reads':'Ready to check against the pinned tree')+actions(paused?'':b('Run reviewed checks','finish'),b(paused?'Resume collection':'Pause collection','pause',''))),scope)
+if(n===8){title='Assessment findings';subtitle='R-041 · '+pin+' · 4 controls · 0 repository writes'
+body=grid('split',findings(),card('Needs attention',decision?'Decision recorded · '+decision:'1 independent review pending',row('!','Release permission','Check the publish job only')+review+detail('Evidence receipts','M-041 · Tree 4d2dafe8 · YAML reader 1.2 · Cargo metadata offline · Rust suite · Signed checker 1.0 · Demo digest 49e8c072… · No publication.')))+b('Compare revisions',11,'')}
+if(n===9){title='Review release permission';subtitle='Synthetic independent reviewer · R-041 · Author cannot approve'
+body=grid('g2',card('Publish job','FG-RO-WORKFLOW · 1.0 · E-01',`<b>.github/workflows/release.yml</b><pre> 3  permissions: read-all
+17  publish:
+18    permissions:
+19      contents: write</pre>Release request D-07 limits this job to attaching build artifacts to a tagged release. No other jobs need write access.`),card('Independent decision','Only this job and revision are in scope. No publication will run.',`<label>Decision<select id="choice"><option>Approve exception</option><option>Reject exception</option><option>Request evidence</option></select></label><label>Reason for decision<textarea id="why" rows="4" aria-describedby="err">D-07 requires contents write only for the publish job to attach tagged release files.</textarea></label><div id="err" role="alert"></div>`+actions(b('Save decision','save'),link('Back to findings',8))))}
+if(n===4||n===5){body=!done?stage?card('Collection incomplete','Complete the remaining checks to see the report.',resume):empty:grid('g2',card('R-041 · Forgegentic',decision?'Decision recorded':'Review required',actions(review,link('View findings',8))),card(n===5?'Signature record':'Revision comparison',n===5?(exported?'Demo signature · R-041 · No certification':'No signed export yet'):'Compare with an isolated local copy.',n===5?(decision?link('Report preview',10):link('Review',9)):b('Compare revisions',11)))}
+if(n===6)body=card('Local pilot','Synthetic data only · No network or saved changes','Use Tab to move, Enter to select and Escape to close the mobile menu. Refresh to reset the demo. Open a finding to see how to obtain missing proof.<p>'+link('Return to overview',0)+'</p>')
+if(n===10){title=exported?'Signed report ready':'Assessment report';subtitle='Decision recorded · R-041 · '+pin+' · '+profile
+body=grid('split',card('Independent review',decision+' · Synthetic reviewer','<p id="reason"></p>'+row('!',missing+' evidence gap'+(missing>1?'s':''),'Release protection remains unverified. No release clearance.')+detail('Reproduction record','Run R-041 · '+tools[source]+' · M-041 · Tree 4d2dafe8 · Checker 49e8c072… · Same identifiers in Studio, CLI and API.')) ,card('Redacted export','Scoped findings, profile, receipts and decision history',exported?'<p role="status" class="good">R-041.json · Simulated signature</p>'+detail('Inspect export','<pre id="json"></pre>')+b('Compare revisions',11):b('Export signed report','export')))+findings()}
+if(n===11){title='Compare revisions';subtitle='Original snapshot preserved · 0 repository writes'
+body=grid('g2',card('R-041 · '+pin,'Approved snapshot',row('▤','Workflow permissions',outcome)+row('!','Protection','Ruleset unavailable')+row('✓','Tests and inventory','Passed')+link('View findings',8)),card('Disposable clone',clone?'R-042 · 92bd4f01 · 2 violations detected':'Independently prepared sample · 4 files',clone?`<p class="bad"><b>Fail · Workflow permissions</b></p>build.yml line 3 · Write-all default. Restore explicit read access.<p class="bad"><b>Fail · Protected release</b></p>release-rules.json line 8 · Zero reviewers required. Require independent review.${row('✓','Pass · Commit tests','38 tests on 92bd4f01')}${row('!','Insufficient evidence','Inventory is 31 hours old. Refresh it.')}`:b('Assess local copy','clone')))+actions(decision?b('Open report',10):review,link('Return to overview',0))}
+$('view').innerHTML=`<div class="head"><div><h1 tabindex="-1">${title}</h1><p>${subtitle}</p></div>${top}</div><div class="notice">Synthetic data only · Local checks · No certification</div>${body}`
+if($('revision'))$('revision').onchange=()=>{let bad=$('revision').selectedIndex;$('err').textContent=bad?'Revision outside approved scope. Select the approved revision or obtain new approval.':'';$('go').hidden=!!bad}
+if($('reason'))$('reason').textContent=reason
+if($('json'))$('json').textContent=JSON.stringify({run:'R-041',commit:pin,tree:'4d2dafe8',profile,manifest:'M-041',decision,reason,workflow:outcome,protection:'Insufficient evidence',tests:'Pass',inventory:'Pass',signature:'Demo only'},null,2)
+document.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)
+}
+render(0)
+})()</script></body></html>
