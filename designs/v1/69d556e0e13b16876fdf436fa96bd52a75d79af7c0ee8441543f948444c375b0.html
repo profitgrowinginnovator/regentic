@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regentic Studio · Repository evidence</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172b3a;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;grid-template-columns:244px minmax(0,1fr);overflow-wrap:anywhere}aside{background:#12323d;color:white;padding:28px 17px;min-height:100vh}strong{font-size:22px}i{display:inline-grid;place-items:center;background:#8fe3d2;color:#12323d;border-radius:10px;width:40px;height:40px;font-style:normal;margin-right:9px}aside p{padding:16px;background:#204550;border-radius:10px;margin:26px 0;color:#dce8eb}button,select{font:inherit;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid #bdcdd4;background:white;color:#17495a;font-weight:600;cursor:pointer;max-width:100%;white-space:normal}button:hover{background:#e5f4f3}button.primary{background:#006e71;border-color:#006e71;color:white}button.primary:hover{background:#005456}nav button{width:100%;background:transparent;border:none;text-align:left;color:#daebee;margin:2px 0}nav button:hover,nav .on{background:#285461;color:white}header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:white;border-bottom:1px solid #dce4e9;padding:16px 4%;justify-content:space-between}article{max-width:970px;margin:auto;padding:42px 5%}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-1px;margin:10px 0}h2{font-size:19px;margin:0 0 10px}small,.muted{color:#52697d;font-size:14px}section{background:white;border:1px solid #dce4e9;border-radius:14px;padding:23px;margin:18px 0;box-shadow:0 3px 7px #12323d05}label{display:block;font-weight:600;margin:16px 0}select{width:100%;margin-top:6px;font-weight:400}em{font-style:normal;font-weight:700;color:#006660;font-size:13px;letter-spacing:1px}span{background:#def4ed;color:#095944;border-radius:6px;padding:5px 10px;font-weight:650;font-size:14px}.bad{background:#ffebe6;color:#982f20}.warn{background:#fff1d4;color:#764400}code{font-size:14px}footer{margin-top:23px}details{margin:16px 0}summary{cursor:pointer;color:#006e71;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.grid section{margin:10px 0}hr{border:none;border-top:1px solid #dce4e9;margin:20px 0}:focus-visible{outline:3px solid #c47e05;outline-offset:3px}h1:focus{outline:none}#menu{display:none}@media(max-width:760px){body{display:block}aside{display:none;min-height:0;padding:14px}aside.open{display:block}#menu{display:block}article{padding:24px 15px}section{padding:16px}header{font-size:13px}footer button{flex-grow:1}select{font-size:14px}}
+</style></head><body><aside id="side"><strong id="brand"></strong><p>My workspace<br>Local · Private pilot</p><nav aria-label="Workspace"></nav></aside><main><header><button id="menu" aria-expanded="false" aria-controls="side">Menu</button><b id="crumb"></b><small id="role"></small></header><article aria-live="polite"></article></main><script>(function demo(){
+const $=s=>document.querySelector(s), side=$('#side'), menu=$('#menu')
+let repaired=false,page=0,revision=1,review='',sent=false,result='',original=false,settings=false,run=0
+const button=(name,to,primary=false)=>`<button class="${primary?'primary':''}" data-go="${to}">${name}</button>`
+function menuState(open){side.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));if(open)$('nav button').focus()}
+menu.onclick=()=>menuState(!side.classList.contains('open'))
+document.onkeydown=e=>{if(e.key==='Escape'){menuState(false);menu.focus()}}
+document.onclick=e=>{
+let a=e.target.dataset.go
+if(!a)return
+original=a==='original';settings=a==='settings'
+if(/^\d$/.test(a)) page=Number(a)
+else if(original)page=7
+else if(settings)page=5
+else if(a==='repair'){repaired=true;result=''}
+else if(a==='approve'){review='approved';page=4}
+else if(a==='send')sent=true
+else if(a==='revise'){review='';revision++;page=3}
+else if(['pass','offline','regression'].includes(a))result=a
+else review=a
+run=Math.max(run,Math.min(page,2))
+menuState(false);draw()
+}
+function draw(){
+let fg=page===5||page===6,pass=result==='pass',blocked=result&&!pass
+let name=fg?'Forgegentic':'Regentic'
+$('#brand').innerHTML='<i>'+name[0]+'</i>'+name
+$('#role').textContent='Design demo · '+(page===3&&!review?'Independent reviewer':'Repository owner')
+$('#crumb').textContent=name+' Studio / '+(fg?'Work':'Repository evidence')
+let nav=[['Start assessment',0],...(run?[['Repository evidence',1]]:[]),...(run===2?[['Source finding',2],['Signed reports',7]]:[]),...(review||page===3?[['Proposal',review==='approved'||review==='expired'?4:3]]:[]),...(sent?[['Work',5],['Verifier settings','settings']]:[]),...(pass?[['Candidate review',6]]:[])]
+$('nav').innerHTML=nav.map(([n,v])=>button(n,v).replace('class=""',v===(settings?'settings':page)?'class="on" aria-current="page"':'')).join('')
+let title=['Start assessment','Repository evidence','Workflow permissions','Remediation proposal','Approved proposal','Work','Candidate review','Signed reports'][page]
+let content='',actions='',tag='PRIVATE PILOT   /   FORGEGENTIC',b=button,p=(n,v)=>button(n,v,true)
+const ids=`F-17 · P-24 v${revision} · M-208`,base='81ac402',candidate='c704b92'
+const finding='<span class="bad">FAIL · F-17</span><h2 style="margin-top:18px">Test job can write repository contents</h2><code>.github/workflows/ci.yml · line 18</code><p>The test job only reads code. Change its contents permission from write to read.</p>'
+const link=b('Source finding',2),work=b('Work',5)
+const status=pass?'Independent verification passed':result==='offline'?'Blocked · Verifier unavailable':result==='regression'?'Blocked · New failure':'Building · Attempt '+(repaired?2:1)
+const receipt='<p>Signed R-105 · c704b92 · digest 8ac02d91<br>Evidence E-93 · 92c481ad · 10:42 UTC</p>'
+const before='<p>Signed R-104 · 81ac402 · digest a72bd5c0<br>Evidence E-88 · b051c33a · 10:12 UTC</p>'
+const policy='<details><summary>Reviewed inputs and checks</summary><p>FORGEGENTIC-REPO-PILOT 1.0 · 6f31dc02<br>Workflow policy W-04 · 8a7e39bb<br>Collector 2.1 · c4e92bd0<br>Checker 1.4 · 57d3e718<br>Protected tests · f3702a68</p>WP-01 · Read-only test job<br>DP-02 · Pinned dependencies<br>AP-03 · Release approval</details>'
+const failure=result==='regression'?'DP-02 detected an unpinned action. Candidate remains open for repair.':'No signed result received. Retry the same candidate when the verifier is available.'
+if(page===0){
+content=`<h2>Check repository permissions</h2><p>Collect read-only evidence before requesting a fix. Only approved targets are listed.</p><label>Repository<select><option>Forgegentic · Pilot clone</option></select></label><label>Base revision<select><option>81ac402 · tree 219ce80</option></select></label><label>Reviewed profile<select><option>Repository pilot · 1.0</option></select></label>${policy}<hr><small>${run?'Saved run R-104 · Open the existing collection.':'No evidence collected yet. The original repository stays read-only.'}</small>`
+actions=p(run?'Open collection':'Collect evidence',1)
+}
+if(page===1){content='<span>5 files collected</span><p>R-104 · 81ac402 · E-88</p>All file hashes match the pinned tree. No mandatory files excluded.<details><summary>View file manifest</summary>ci.yml · release.yml · Cargo.toml · Cargo.lock · policy.json</details>'+policy;actions=p(run===2?'Open finding':'Run checks',2)+b('Start assessment',0)}
+if(page===2){content=finding+before+policy+'<hr>PASS · Pinned dependencies<br>PASS · Release approval'+(sent?`<hr>${ids}<p>${status} · ${result?'10:42':'10:35'} UTC</p>${blocked?failure:''}`:'');actions=sent?p('Open mission M-208',5):review?p('Open proposal',['approved','expired'].includes(review)?4:3):p('Propose remediation',3);actions+=b('Original report','original')+(pass?b('Compare reports',7):'')}
+if(page===3){
+tag=`P-24 v${revision}   /   F-17   /   81ac402`
+content=finding+`<hr><h2>Scope for owner approval</h2>Only this workflow file in the disposable clone. Read source, edit the isolated branch and run three protected tests. No push or merge.<p>Maximum 3 repairs per cause · No extra spend<br>Expires 4 Jan 2027 at 10:00 UTC</p>`+before+policy
+if(!review){content+='<span class="warn">Awaiting independent review</span><p>Demo handoff · Accepting review opens the separate owner session.</p>';actions=p('Accept review','reviewed')+b('Return for changes','returned')}
+else if(review==='reviewed'){content+='<span>Reviewed independently</span><h2>Awaiting owner approval</h2>Approval permits only this revision. Dispatch is a separate action.';actions=p('Approve proposal','approve')+b('Reject proposal','rejected')}
+else{content+=`<div role="alert">${review==='returned'?'Returned · Confirm the allowed path.':'Rejected · Scope declined.'} No mission created. Recheck scope and request fresh review.</div>`;actions=p('Revise proposal','revise')}
+actions+=link
+}
+if(page===4){
+content=`<h2>P-24 v${revision} · F-17</h2>Forgegentic pilot clone · 81ac402<p>Independent review recorded · Owner approved<br>One workflow file · Tests locked · No merge</p>${policy}`
+if(sent){content+=`<hr><h2>Mission M-208 linked</h2>Receipt D-52 · ${status}`;actions=p('Open mission M-208',5)+link}
+else if(review==='expired'){title='Approval expired';content+='<p role="alert">Dispatch blocked. Review a new revision to continue.</p>';actions=p('Revise proposal','revise')}
+else{actions=p('Dispatch to Forgegentic','send')+b('Simulate expiry','expired')+link}
+}
+if(page===5){
+tag=ids
+if(settings){title='Verifier settings';content='<h2>Regentic · Host policy 3</h2>Mandatory · Plan and candidate checks<p>Advisory · Design notes unavailable. This does not change the mandatory checks.</p>Only the policy owner can change this configuration.'+policy;actions=work}
+else{
+content=`<span class="${blocked?'bad':pass?'':'warn'}">${status}</span><p>Updated ${result?'10:42':'10:35'} UTC · ${blocked||repaired?1:0} failed attempts</p><h2>Discover and plan</h2>Signed plan 32f51ca0 · PASS · Policy 3 · 10:30 UTC<hr><h2>Isolated build</h2>Forgegentic · Repair ${repaired?2:1} of 3 · 81ac402 → c704b92<p>Changed the test job to read-only. Original repository untouched.</p><hr><h2>Verify</h2>`+(pass?receipt+'3 mandatory checks passed.':blocked?'<div role="alert">'+failure+'</div>':'Awaiting independent checks on c704b92.')+policy
+actions=pass?p('Review candidate',6):blocked?(result==='offline'?p('Retry verification','pass'):p('Resume repair','repair')):p('Verify candidate','pass')+b('Simulate outage','offline')+(repaired?'':b('Simulate regression','regression'))
+actions+=b('Verifier settings','settings')+(result==='regression'?'':link)
+}}
+if(page===6){tag=ids;content='<span>Ready for human review</span><p>Private candidate c704b92 · 1 file changed</p><h2>ci.yml · test job</h2><code>− contents: write<br>+ contents: read</code>'+receipt+policy+'<hr>Independent checks passed. Owner release decision pending. Nothing merged or published.';actions=p('Compare reports',7)+work}
+if(page===7){
+if(original){title='Original report R-104';content=finding+before+'Original bytes unchanged · Signature verified'+policy;actions=(pass?p('Compare reports',7):'')+link}
+else{content=`<h2>F-17 · Workflow permissions</h2><div class="grid"><section><span class="bad">Before · FAIL</span>${before}Test job · write</section><section>${pass?'<span>After · PASS</span>'+receipt+'Test job · read':blocked?failure:'No reassessment yet. Open the finding to follow remediation.'}</section></div>`+(pass?`<p>${ids}</p>2 prior passes retained · 0 new failures<p>Original bytes unchanged. Both signatures verified against the same reviewed profile.</p>`:'')+policy;actions=p('Original report','original')+link+(sent?work:'')}
+}
+$('article').innerHTML=`<em>${tag}</em><h1 tabindex="-1">${title}</h1><small>Illustrative data · Shortened digests · 2 Jan 2027</small><section>${content}<footer>${actions}</footer></section>`
+if(repaired)$('article').innerHTML=$('article').innerHTML.replaceAll('c704b92','e881a93').replaceAll('8ac02d91','d2f188c4')
+$('h1').focus()
+}
+draw()
+})()</script></body></html>
