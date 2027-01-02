@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Regentic Studio · Repository evidence</title>
+    <link rel="stylesheet" href="/evidence.css" />
+    <script defer src="/evidence.js"></script>
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand">
+        <b>R</b>
+        <div>Regentic<small>Studio</small></div>
+      </div>
+      <div class="space">
+        <strong>My workspace</strong><br /><small>Local · Private</small>
+      </div>
+      <nav aria-label="Workspace"></nav>
+      <footer>Local workspace<br />Read-only assessments</footer>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" aria-expanded="false" aria-controls="side">
+          ☰ Menu
+        </button>
+        <div>Workspace / <strong id="crumb">Overview</strong></div>
+        <div class="account">
+          <small id="role">Policy author</small><b>DM</b>
+        </div>
+      </header>
+      <article>
+        <div id="view" aria-live="polite">Opening your workspace…</div>
+        <div role="alert" id="error" tabindex="-1"></div>
+      </article>
+    </main>
+  </body>
+</html>

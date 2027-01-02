@@ -1,0 +1,42 @@
+{
+  "repository": "profitgrowinginnovator/forgegentic",
+  "commit": "7b3a407fb88edd4e26c84c6db2e5f7ddf59a5246691c01266efbe7ccd17ac3a5",
+  "tree": "4d2dafe824f871aea4132ab2515e91c2d80c4a244f70d4aede49ded29e1eb026",
+  "observed": "2027-01-02T08:07:04.013Z",
+  "files": [
+    {
+      "path": ".github/workflows/repository-verification.yml",
+      "size": 1104,
+      "blob": "8a57d4e777adef4241e451eb791c6ad6b0d4b5d266efc805fe7fcd30b02f245a",
+      "sha256": "429a9c897383129e184bca79e4941f424c46229c17a46163b04e689f69eb27d0",
+      "permissions": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\npermissions:\n  contents: read\n\njobs:\n  verify:"
+    },
+    {
+      "path": ".github/workflows/studio-native-mac.yml",
+      "size": 1171,
+      "blob": "cae0c48a96ce9da102c92e636538af40feb9776addb9ee1c37a6d3a3db528581",
+      "sha256": "0fdc271190a1bf3258c5cbb9dc9ad8b5d259625a727b2246b34fcf4d08dc5902",
+      "permissions": "\n\n\n\n\n\n\npermissions:\n  contents: read\njobs:\n  native:"
+    },
+    {
+      "path": ".github/workflows/studio-release.yml",
+      "size": 7727,
+      "blob": "f8864501331ff58e58cf911ebb6ba582856228075420289689ef7468855c5514",
+      "sha256": "1fde1c86ebae45235aa218b37eb2b13f0741498333fa43d44258e3eee5c8ae3f",
+      "permissions": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\npermissions:\n  contents: read\n\njobs:\n\n  mac-runner:\n\n    permissions:\n      actions: write\n      contents: read\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  package:\n\n    permissions:\n      actions: read\n      contents: read\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  release:\n\n\n\n    permissions:\n      contents: write\n\n\n\n\n\n\n\n\n\n\n\n  publish-crate:\n\n\n\n    permissions:\n      contents: read\n      id-token: write"
+    },
+    {
+      "path": "engine/Cargo.lock",
+      "size": 19035,
+      "blob": "2ccb3d84b4849860722c73a32fdb04ca3653812283b42b93d143c916554c9788",
+      "sha256": "f94e9e8c35c0fdeb8bd2b6c71e33592ae49d55fec050c522b67f39502480e7cd",
+      "packages": 82
+    },
+    {
+      "path": "engine/Cargo.toml",
+      "size": 761,
+      "blob": "effc905864d3a4671104ef67a8c5087307640f56c3783188cddd629ee989af76",
+      "sha256": "99ba43aa60918fb13de2b8e7c6a3e01d6e970df249f587e12579aac0d1c2fb79"
+    }
+  ]
+}

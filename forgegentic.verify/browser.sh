@@ -13,3 +13,4 @@ for width in 390 1440; do
 done
 node forgegentic.verify/review.mjs
 node forgegentic.verify/sources.mjs "${WORK:-/work}/target/debug/regentic"
+node forgegentic.verify/evidence.mjs "${WORK:-/work}/target/debug/regentic"

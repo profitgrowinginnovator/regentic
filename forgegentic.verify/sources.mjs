@@ -44,9 +44,16 @@ try {
     };
     const select = async (label, key) => {
       await tab(page.getByLabel(label));
+      // macOS opens a native picker on ArrowDown. Use option initials instead.
+      if (process.platform === "darwin") {
+        const shortcuts = label === "Processing rights"
+          ? {ArrowDown:"p", End:"l", Home:"o"}
+          : {ArrowDown:"n", End:"u", Home:"y"};
+        key = key === "Control+a" ? "Meta+a" : shortcuts[key] || key;
+      }
       await press(key);
     };
-    await page.goto("http://127.0.0.1:4173/");
+    await page.goto("http://127.0.0.1:4173/sources");
     await visible("No sources imported");
     if (width === 390) {
       await hit("Menu");

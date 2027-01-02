@@ -35,3 +35,4 @@ serde_yaml="0.9"
 toml="0.8"
 quick-xml={version="0.41",features=["serialize"]}
 getrandom="0.2.17"
+ring="0.17.14"

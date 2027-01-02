@@ -290,6 +290,7 @@ dependencies = [
  "getrandom",
  "jsonwebtoken",
  "quick-xml",
+ "ring",
  "serde",
  "serde_json",
  "serde_yaml",

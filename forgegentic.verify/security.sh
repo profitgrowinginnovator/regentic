@@ -31,6 +31,7 @@ for op in export assess replay-target use; do
   grep -qx unauthorised "$tmp/error"
 done
 REG_TOKEN="$reviewer" run assess "$pin" "$snapshot" | jq -e '.results[0].verdict=="PASS"'
+export REG_TOKEN="$owner"
 blocked() {
   run assess "$@" >"$tmp/result"
   jq -e '.verdict=="BLOCKED" and (has("results")|not)' "$tmp/result"
@@ -70,3 +71,5 @@ done
 jq '.origin="https://invalid.example/source"' fixtures/source.json >"$tmp/invalid"
 REGENTIC_ALLOWED_SOURCE='' reject ingest "$tmp/invalid" --fetch
 grep -F 'not allowlisted' "$tmp/error"
+cargo test --frozen --bin regentic studio::evidence::tests::repository_boundaries -- --exact >"$tmp/repository-boundaries"
+grep -F '1 passed' "$tmp/repository-boundaries"
