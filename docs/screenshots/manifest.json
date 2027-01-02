@@ -1,5 +1,5 @@
 {
-  "version": "0.1.4",
+  "version": "0.1.5",
   "base": "b2c97a7073ce5ff2d052084372c64d637b8c3b27",
   "build": "uncommitted release rehearsal, aarch64-apple-darwin, Binstall 1.25.3",
   "binary": "b8a9275377e889f4fe50ffbd466107083850e71a1cb3ff6bd169060423e733ee",
@@ -14,8 +14,8 @@
     844
   ],
   "sha256": {
-    "Cargo.toml": "369d3491434d2bbfd75dc0074a323f3aab050d9df99b32a072f689e65afd299f",
-    "Cargo.lock": "1fffdef8e48a29be72b21c6dd08550afc52e2afabd9348edfa90f178e6077493",
+    "Cargo.toml": "e65fdd3d106e5b5d7d00bb39237a6178590bbc775759ad016a698616d23dd212",
+    "Cargo.lock": "6a74653b4287923c34e7bd2f44c2f0f4135af69ea780369a135028f023afea98",
     "fixtures/seven.json": "7ecfafe018c687a16f2d7bc3581c6ff455d563ccde8301916260a1c5c306da53",
     "fixtures/policy.json": "de474036395e5a95c04bd63f4d5ba76c100923be07515e29a32970a384656856",
     "fixtures/policy-v2.json": "fb5a6c1dda2d7c8fd75e9c8066942c9064f5ec9cc2c8a470a74c6be0d56de811",
