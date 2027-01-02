@@ -104,3 +104,24 @@ fn resume_requires_the_approved_candidate() {
         assert!(source.contains(guard), "missing {guard}");
     }
 }
+
+#[test]
+fn github_metadata_checks_receive_a_step_scoped_token() {
+    let source = std::fs::read_to_string(".github/workflows/release.yml").unwrap();
+    let workflow: serde_yaml::Value = serde_yaml::from_str(&source).unwrap();
+    for (job, mode) in [
+        ("inspect", "verify"),
+        ("inspect", "preflight"),
+        ("promote", "preflight"),
+        ("promote", "verify"),
+    ] {
+        let command = format!("node tools/public.mjs {mode}");
+        let step = workflow["jobs"][job]["steps"]
+            .as_sequence()
+            .unwrap()
+            .iter()
+            .find(|s| s["run"].as_str().is_some_and(|run| run.contains(&command)))
+            .expect("missing release check");
+        assert_eq!(step["env"]["GH_TOKEN"], "${{ github.token }}");
+    }
+}

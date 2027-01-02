@@ -21,15 +21,35 @@ const index = 'https://index.crates.io/re/ge/regentic'
 const archive = t => 'regentic-' + tag + '-' + t + (t.includes('windows') ? '.zip' : '.tar.gz')
 
 async function download(url, expected = 200) {
+  // Only repository metadata uses credentials. Keep public asset and registry
+  // downloads anonymous, including their CDN redirects.
+  const options = {cache: 'no-store'}
+  if (url.startsWith(api + '/')) {
+    const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
+    if (!token) throw new Error('GitHub release checks require GH_TOKEN or GITHUB_TOKEN')
+    options.headers = {Authorization: 'Bearer ' + token}
+    options.redirect = 'error'
+  }
   // GitHub can briefly cache the 404 from the preflight request after creation.
   let response
   for (let attempt = 0; ; attempt++) {
-    response = await fetch(url, {signal: AbortSignal.timeout(90000), cache: 'no-store'})
+    response = await fetch(url, {...options, signal: AbortSignal.timeout(90000)})
     if (mode !== 'verify' || response.status !== 404 || attempt === 7) break
     await response.body?.cancel()
     await delay(Math.min(1000 * 2 ** attempt, 15000))
   }
-  assert.equal(response.status, expected, url + ' returned ' + response.status)
+  if (response.status !== expected) {
+    await response.body?.cancel()
+    let reason = ''
+    if (response.status === 429 || (response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0')) {
+      reason = ' (rate limit reached, retry after reset)'
+    } else if ([401, 403].includes(response.status)) {
+      reason = ' (access denied, check workflow token permissions)'
+    } else if (expected === 404 && response.status === 200) {
+      reason = ' (tag or release already exists)'
+    }
+    throw new Error(url + ' returned ' + response.status + reason + ', expected ' + expected)
+  }
   return Buffer.from(await response.arrayBuffer())
 }
 async function registryEntry() {

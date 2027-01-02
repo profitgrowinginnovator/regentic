@@ -84,13 +84,41 @@ put('SHA256SUMS',checksums(candidates))
 put('notes.md','fixture')
 const assets=[...candidates.map(r=>r.archive),'manifest.json','SHA256SUMS','notes.md']
   .map(name=>({browser_download_url:base+name}))
-let corrupt=false
-globalThis.fetch=async url=>{
+const api='https://api.github.com/repos/profitgrowinginnovator/regentic/'
+const token=process.env.GH_TOKEN='fixture-only'
+delete process.env.GITHUB_TOKEN
+let corrupt=false, status=404
+const requests=[]
+globalThis.fetch=async (url,options)=>{
+  requests.push(url)
+  const auth=new Headers(options.headers).get('authorization')
+  if(!url.startsWith(api)){
+    assert.equal(auth,null)
+    if(url==='https://index.crates.io/re/ge/regentic')return Response.json({vers:'0.0.1'})
+    assert(url.startsWith(base))
+    return new Response(corrupt?'changed':readFileSync(join(dist,url.slice(base.length))))
+  }
+  assert.equal(auth,'Bearer '+token)
+  assert.equal(options.redirect,'error')
+  if(process.argv[2]==='preflight')return new Response(token,{status,headers:{'x-ratelimit-remaining':'0'}})
   if(url.endsWith('/releases/tags/'+tag))return Response.json({draft:false,prerelease:false,assets})
   if(url.endsWith('/commits/'+tag))return Response.json({sha:commit})
-  assert(url.startsWith(base))
-  return new Response(corrupt?'changed':readFileSync(join(dist,url.slice(base.length))))
+  assert.fail('unexpected API request')
 }
+process.argv[2]='preflight'
+await import('../tools/public.mjs?absent')
+assert.deepEqual(requests.slice(1),[api+'git/ref/tags/'+tag,api+'releases/tags/'+tag])
+for(status of [200,403,429,500]){
+  await assert.rejects(import('../tools/public.mjs?status='+status),error=>{
+    assert(error.message.includes(String(status)))
+    assert(!error.message.includes(token))
+    if(status===403)assert.match(error.message,/rate limit/i)
+    return true
+  })
+}
+delete process.env.GH_TOKEN
+await assert.rejects(import('../tools/public.mjs?missing'),/GH_TOKEN/)
+process.env.GITHUB_TOKEN=token
 process.argv[2]='verify'
 await import('../tools/public.mjs?valid')
 corrupt=true

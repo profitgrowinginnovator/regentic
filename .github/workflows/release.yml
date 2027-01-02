@@ -109,6 +109,11 @@ jobs:
           cargo package --locked
           sha256sum target/package/regentic-*.crate > "$DIST/crate.sha256"
           cat "$DIST/manifest.json" "$DIST/crate.sha256"
+      - name: Check release availability before requesting approval
+        if: inputs.resume_run == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/public.mjs preflight
       - uses: actions/upload-artifact@v7
         with:
           name: candidate
@@ -165,7 +170,9 @@ jobs:
         run: |
           cd "$DIST"
           gh release create "$(jq -r .tag manifest.json)" --target "$GITHUB_SHA" --notes-file notes.md *.zip *.tar.gz SHA256SUMS manifest.json notes.md
-      - run: GITHUB_SHA="$(git rev-parse HEAD)" node tools/public.mjs verify
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: GITHUB_SHA="$(git rev-parse HEAD)" node tools/public.mjs verify
       - env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
