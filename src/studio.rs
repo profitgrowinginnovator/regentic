@@ -1,4 +1,5 @@
 use super::*;
+mod evidence;
 mod invoice;
 mod pilot;
 use std::{
@@ -13,6 +14,7 @@ pub fn command() -> Option<Result<()>> {
     let cmd = env::args().nth(1)?;
     match cmd.as_str() {
         "serve" | "demo" => Some(serve()),
+        "repository-report" => Some(evidence::cli()),
         "sources" => Some(invoice::cli()),
         "invoice" => Some(invoice::cli()),
         "--help" | "help" | "-h" | "--version" | "version" | "doctor" => {
@@ -34,7 +36,7 @@ fn listen() -> Result<TcpListener> {
         format!("Cannot listen on {ADDRESS} ({err}). Check for a running Studio and stop it with Ctrl+C before restarting.").into()
     })
 }
-fn serve() -> Result<()> {
+fn home() -> std::path::PathBuf {
     let root = env::var_os("REGENTIC_HOME")
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| {
@@ -45,6 +47,10 @@ fn serve() -> Result<()> {
             )
             .join(".regentic-studio")
         });
+    root
+}
+fn serve() -> Result<()> {
+    let root = home();
     if !root.exists() {
         private_dir(&root)?;
     }
@@ -97,7 +103,10 @@ fn request(s: &mut TcpStream, path: &Path) -> Result<()> {
         return Err("Use the local address".into());
     }
     let (mime, data) = match headers.lines().next().unwrap_or("") {
-        "GET / HTTP/1.1" => ("text/html", include_str!("../ui/sources.html")),
+        "GET / HTTP/1.1" => ("text/html", include_str!("../ui/evidence.html")),
+        "GET /evidence.js HTTP/1.1" => ("text/javascript", include_str!("../ui/evidence.js")),
+        "GET /evidence.css HTTP/1.1" => ("text/css", include_str!("../ui/evidence.css")),
+        "GET /sources HTTP/1.1" => ("text/html", include_str!("../ui/sources.html")),
         "GET /sources.css HTTP/1.1" => ("text/css", include_str!("../ui/sources.css")),
         "GET /sources.js HTTP/1.1" => ("text/javascript", include_str!("../ui/sources.js")),
         "GET /invoice HTTP/1.1" => ("text/html", include_str!("../ui/review.html")),
@@ -131,7 +140,11 @@ fn request(s: &mut TcpStream, path: &Path) -> Result<()> {
             )?;
             let path = path.with_file_name(format!("{space}.json"));
             let _guard = LOCK.lock().map_err(|_| "Restart Studio")?;
-            let data = action(&path, q)?;
+            let data = if q["op"] == "repository" {
+                evidence::action(&path, &q)?
+            } else {
+                action(&path, q)?
+            };
             return reply(s, "200 OK", "application/json", &data.to_string());
         }
         _ => return reply(s, "404 Not Found", "text/plain", "Unavailable"),

@@ -78,3 +78,6 @@ grep -F '1 passed' "$tmp/pilot"
 elapsed=$(($(date +%s)-start))
 echo "Source import, partial approvals, two reports, amendment and reassessment in $elapsed seconds (limit 10)"
 test "$elapsed" -le 10
+cargo test --frozen --bin regentic studio::evidence::tests::repository_workload -- --exact --nocapture >"$tmp/repository-workload"
+cat "$tmp/repository-workload"
+grep -F '1 passed' "$tmp/repository-workload"

@@ -12,3 +12,6 @@ node --check ui/review.js
 node --check forgegentic.verify/review.mjs
 node --check ui/sources.js
 node --check forgegentic.verify/sources.mjs
+
+node --check ui/evidence.js
+node --check forgegentic.verify/evidence.mjs

@@ -8,3 +8,4 @@ Verify architecture-specific Fastgentic executable and signature digests before 
 Keep historical replay separate from current eligibility. Compare findings by project, policy, invoice, subject and control ID. Preserve each ID’s rule across revisions.
 Revalidate archived bytes and project mappings when reopening history. Keep recovered projects outside the writable table and scope their visibility to the destination owner.
 Use the embedded Studio source library at the root, invoice review at /invoice and catalogue at /catalogue. Keep scoped source actions in the same service as CLI access. Preserve historical report and source hashes when applying amendments.
+Open repository assessments at the Studio root and the source library at /sources. Keep cached projections distinct from verified local bytes. Synthetic decisions never clear live exceptions.

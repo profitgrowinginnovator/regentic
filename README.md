@@ -1,8 +1,12 @@
 # Regentic Studio
 
+## Repository evidence
+
+Run `regentic serve` and choose **Start assessment** in [Studio](http://127.0.0.1:4173/). Inspect the pinned files, resume a collection, review a release permission and download a locally signed report. See the [pilot guide and verification limits](docs/repository-assessment.md).
+
 ## Private source review
 
-Start `cargo run --frozen --bin regentic -- serve` and open [Source library](http://127.0.0.1:4173/). Check processing rights, then choose **Import sources**. Compare the quotations and explain which safeguards apply. You can review one at a time. Open **Plan** after both approvals, review the proposed correction and confirm its scope. Preview a policy change before applying it. **Audit** keeps earlier findings and identifies pending work. Use the same browser profile to resume.
+Start `cargo run --frozen --bin regentic -- serve` and open [Source library](http://127.0.0.1:4173/sources). Check processing rights, then choose **Import sources**. Compare the quotations and explain which safeguards apply. You can review one at a time. Open **Plan** after both approvals, review the proposed correction and confirm its scope. Preview a policy change before applying it. **Audit** keeps earlier findings and identifies pending work. Use the same browser profile to resume.
 
 This local exercise uses synthetic documents and roles. A resolved planning gap gives no deployment clearance. See [scope and checks](docs/source-review.md).
 
